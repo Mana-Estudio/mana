@@ -1,0 +1,13 @@
+{
+  // Igual a la config que wrangler genera solo en producción (Workers Builds),
+  // más "previews" para que `npx wrangler preview` funcione en los PR.
+  "name": "mana",
+  "compatibility_date": "2026-11-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}
