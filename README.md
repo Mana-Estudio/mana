@@ -6,7 +6,7 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 - `rubros/index.html` — todos los rubros con diseños (`/rubros/`)
 - `rubros/rubro.html` — un rubro (`/rubros/<rubro>`, por la regla de `vercel.json`)
 - `proyectos/` — el archivo de proyectos (`/proyectos/`) y una ficha por proyecto, generados desde
-  `proyectos/proyectos.json` por `herramientas/proyectos/` (abajo); `assets/js/proyectos.js` — su filtro y su recorrido
+  `proyectos/proyectos.json` por `herramientas/proyectos/` (abajo); `assets/js/proyectos.js` — su filtro por rubro (también con `?rubro=` en la dirección) y su recorrido
 - `.claude/skills/proyectos/` — la skill `/proyectos`, que sube las webs nuevas de la semana (abajo)
 - `assets/css/styles.css` — estilos
 - `assets/js/main.js` — animaciones (GSAP + Motion)

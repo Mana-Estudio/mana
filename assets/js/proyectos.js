@@ -1,5 +1,5 @@
 // /proyectos/ y las fichas (las páginas las arma herramientas/proyectos/generar.mjs):
-// - el filtro por estado de la grilla (sin JS se ven todos)
+// - el filtro por rubro de la grilla, también desde ?rubro= en la dirección (sin JS se ven todos)
 // - los videos de las portadas: se cargan al verse y se pausan al salir (con "reducir movimiento", solo la imagen)
 // - el recorrido de la ficha: en computadora, la captura de la página entera baja a medida que se lee el texto de al
 //   lado. Sin JS, con "reducir movimiento" o en el celular, es una ventana que se scrollea a mano.
@@ -17,21 +17,36 @@
   if (filtros && grid) {
     const items = Array.from(grid.children);
     const vacio = root.querySelector('[data-pj-vacio]');
+    const botones = Array.from(filtros.querySelectorAll('[data-pj-filtro]'));
     filtros.hidden = false;
-    filtros.addEventListener('click', (e) => {
-      const boton = e.target.closest('[data-pj-filtro]');
-      if (!boton) return;
-      const valor = boton.getAttribute('data-pj-filtro');
-      filtros.querySelectorAll('[data-pj-filtro]').forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+    // El rubro elegido queda en la dirección (/proyectos/?rubro=construccion) para poder pasar el link.
+    const aplicar = (valor, guardar) => {
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-pj-filtro') === valor)));
       let visibles = 0;
       items.forEach((li) => {
-        const ok = !valor || li.getAttribute('data-estado') === valor;
+        const ok = !valor || li.getAttribute('data-rubro') === valor;
         li.hidden = !ok;
         if (ok) visibles += 1;
       });
       if (vacio) vacio.hidden = visibles > 0;
+      if (guardar && window.history && history.replaceState) {
+        const url = new URL(location.href);
+        if (valor) url.searchParams.set('rubro', valor);
+        else url.searchParams.delete('rubro');
+        history.replaceState(history.state, '', url);
+      }
       refresh();
+    };
+    filtros.addEventListener('click', (e) => {
+      const boton = e.target.closest('[data-pj-filtro]');
+      if (boton) aplicar(boton.getAttribute('data-pj-filtro'), true);
     });
+    const inicial = new URLSearchParams(location.search).get('rubro');
+    if (inicial && botones.some((b) => b.getAttribute('data-pj-filtro') === inicial)) {
+      aplicar(inicial, false);
+      const activo = botones.find((b) => b.getAttribute('data-pj-filtro') === inicial);
+      if (activo && activo.scrollIntoView) activo.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
   }
 
   // ---------- Videos ----------

@@ -11,7 +11,7 @@ grilla, la ficha y (si va en la home) las tarjetas del carrusel. Los ejemplos m�
 | `slug` | La dirección de la ficha (`/proyectos/<slug>/`) y la carpeta de las capturas. Minúsculas y guiones | `nan-arquitectos` |
 | `nombre` | Como lo escribe el cliente | `NAN Arquitectos` |
 | `tipo` | Qué hicimos, en dos o tres palabras | `Web corporativa`, `Rediseño de web`, `Web + reservas`, `Plataforma` |
-| `rubro` | El rubro del cliente | `Arquitectura` |
+| `rubro` | El rubro del cliente, con el mismo nombre que los demás del archivo: es el filtro de `/proyectos/` | `Arquitectura` |
 | `lugar` | Ciudad o país, si se sabe | `Pontevedra` |
 | `fecha` | Cuándo se sumó al archivo (`AAAA-MM-DD`) | `2026-12-03` |
 | `destacado` | `true`: tarjeta ancha en la grilla; si además es de los últimos 7 días, "Destacado de la semana" | `true` |

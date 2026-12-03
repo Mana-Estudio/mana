@@ -27,6 +27,8 @@ const total = todos.length;
 // ---------- Utilidades ----------
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dos = (n) => String(n).padStart(2, '0');
+// "Energía solar" → "energia-solar": el valor del filtro y de ?rubro= en la dirección.
+const claveRubro = (r) => String(r || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const host = (u) => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u || ''; } };
 const fechaLarga = (iso) => new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
 const absoluta = (src) => (src && src.startsWith('/') && SITIO ? SITIO + src : src);
@@ -181,7 +183,7 @@ async function tarjeta(p, i, ancha) {
     media = `${ventana}${telefono}`;
   }
 
-  return `<li class="pj-item${ancha ? ' pj-wide' : ''}" data-estado="${est}">
+  return `<li class="pj-item${ancha ? ' pj-wide' : ''}" data-estado="${est}" data-rubro="${claveRubro(p.rubro)}">
 <a class="card pj-card" href="${fichaUrl(p)}" data-m="card" data-cursor="Ver ficha" draggable="false" aria-label="${esc(p.nombre)}, ${esc(meta(p))}. Ver la ficha">
 <span class="pj-shot" style="--pj-c: ${esc(p.color || '#EDF0F4')}"><span class="pj-media" data-m="media">${media}</span>${marcas.length ? `<span class="pj-badges">${marcas.join('')}</span>` : ''}</span>
 <span class="pj-info"><span class="pj-t"><span class="pj-num mono">${dos(i + 1)}</span><span class="d pj-name" data-m="title">${esc(p.nombre)}</span><span class="pj-meta mono">${esc(meta(p))}</span></span><span class="arrow pj-go" data-m="arrow">${FLECHA_DIAG}</span></span>
@@ -190,11 +192,18 @@ async function tarjeta(p, i, ancha) {
 }
 
 async function paginaIndice() {
-  // El filtro sale solo si hay proyectos en más de un estado.
-  const cuenta = {};
-  for (const p of todos) cuenta[estadoDe(p)] = (cuenta[estadoDe(p)] || 0) + 1;
+  // Filtro por rubro: primero los rubros con más webs. Sale solo si hay más de un rubro.
+  const rubros = new Map();
+  for (const p of todos) {
+    if (!p.rubro) continue;
+    const k = claveRubro(p.rubro);
+    const r = rubros.get(k) || { nombre: p.rubro, n: 0 };
+    r.n += 1;
+    rubros.set(k, r);
+  }
+  const orden = [...rubros].sort((a, b) => b[1].n - a[1].n || a[1].nombre.localeCompare(b[1].nombre, 'es'));
   const chips = [`<button type="button" class="chip" data-pj-filtro="" aria-pressed="true">Todos<span>${dos(total)}</span></button>`]
-    .concat(Object.keys(ESTADOS).filter((k) => cuenta[k]).map((k) => `<button type="button" class="chip" data-pj-filtro="${k}" aria-pressed="false">${ESTADOS[k].plural}<span>${dos(cuenta[k])}</span></button>`));
+    .concat(orden.map(([k, r]) => `<button type="button" class="chip" data-pj-filtro="${k}" aria-pressed="false">${esc(r.nombre)}<span>${dos(r.n)}</span></button>`));
   const items = [];
   for (const [i, p] of todos.entries()) items.push(await tarjeta(p, i, !!p.destacado));
 
@@ -211,7 +220,7 @@ async function paginaIndice() {
 </h1>
 <div class="rh-foot">
 <p class="rh-lead" data-g="fade">Webs que hicimos para nuestros clientes. Cada una tiene su ficha: cómo estaba, qué le faltaba y qué resolvimos.</p>
-${chips.length > 2 ? `<div class="chips" data-pj-filtros data-g="fade" role="group" aria-label="Filtrar proyectos" hidden>
+${chips.length > 2 ? `<div class="chips" data-pj-filtros data-g="fade" role="group" aria-label="Filtrar proyectos por rubro" hidden>
 ${chips.join('\n')}
 </div>` : ''}
 </div>
