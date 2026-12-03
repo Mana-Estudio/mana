@@ -7,6 +7,10 @@
 //   completa.webp  la página entera en computadora (a 1080 de ancho, hasta ~12000 de alto)
 //   movil.webp     la primera pantalla en el celular (390×844, a 468 de ancho)
 //   antes-home.webp y antes-completa.webp, si se pasa --antes (la web que tenía el cliente; siempre las dos)
+// Para redes (no van al sitio: `redes/` no se publica), con --solo secciones,paginas o --redes (suma las dos);
+// después, posteos.mjs arma con ellas los posteos de Instagram:
+//   redes/<slug>/secciones/NN.webp  cada sección grande de la home después del hero, a 1440 de ancho
+//   redes/<slug>/paginas/NN.webp    la primera pantalla de hasta 4 páginas del menú (servicios, proyectos…)
 // y en herramientas/proyectos/.cache/<slug>.json el título, la descripción, los títulos, si tiene noindex y el texto
 // de la página (no se sube: es para leer al escribir la ficha). `--solo nada` saca solo el antes.
 //
@@ -30,7 +34,10 @@ const opcion = (nombre) => {
   return v;
 };
 const antes = opcion('antes');
+const redes = args.includes('--redes');
+if (redes) args.splice(args.indexOf('--redes'), 1);
 const solo = (opcion('solo') || 'home,completa,movil').split(',').map((s) => s.trim());
+if (redes) solo.push('secciones', 'paginas');
 // Milisegundos de más antes de capturar, para las webs con intro o pantalla de carga (ej. --espera 6000).
 const ESPERA = Number(opcion('espera')) || 0;
 const [slug, url] = args;
@@ -41,6 +48,7 @@ if (!slug || !url || !/^[a-z0-9-]+$/.test(slug) || !/^https?:\/\//.test(url)) {
 }
 
 const DESTINO = path.join(RAIZ, 'assets', 'img', 'proyectos', slug);
+const REDES = path.join(RAIZ, 'redes', slug);
 const CACHE = path.join(AQUI, '.cache');
 const ALTO_MAX = 16000; // px de la página a 1440; más abajo no se captura
 
@@ -132,9 +140,102 @@ async function leerContexto(page, respuesta) {
   return { ...datos, xRobots, noindex: /noindex/i.test(`${datos.robots} ${xRobots}`), urlFinal: page.url() };
 }
 
+// Las secciones de la home que valen un posteo: bloques de primer nivel, a lo ancho, de 320 a 2400 px de alto,
+// salteando el hero (ya es home.webp) y el pie. Cada una se recorta a 1600 px de alto como mucho.
+// Deja la imagen en un alto máximo, cortando desde arriba.
+async function recortar(conversor, png, alto) {
+  const b64 = await conversor.evaluate(async ({ b64, alto }) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    if (img.naturalHeight <= alto) return b64;
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth;
+    c.height = alto;
+    c.getContext('2d').drawImage(img, 0, 0);
+    return c.toDataURL('image/png').split(',')[1];
+  }, { b64: png.toString('base64'), alto });
+  return Buffer.from(b64, 'base64');
+}
+
+async function capturarSecciones(page, conversor) {
+  const total = await page.evaluate(() => {
+    // Lo fijo (botones flotantes) se esconde y lo pegajoso (encabezado, títulos que acompañan) vuelve a su lugar:
+    // si no, taparía el borde de arriba de cada sección.
+    for (const el of document.querySelectorAll('body *')) {
+      const pos = getComputedStyle(el).position;
+      if (pos === 'fixed') el.style.setProperty('visibility', 'hidden', 'important');
+      if (pos === 'sticky') el.style.setProperty('position', 'relative', 'important');
+    }
+    const cands = [...document.querySelectorAll('main > section, main > div, main > article, body > section, body > div > section, section')]
+      .filter((el) => !el.closest('header, footer, nav') && !(el.parentElement && el.parentElement.closest('section')));
+    const out = [];
+    for (const el of new Set(cands)) {
+      const r = el.getBoundingClientRect();
+      const y = r.top + scrollY;
+      if (r.width < innerWidth * 0.7 || r.height < 420 || r.height > 2600 || y < innerHeight * 0.6) continue;
+      if (out.some((o) => Math.abs(o.y - y) < 160)) continue;
+      out.push({ el, y });
+    }
+    out.sort((a, b) => a.y - b.y).slice(0, 8).forEach((o, i) => o.el.setAttribute('data-cap', i));
+    return Math.min(out.length, 8);
+  });
+  const dir = path.join(REDES, 'secciones');
+  await mkdir(dir, { recursive: true });
+  let n = 0;
+  for (let i = 0; i < total; i += 1) {
+    // Playwright la ubica, espera a que quede quieta y la saca entera; si es muy alta, se recorta arriba.
+    const sec = page.locator(`[data-cap="${i}"]`);
+    let png;
+    try { png = await sec.screenshot({ type: 'png', timeout: 15000, animations: 'disabled' }); } catch { continue; }
+    png = await recortar(conversor, png, 1600);
+    const { buf } = await aWebp(conversor, png, 1440, 0.84);
+    n += 1;
+    await writeFile(path.join(dir, `${String(n).padStart(2, '0')}.webp`), buf);
+  }
+  return n;
+}
+
+// Las páginas del menú, del mismo sitio y distintas de la home: la primera pantalla de cada una (hasta 4).
+async function capturarPaginas(navegador, conversor, page, url) {
+  const base = new URL(page.url());
+  const links = await page.evaluate(() => [...document.querySelectorAll('header a[href], nav a[href]')].map((a) => a.href));
+  const urls = [...new Set(links.map((h) => { try { const u = new URL(h); u.hash = ''; return u.href; } catch { return null; } })
+    .filter((h) => h && new URL(h).origin === base.origin && new URL(h).pathname.replace(/\/$/, '') !== base.pathname.replace(/\/$/, '') && !/\.(pdf|jpg|png|zip)$/i.test(h)))].slice(0, 4);
+  const dir = path.join(REDES, 'paginas');
+  await mkdir(dir, { recursive: true });
+  let n = 0;
+  for (const u of urls) {
+    const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', locale: 'es-AR' });
+    const p = await ctx.newPage();
+    try {
+      await abrir(p, u);
+      await prepararPagina(p);
+      const { buf } = await aWebp(conversor, await p.screenshot({ type: 'png' }), 1440, 0.84);
+      n += 1;
+      await writeFile(path.join(dir, `${String(n).padStart(2, '0')}.webp`), buf);
+    } catch (err) {
+      console.error(`  no pude abrir ${u}: ${err.message.split('\n')[0]}`);
+    }
+    await ctx.close();
+  }
+  return n;
+}
+
 async function capturar(navegador, conversor, url, prefijo, partes) {
   const hechas = {};
   let contexto = null;
+
+  if (partes.includes('secciones') || partes.includes('paginas')) {
+    const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', locale: 'es-AR' });
+    const page = await ctx.newPage();
+    const respuesta = await abrir(page, url);
+    await prepararPagina(page);
+    contexto = await leerContexto(page, respuesta);
+    if (partes.includes('secciones')) hechas.secciones = await capturarSecciones(page, conversor);
+    if (partes.includes('paginas')) hechas.paginas = await capturarPaginas(navegador, conversor, page, url);
+    await ctx.close();
+  }
 
   if (partes.includes('home') || partes.includes('completa')) {
     const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', locale: 'es-AR' });

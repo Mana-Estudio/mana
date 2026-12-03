@@ -55,6 +55,11 @@ node herramientas/proyectos/generar.mjs
 | `nuevos.mjs [--json] [--dias N]` | Lista los repos de la org que todavía no están en el archivo (ni en `ignorar`, ni son plantillas), con su web y su carpeta del cerebro |
 | `capturar.mjs <slug> <url> [--antes <url>]` | Saca la home, la página entera y el celular (y la web vieja, con `--antes`) a `assets/img/proyectos/<slug>/`, en WebP. Usa el Chrome instalado; la primera vez, `npm install --prefix herramientas/proyectos` |
 | `generar.mjs` | Arma `/proyectos/`, las fichas y el carrusel de la home; borra las fichas de proyectos que ya no están |
+| `capturar.mjs <slug> <url> --solo secciones,paginas` | Para redes: cada sección grande de la home y hasta 4 páginas del menú, en `redes/<slug>/` |
+| `redes.mjs [slug ...]` | Lo mismo para todos los proyectos (o los que se pasen), de a 3 |
+| `posteos.mjs [slug ...]` | Arma los posteos de Instagram (1080×1350) en la marca de Maná, en `redes/<slug>/posteos/` |
+
+`redes/` es material para la community manager: no se publica en el sitio (`.vercelignore`, `.assetsignore`).
 
 - **Ocultar un proyecto** sin borrarlo: `"visible": false`. **Que no vuelva a salir como nuevo** un repo que no es una
   web: su nombre en `ignorar`.

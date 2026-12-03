@@ -1,0 +1,42 @@
+[
+  {
+    "tipo": "Portada",
+    "archivo": "posteos/01-portada.jpg"
+  },
+  {
+    "tipo": "Inicio",
+    "archivo": "posteos/02-inicio.jpg"
+  },
+  {
+    "tipo": "Celular",
+    "archivo": "posteos/03-celular.jpg"
+  },
+  {
+    "tipo": "Antes y ahora",
+    "archivo": "posteos/04-antes-ahora.jpg"
+  },
+  {
+    "tipo": "Sección 1",
+    "archivo": "posteos/seccion-01.jpg"
+  },
+  {
+    "tipo": "Sección 2",
+    "archivo": "posteos/seccion-02.jpg"
+  },
+  {
+    "tipo": "Sección 3",
+    "archivo": "posteos/seccion-03.jpg"
+  },
+  {
+    "tipo": "Sección 4",
+    "archivo": "posteos/seccion-04.jpg"
+  },
+  {
+    "tipo": "Sección 5",
+    "archivo": "posteos/seccion-05.jpg"
+  },
+  {
+    "tipo": "Sección 6",
+    "archivo": "posteos/seccion-06.jpg"
+  }
+]

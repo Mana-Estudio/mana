@@ -83,6 +83,22 @@ están en blanco o a medio cargar, las tapa un cartel (cookies, edad, mantenimie
 sin estilos, sin la foto principal) o muestran datos de prueba vergonzosos. Un antes roto no se usa: queda solo el
 texto de "Cómo estaba" con el link a la web.
 
+**Material para redes.** Cuando una web se da por terminada (la cierra Santiago o Damián), además de las capturas
+de la ficha se sacan las de redes y se arman sus posteos de Instagram:
+
+```
+node herramientas/proyectos/capturar.mjs <slug> <url-de-la-web> --solo secciones,paginas
+node herramientas/proyectos/posteos.mjs <slug>
+```
+
+El primero deja en `redes/<slug>/secciones/` cada sección grande de la home (después del hero) y en
+`redes/<slug>/paginas/` la primera pantalla de hasta 4 páginas del menú. El segundo arma en `redes/<slug>/posteos/`
+los posteos de 1080×1350 en la marca de Maná: portada (compu y celular), inicio, celular, antes y ahora (si hay
+antes), hasta 6 secciones y 3 páginas. `node herramientas/proyectos/redes.mjs` saca las capturas de todos los
+proyectos de una vez. `redes/` no se publica en el sitio (está en `.vercelignore` y `.assetsignore`). Miralos igual
+que las capturas: una sección vacía, cortada o tapada por un cartel se borra de `redes/<slug>/secciones/` y se vuelve
+a correr `posteos.mjs`. Después, el banco de imágenes del manual de marca se actualiza con los posteos nuevos.
+
 Para que la tarjeta de la home no tenga una mala primera impresión, el `home` de la ficha puede ser una captura más
 cuidada que ya exista en `assets/img/proyectos/` (por ejemplo `ribbly-1.webp`).
 
