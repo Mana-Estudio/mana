@@ -5,10 +5,14 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 - `index.html` — la home
 - `rubros/index.html` — todos los rubros con diseños (`/rubros/`)
 - `rubros/rubro.html` — un rubro (`/rubros/<rubro>`, por la regla de `vercel.json`)
+- `proyectos/` — el archivo de proyectos (`/proyectos/`) y una ficha por proyecto, generados desde
+  `proyectos/proyectos.json` por `herramientas/proyectos/` (abajo); `assets/js/proyectos.js` — su filtro y su recorrido
+- `.claude/skills/proyectos/` — la skill `/proyectos`, que sube las webs nuevas de la semana (abajo)
 - `assets/css/styles.css` — estilos
-- `assets/js/main.js` — animaciones (GSAP + Motion) y carrusel de proyectos
+- `assets/js/main.js` — animaciones (GSAP + Motion)
 - `assets/js/hero.js` — el hero y el carrusel en arco de "Qué hacemos" (abajo)
-- `assets/img/proyectos/` — imágenes reales de los proyectos (la figura y el logo de Polackio; el logo y las capturas de Ribbly)
+- `assets/img/proyectos/` — imágenes reales de los proyectos: sueltas, las elegidas a mano (la figura y el logo de
+  Polackio, las capturas de Ribbly); en `<slug>/`, las capturas de cada ficha
 - `assets/js/hablemos.js` — el formulario de contacto "Hablemos" (abajo)
 - `assets/js/micro.js` — microinteracciones (abajo)
 - `legal/` — aviso legal, privacidad, cookies y botón de arrepentimiento; `assets/js/legal.js` — el aviso de cookies (abajo)
@@ -20,11 +24,43 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
   (Ribbly, Florencia Passini, Bramanti) en tono azul; en pantallas verticales usa las capturas de celular. Solo se
   mueve mientras se ve, y se queda quieta con "reducir movimiento" o con el formulario abierto. Mientras el hero está
   debajo, el encabezado es transparente con letras blancas (`on-dark` en `hero.js`); después vuelve a ser el de siempre.
-  Los tres datos de abajo (respuesta, archivo, quiénes) se cambian a mano en `index.html`.
+  Los tres datos de abajo (respuesta, archivo, quiénes) se cambian a mano en `index.html`, salvo el número de
+  proyectos del archivo, que lo pone `generar.mjs`.
 - **Qué hacemos**: las tarjetas de proyectos van sobre el borde de una rueda grande. Gira sola cada pocos segundos, se
-  arrastra, se mueve con las flechas y una tarjeta del costado se trae al centro con un clic; la del centro abre el
-  sitio. Para sumar una, se agrega otro `.arc-card` en `index.html` (mejor 7 o más, para que el giro no se vea).
-  Sin JS es una tira que se desliza.
+  arrastra, se mueve con las flechas y una tarjeta del costado se trae al centro con un clic; la del centro abre su
+  ficha. Las tarjetas no se tocan a mano: son las capturas de celular de los proyectos con `"home": true` en
+  `proyectos/proyectos.json`, y las escribe `generar.mjs` entre `<!-- proyectos:arco -->` y `<!-- /proyectos:arco -->`
+  (si hay menos de 7, repite capturas de los mismos proyectos para que el giro no se vea). Sin JS es una tira que se
+  desliza. Debajo, "Ver los N proyectos" lleva a `/proyectos/`; el número (`data-proyectos-total`) también lo pone
+  `generar.mjs`.
+
+## Proyectos: el archivo y las fichas
+
+`/proyectos/` es la grilla de todo lo que hicimos: los destacados van en una tarjeta ancha (dos columnas) y el más
+nuevo de la semana lleva el cartel "Destacado de la semana". Se filtra por estado (clientes, propuestas, plantillas, en
+desarrollo). Cada tarjeta abre `/proyectos/<slug>/`, la ficha: qué es, la web en computadora y en el celular, **el
+cliente, cómo estaba, qué le faltaba y qué resolvimos**, un recorrido por la página entera (en computadora baja sola
+mientras se lee el texto de al lado) y, si hay captura de la web vieja, el antes y después.
+
+Todo sale de `proyectos/proyectos.json` (los campos están en
+`.claude/skills/proyectos/references/ficha.md`). Las páginas son HTML estático: después de tocar el JSON, se
+regeneran con
+
+```bash
+node herramientas/proyectos/generar.mjs
+```
+
+| Script | Qué hace |
+| --- | --- |
+| `nuevos.mjs [--json] [--dias N]` | Lista los repos de la org que todavía no están en el archivo (ni en `ignorar`), con su web y su carpeta del cerebro |
+| `capturar.mjs <slug> <url> [--antes <url>]` | Saca la home, la página entera y el celular (y la web vieja, con `--antes`) a `assets/img/proyectos/<slug>/`, en WebP. Usa el Chrome instalado; la primera vez, `npm install --prefix herramientas/proyectos` |
+| `generar.mjs` | Arma `/proyectos/`, las fichas y el carrusel de la home; borra las fichas de proyectos que ya no están |
+
+- **Ocultar un proyecto** sin borrarlo: `"visible": false`. **Que no vuelva a salir como nuevo** un repo que no es una
+  web: su nombre en `ignorar`.
+- **La skill `/proyectos`** (en Claude Code, desde este repo) hace la semana entera: busca lo nuevo, lee el repo y el
+  cerebro, saca las capturas, escribe las fichas sin inventar nada, regenera, sube una rama con su PR y avisa cuántas
+  webs se sumaron. Se puede programar para que corra sola los domingos.
 
 ## Rubros de la home: los que trabajamos
 

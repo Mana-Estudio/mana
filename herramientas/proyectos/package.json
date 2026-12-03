@@ -1,0 +1,14 @@
+{
+  "name": "mana-proyectos",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas de /proyectos/: buscar webs nuevas en la org, sacarles capturas y generar las páginas.",
+  "scripts": {
+    "nuevos": "node nuevos.mjs",
+    "capturar": "node capturar.mjs",
+    "generar": "node generar.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}
