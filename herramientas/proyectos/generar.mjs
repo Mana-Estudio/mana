@@ -183,13 +183,8 @@ async function tarjeta(p, i, ancha) {
   if (portada.mockup) {
     media = `<span class="pj-mock">${await mockup(portada.mockup)}</span>`;
   } else {
-    const ventana = c.home
-      ? `<span class="pj-win"><span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></span>${pantalla(c.home, ancha && portada.video, portada.poster)}</span>`
-      : '';
-    const telefono = ancha && c.movil && c.movil.length
-      ? `<span class="pj-phone">${pantalla(movilSrc(c.movil[0]), portada.videoMovil)}</span>`
-      : '';
-    media = `${ventana}${telefono}`;
+    // La primera pantalla entera, en 16:9 (sin marco ni recortes).
+    media = c.home ? `<span class="pj-full">${pantalla(c.home, ancha && portada.video, portada.poster)}</span>` : '';
   }
 
   return `<li class="pj-item${ancha ? ' pj-wide' : ''}" data-estado="${est}" data-rubro="${claveRubro(p.rubro)}">
