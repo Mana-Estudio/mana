@@ -33,10 +33,13 @@ solo ve los repos públicos; si se sospecha que falta alguno privado, decilo en 
 
 - Si no hay nada nuevo, el resumen es una línea ("Esta semana no hubo webs nuevas en Mana-Estudio") y no se commitea
   nada.
-- Un repo que no es una web (herramientas, librerías, el cerebro, pruebas) va a `ignorar` en `proyectos.json`, así
-  no vuelve a salir. Anotalo en el resumen.
-- Un repo sin web publicada todavía: se puede sumar como `"estado": "desarrollo"` sin capturas (solo si hay algo que
-  contar) o dejarlo para la semana que viene. No inventes una portada.
+- Un repo que no es una web de un cliente (herramientas, librerías, el cerebro, pruebas) va a `ignorar` en
+  `proyectos.json`, así no vuelve a salir. Anotalo en el resumen.
+- **Las plantillas no van al archivo**: los diseños propios para vender por rubro (como la de abogados) ya se ven en
+  `/rubros/`. `nuevos.mjs` ya saltea los repos que empiezan con `plantilla`; si aparece otra con otro nombre, va a
+  `ignorar`.
+- Un repo sin web publicada todavía: se puede sumar sin capturas, con un dibujo de `mockups/` (solo si hay algo que
+  contar), o dejarlo para la semana que viene. No inventes una portada.
 
 ## 2. Juntar el contexto de cada web
 
@@ -84,17 +87,16 @@ de la grilla: lo nuevo arriba). Los campos, qué va en cada uno y cómo escribir
 
 Lo esencial:
 
-- `estado`: `cliente` (trabajo pagado o acordado), `propuesta` (rediseño o demo que le mostramos a un prospecto),
-  `plantilla` (diseño propio para vender por rubro) o `desarrollo` (producto o sistema que todavía no está publicado).
-  Sale del cerebro o del `CLAUDE.md`; si no se puede saber, `propuesta`.
+- **Todos van como clientes.** No se pone `estado` (sin él, la ficha dice "Cliente") y ningún texto dice
+  "propuesta", "demo" ni "prospecto": el resumen arranca por lo que es ("Web para…", "Web nueva para…").
 - `fecha`: hoy. `destacado`: la mejor web de la semana (tarjeta ancha y el cartel "Destacado de la semana"); como
   mucho una por semana, y que sea la más linda, no la más grande.
 - `home: true` solo si está entre las más lindas de todo el archivo: entra al carrusel de la home. La home tiene que
   quedar con 4 a 6; si sumás una, sacale `home` a la más floja.
 - **Nada inventado.** Cada problema y cada solución tiene que poder señalarse en una fuente (el cerebro, el `PLAN.md`,
   la captura del antes). Si no hay material para "qué le faltaba", se omite el campo: la ficha se arma igual.
-- Una web de un prospecto con `noindex` se publica igual (todas nuestras demos lo tienen), pero si el cerebro dice que
-  no se muestre, o que el cliente pidió reserva, va con `"visible": false`.
+- Una web con `noindex` se publica igual (todas las nuestras lo tienen mientras están en revisión), pero si el cerebro
+  dice que no se muestre, o que el cliente pidió reserva, va con `"visible": false`.
 
 Al terminar, `actualizado` (arriba del archivo) va con la fecha de hoy.
 
@@ -126,7 +128,7 @@ Terminá con un resumen corto, en este formato:
 
 ```
 Esta semana se subieron N webs a Mana-Estudio y ya están en /proyectos/:
-- Nombre (rubro, estado): link a la ficha
+- Nombre (rubro): link a la ficha
 - ...
 Destacado de la semana: Nombre.
 En la home: Nombre (si cambió).

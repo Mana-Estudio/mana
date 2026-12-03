@@ -190,6 +190,7 @@ async function tarjeta(p, i, ancha) {
 }
 
 async function paginaIndice() {
+  // El filtro sale solo si hay proyectos en más de un estado.
   const cuenta = {};
   for (const p of todos) cuenta[estadoDe(p)] = (cuenta[estadoDe(p)] || 0) + 1;
   const chips = [`<button type="button" class="chip" data-pj-filtro="" aria-pressed="true">Todos<span>${dos(total)}</span></button>`]
@@ -209,10 +210,10 @@ async function paginaIndice() {
 <span class="rh-line">${palabras('hicimos.')}<sup class="mono" style="font-size: 0.14em; letter-spacing: 0; font-weight: 400; vertical-align: top; margin-left: 0.2em; position: relative; top: 0.5em">${dos(total)}</sup></span>
 </h1>
 <div class="rh-foot">
-<p class="rh-lead" data-g="fade">Webs para clientes, propuestas de rediseño y lo que tenemos en desarrollo. Cada una tiene su ficha: cómo estaba, qué le faltaba y qué resolvimos.</p>
-<div class="chips" data-pj-filtros data-g="fade" role="group" aria-label="Filtrar proyectos" hidden>
+<p class="rh-lead" data-g="fade">Webs que hicimos para nuestros clientes. Cada una tiene su ficha: cómo estaba, qué le faltaba y qué resolvimos.</p>
+${chips.length > 2 ? `<div class="chips" data-pj-filtros data-g="fade" role="group" aria-label="Filtrar proyectos" hidden>
 ${chips.join('\n')}
-</div>
+</div>` : ''}
 </div>
 </section>
 

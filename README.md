@@ -37,8 +37,8 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 ## Proyectos: el archivo y las fichas
 
 `/proyectos/` es la grilla de todo lo que hicimos: los destacados van en una tarjeta ancha (dos columnas) y el más
-nuevo de la semana lleva el cartel "Destacado de la semana". Se filtra por estado (clientes, propuestas, plantillas, en
-desarrollo). Cada tarjeta abre `/proyectos/<slug>/`, la ficha: qué es, la web en computadora y en el celular, **el
+nuevo de la semana lleva el cartel "Destacado de la semana". Van todos como clientes y las plantillas no entran (se ven
+en `/rubros/`). Cada tarjeta abre `/proyectos/<slug>/`, la ficha: qué es, la web en computadora y en el celular, **el
 cliente, cómo estaba, qué le faltaba y qué resolvimos**, un recorrido por la página entera (en computadora baja sola
 mientras se lee el texto de al lado) y, si hay captura de la web vieja, el antes y después.
 
@@ -52,7 +52,7 @@ node herramientas/proyectos/generar.mjs
 
 | Script | Qué hace |
 | --- | --- |
-| `nuevos.mjs [--json] [--dias N]` | Lista los repos de la org que todavía no están en el archivo (ni en `ignorar`), con su web y su carpeta del cerebro |
+| `nuevos.mjs [--json] [--dias N]` | Lista los repos de la org que todavía no están en el archivo (ni en `ignorar`, ni son plantillas), con su web y su carpeta del cerebro |
 | `capturar.mjs <slug> <url> [--antes <url>]` | Saca la home, la página entera y el celular (y la web vieja, con `--antes`) a `assets/img/proyectos/<slug>/`, en WebP. Usa el Chrome instalado; la primera vez, `npm install --prefix herramientas/proyectos` |
 | `generar.mjs` | Arma `/proyectos/`, las fichas y el carrusel de la home; borra las fichas de proyectos que ya no están |
 

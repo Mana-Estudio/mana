@@ -5,7 +5,8 @@
 //   node herramientas/proyectos/nuevos.mjs --dias 7   solo repos creados en los últimos 7 días
 //
 // Un repo cuenta como "ya subido" si su nombre está en el `repo` de algún proyecto de proyectos/proyectos.json, o si
-// su web es la `url` de alguno. Los de `ignorar` (este sitio, el cerebro, herramientas) no se listan nunca.
+// su web es la `url` de alguno. Los de `ignorar` (este sitio, el cerebro, herramientas) y las plantillas
+// (repos que empiezan con "plantilla", que se muestran en /rubros/) no se listan nunca.
 // Lee los repos con `gh` si está instalado (ve también los privados); si no, con la API pública de GitHub.
 // Con la variable GITHUB_TOKEN, la API también ve los privados.
 
@@ -80,7 +81,7 @@ const repos = conGh() || (await conApi());
 const desde = dias ? Date.now() - dias * 86400000 : 0;
 const candidatos = repos
   .filter((r) => !r.archived && !r.fork)
-  .filter((r) => !ignorar.has(r.name.toLowerCase()))
+  .filter((r) => !ignorar.has(r.name.toLowerCase()) && !/^plantilla/i.test(r.name))
   .filter((r) => !subidos.has(r.name.toLowerCase()) && !(r.homepage && subidos.has(limpiar(r.homepage))))
   .filter((r) => !desde || new Date(r.created_at).getTime() >= desde)
   .sort((a, b) => b.created_at.localeCompare(a.created_at));

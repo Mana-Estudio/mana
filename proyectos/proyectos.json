@@ -2,21 +2,25 @@
   "org": "Mana-Estudio",
   "sitio": "https://mana-sigma-sandy.vercel.app",
   "actualizado": "2026-12-03",
-  "ignorar": ["mana", "cerebro", "radar-panel"],
+  "ignorar": [
+    "mana",
+    "cerebro",
+    "radar-panel",
+    "plantilla-juridico"
+  ],
   "proyectos": [
     {
       "slug": "nan-arquitectos",
       "nombre": "NAN Arquitectos",
       "tipo": "Rediseño de web",
       "rubro": "Arquitectura",
-      "estado": "propuesta",
       "lugar": "Pontevedra",
       "fecha": "2026-12-03",
       "destacado": true,
       "url": "https://nan-arquitectos.vercel.app/nanarquitectura/",
       "repo": "Mana-Estudio/nanarquitectos",
       "color": "#ECE8E1",
-      "resumen": "Propuesta de web nueva para un estudio de arquitectura e interiorismo de Pontevedra: la obra a pantalla completa, fichas editoriales y un sitio sin nada que hackear.",
+      "resumen": "Web nueva para un estudio de arquitectura e interiorismo de Pontevedra: la obra a pantalla completa, fichas editoriales y un sitio sin nada que hackear.",
       "cliente": "Estudio de arquitectura e interiorismo en Pontevedra (Galicia). Hace clínicas, hostelería, comercio, oficinas y vivienda.",
       "antes": {
         "url": "https://www.nanarquitectos.com/",
@@ -40,12 +44,24 @@
         "Cuatro ítems de menú y el filtro por categoría en el mismo listado.",
         "Un H1 por página, textos alternativos, direcciones cortas, datos estructurados y sitemap."
       ],
-      "funcionalidades": ["Obra a pantalla completa", "Filtro por categoría", "Ficha por proyecto", "Galería a pantalla completa", "Pensada primero para el celular"],
-      "stack": ["Astro", "GSAP", "Lenis"],
+      "funcionalidades": [
+        "Obra a pantalla completa",
+        "Filtro por categoría",
+        "Ficha por proyecto",
+        "Galería a pantalla completa",
+        "Pensada primero para el celular"
+      ],
+      "stack": [
+        "Astro",
+        "GSAP",
+        "Lenis"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/nan-1.webp",
         "completa": "/assets/img/proyectos/nan-arquitectos/completa.webp",
-        "movil": ["/assets/img/proyectos/nan-arquitectos/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/nan-arquitectos/movil.webp"
+        ]
       }
     },
     {
@@ -53,24 +69,36 @@
       "nombre": "INIZIO",
       "tipo": "Rediseño de web",
       "rubro": "Arquitectura",
-      "estado": "propuesta",
       "lugar": "Pozuelo de Alarcón, Madrid",
       "fecha": "2026-12-03",
       "url": "https://inizio.manaestudio.ar/",
       "repo": "Mana-Estudio/inizio",
       "color": "#E3EAEE",
-      "resumen": "Propuesta de web nueva para un estudio de arquitectura que hace casas unifamiliares a medida en Madrid oeste, con un listado de proyectos que se abre en su ficha sin cortes.",
+      "resumen": "Web nueva para un estudio de arquitectura que hace casas unifamiliares a medida en Madrid oeste, con un listado de proyectos que se abre en su ficha sin cortes.",
       "cliente": "Estudio de arquitectura en Pozuelo de Alarcón: casas unifamiliares a medida, proyecto y dirección de obra en Madrid, Majadahonda, Las Rozas y alrededores. También trabaja con promotoras.",
       "antes": {
         "url": "https://www.inizio.es/",
-        "texto": "La web que tiene hoy, en inizio.es. La propuesta reordena todo alrededor de sus casas: proyectos destacados, cómo trabajan de la parcela a la llave y una sección para promotoras."
+        "texto": "La web que tiene hoy, en inizio.es. La web nueva reordena todo alrededor de sus casas: proyectos destacados, cómo trabajan de la parcela a la llave y una sección para promotoras."
       },
-      "funcionalidades": ["Proyectos destacados", "Ficha por casa", "Cómo trabajamos, de la parcela a la llave", "Sección para promotoras", "Diario", "Formulario para contar la parcela"],
-      "stack": ["Astro", "View Transitions", "Web Animations API"],
+      "funcionalidades": [
+        "Proyectos destacados",
+        "Ficha por casa",
+        "Cómo trabajamos, de la parcela a la llave",
+        "Sección para promotoras",
+        "Diario",
+        "Formulario para contar la parcela"
+      ],
+      "stack": [
+        "Astro",
+        "View Transitions",
+        "Web Animations API"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/inizio/home.webp",
         "completa": "/assets/img/proyectos/inizio/completa.webp",
-        "movil": ["/assets/img/proyectos/inizio/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/inizio/movil.webp"
+        ]
       }
     },
     {
@@ -85,12 +113,24 @@
       "color": "#E9E5DE",
       "resumen": "Web para un estudio de arquitectos, aparejadores e ingenieros que diseña y dirige viviendas unifamiliares, promociones y edificios, con un presupuesto que se calcula en un minuto.",
       "cliente": "Estudio de arquitectura en Boadilla del Monte, Madrid: un solo equipo de arquitectos, aparejadores e ingenieros, de la primera idea a la entrega de llaves.",
-      "funcionalidades": ["Proyectos destacados", "Calculadora de presupuesto", "Cómo trabajamos", "Opiniones", "Preguntas frecuentes", "Blog", "WhatsApp y llamada"],
-      "stack": ["Astro"],
+      "funcionalidades": [
+        "Proyectos destacados",
+        "Calculadora de presupuesto",
+        "Cómo trabajamos",
+        "Opiniones",
+        "Preguntas frecuentes",
+        "Blog",
+        "WhatsApp y llamada"
+      ],
+      "stack": [
+        "Astro"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/2m-arquitectos/home.webp",
         "completa": "/assets/img/proyectos/2m-arquitectos/completa.webp",
-        "movil": ["/assets/img/proyectos/2m-arquitectos/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/2m-arquitectos/movil.webp"
+        ]
       }
     },
     {
@@ -119,14 +159,28 @@
         "Un editor para armar el regalo y verlo en vivo, el cobro con Mercado Pago y el envío por link.",
         "Portal del cliente y panel de administración."
       ],
-      "funcionalidades": ["Editor de regalos", "Mercado Pago", "Envío por link y WhatsApp", "Portal del cliente", "Panel de administración"],
-      "stack": ["Next.js", "Supabase", "Mercado Pago", "Tailwind"],
+      "funcionalidades": [
+        "Editor de regalos",
+        "Mercado Pago",
+        "Envío por link y WhatsApp",
+        "Portal del cliente",
+        "Panel de administración"
+      ],
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "Mercado Pago",
+        "Tailwind"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/ribbly-1.webp",
         "completa": "/assets/img/proyectos/ribbly/completa.webp",
         "movil": [
           "/assets/img/proyectos/ribbly-m1.webp",
-          { "src": "/assets/img/proyectos/ribbly-m3.webp", "texto": "Juegos en el regalo" }
+          {
+            "src": "/assets/img/proyectos/ribbly-m3.webp",
+            "texto": "Juegos en el regalo"
+          }
         ]
       },
       "portada": {
@@ -165,14 +219,28 @@
         "Formulario propio que también llega por WhatsApp, y un presupuestador por pasos.",
         "Fichas de obra con antes y después, videos, reseñas de Google y versión en inglés."
       ],
-      "funcionalidades": ["Fichas de obra", "Antes y después", "Presupuesto por pasos", "Promociones en venta", "Journal", "Versión en inglés"],
-      "stack": ["Astro", "Cloudflare Workers", "Motion"],
+      "funcionalidades": [
+        "Fichas de obra",
+        "Antes y después",
+        "Presupuesto por pasos",
+        "Promociones en venta",
+        "Journal",
+        "Versión en inglés"
+      ],
+      "stack": [
+        "Astro",
+        "Cloudflare Workers",
+        "Motion"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/bramanti-1.webp",
         "completa": "/assets/img/proyectos/bramanti-arquitectos/completa.webp",
         "movil": [
           "/assets/img/proyectos/bramanti-m1.webp",
-          { "src": "/assets/img/proyectos/bramanti-m2.webp", "texto": "Obras en video" }
+          {
+            "src": "/assets/img/proyectos/bramanti-m2.webp",
+            "texto": "Obras en video"
+          }
         ]
       },
       "portada": {
@@ -193,14 +261,25 @@
       "color": "#F1E9E1",
       "resumen": "El portfolio de una pintora: las obras al frente, cada una con su ficha, y las consultas por una obra disponible o un encargo, directo a WhatsApp.",
       "cliente": "Pintora de Adrogué, Buenos Aires: pintura abstracta y naturaleza al óleo, obras disponibles, encargos a medida y envíos.",
-      "funcionalidades": ["Ficha por obra", "Obras disponibles", "Encargos", "WhatsApp"],
-      "stack": ["React", "Vite"],
+      "funcionalidades": [
+        "Ficha por obra",
+        "Obras disponibles",
+        "Encargos",
+        "WhatsApp"
+      ],
+      "stack": [
+        "React",
+        "Vite"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/florpassini-1.webp",
         "completa": "/assets/img/proyectos/florencia-passini/completa.webp",
         "movil": [
           "/assets/img/proyectos/florpassini-m1.webp",
-          { "src": "/assets/img/proyectos/florpassini-m3.webp", "texto": "La artista" }
+          {
+            "src": "/assets/img/proyectos/florpassini-m3.webp",
+            "texto": "La artista"
+          }
         ]
       },
       "portada": {
@@ -219,36 +298,29 @@
       "color": "#E4E9F1",
       "resumen": "Portfolio y captación de clientes para figuras de colección impresas en resina y pintadas a mano: las figuras se pintan solas al pasar el mouse, y el cotizador da el precio en vivo.",
       "cliente": "Polackio impresiones 3D, de Fede Kolarik: figuras de colección impresas en resina y pintadas a mano, a la escala que se pida.",
-      "funcionalidades": ["Figuras que se pintan con el mouse", "Proceso en 3D con el scroll", "Galería por franquicia", "Cotizador con precio en vivo", "Feed de Instagram que se actualiza solo", "Panel de administración"],
-      "stack": ["Next.js", "three.js", "GSAP", "Supabase"],
+      "funcionalidades": [
+        "Figuras que se pintan con el mouse",
+        "Proceso en 3D con el scroll",
+        "Galería por franquicia",
+        "Cotizador con precio en vivo",
+        "Feed de Instagram que se actualiza solo",
+        "Panel de administración"
+      ],
+      "stack": [
+        "Next.js",
+        "three.js",
+        "GSAP",
+        "Supabase"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/polackio/home.webp",
         "completa": "/assets/img/proyectos/polackio/completa.webp",
-        "movil": ["/assets/img/proyectos/polackio/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/polackio/movil.webp"
+        ]
       },
       "portada": {
         "mockupMovil": "polackio-arco"
-      }
-    },
-    {
-      "slug": "rios-asociados",
-      "nombre": "Ríos & Asociados",
-      "tipo": "Web corporativa",
-      "rubro": "Jurídico",
-      "estado": "plantilla",
-      "lugar": "Madrid",
-      "fecha": "2026-11-27",
-      "url": "https://plantilla-juridico.manaestudio.ar/",
-      "repo": "Mana-Estudio/plantilla-juridico",
-      "color": "#F1E6E2",
-      "resumen": "La plantilla de Maná para despachos de abogados en España: 29 páginas, cotizadores y calculadoras que consiguen consultas. El despacho del ejemplo no existe.",
-      "cliente": "Un despacho de ejemplo en Chamberí, Madrid. Es la base para todas las webs del rubro jurídico.",
-      "funcionalidades": ["Presupuesto de honorarios", "Indemnización por despido", "Reparto de una herencia", "¿Estoy a tiempo de reclamar?", "Intereses por impago", "Comparador de divorcio", "Sin cookies ni scripts de terceros"],
-      "stack": ["Astro", "Cloudflare Workers"],
-      "capturas": {
-        "home": "/assets/img/proyectos/juridico-1.webp",
-        "completa": "/assets/img/proyectos/rios-asociados/completa.webp",
-        "movil": ["/assets/img/proyectos/rios-asociados/movil.webp"]
       }
     },
     {
@@ -256,18 +328,25 @@
       "nombre": "Madehome",
       "tipo": "Web corporativa",
       "rubro": "Arquitectura",
-      "estado": "propuesta",
       "lugar": "Madrid",
       "fecha": "2026-11-27",
       "url": "https://madehome.manaestudio.ar/",
       "color": "#ECE7E1",
-      "resumen": "Propuesta de web para un estudio que hace casas modulares y de obra, llave en mano y a precio cerrado, con un presupuesto que se calcula en dos minutos.",
+      "resumen": "Web para un estudio que hace casas modulares y de obra, llave en mano y a precio cerrado, con un presupuesto que se calcula en dos minutos.",
       "cliente": "Estudio de arquitectura en Madrid: casas modulares y de obra tradicional, de una y dos plantas, llave en mano y a precio cerrado.",
-      "funcionalidades": ["Catálogo de casas", "Calculadora de presupuesto", "Infografías antes de firmar", "Opiniones de Google", "WhatsApp y llamada"],
+      "funcionalidades": [
+        "Catálogo de casas",
+        "Calculadora de presupuesto",
+        "Infografías antes de firmar",
+        "Opiniones de Google",
+        "WhatsApp y llamada"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/madehome-1.webp",
         "completa": "/assets/img/proyectos/madehome/completa.webp",
-        "movil": ["/assets/img/proyectos/madehome/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/madehome/movil.webp"
+        ]
       }
     },
     {
@@ -275,18 +354,24 @@
       "nombre": "Aldara",
       "tipo": "Web corporativa",
       "rubro": "Construcción",
-      "estado": "propuesta",
       "lugar": "Madrid",
       "fecha": "2026-11-27",
       "url": "https://aldara.manaestudio.ar/",
       "color": "#E3ECE6",
-      "resumen": "Propuesta de web para una constructora de edificios: obras por sector, obras terminadas, el método de trabajo y un presupuesto de obra.",
+      "resumen": "Web para una constructora de edificios: obras por sector, obras terminadas, el método de trabajo y un presupuesto de obra.",
       "cliente": "Constructora en Madrid que hace hoteles, residencias, viviendas y naves para promotoras, fondos, empresas y ayuntamientos.",
-      "funcionalidades": ["Obras por sector", "Obras terminadas", "Cómo llevamos una obra", "Presupuesto de obra"],
+      "funcionalidades": [
+        "Obras por sector",
+        "Obras terminadas",
+        "Cómo llevamos una obra",
+        "Presupuesto de obra"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/aldara-1.webp",
         "completa": "/assets/img/proyectos/aldara/completa.webp",
-        "movil": ["/assets/img/proyectos/aldara/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/aldara/movil.webp"
+        ]
       }
     },
     {
@@ -294,18 +379,26 @@
       "nombre": "Clínica Odontal",
       "tipo": "Web corporativa",
       "rubro": "Odontología",
-      "estado": "propuesta",
       "lugar": "Madrid",
       "fecha": "2026-11-27",
       "url": "https://odontal.manaestudio.ar/",
       "color": "#DDE9E8",
-      "resumen": "Propuesta de web para una clínica dental de toda la vida en el centro de Madrid: tratamientos, la primera visita paso a paso y qué hacer ante una urgencia.",
+      "resumen": "Web para una clínica dental de toda la vida en el centro de Madrid: tratamientos, la primera visita paso a paso y qué hacer ante una urgencia.",
       "cliente": "Clínica dental junto a Sol, en Madrid centro, desde 1982: implantes, ortodoncia invisible, estética, podología y fisioterapia.",
-      "funcionalidades": ["Tratamientos", "Primera visita paso a paso", "Urgencias", "Equipo", "Opiniones", "Te llamamos"],
+      "funcionalidades": [
+        "Tratamientos",
+        "Primera visita paso a paso",
+        "Urgencias",
+        "Equipo",
+        "Opiniones",
+        "Te llamamos"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/odontal-1.webp",
         "completa": "/assets/img/proyectos/clinica-odontal/completa.webp",
-        "movil": ["/assets/img/proyectos/clinica-odontal/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/clinica-odontal/movil.webp"
+        ]
       }
     },
     {
@@ -313,18 +406,25 @@
       "nombre": "Solaro",
       "tipo": "Web corporativa",
       "rubro": "Energía solar",
-      "estado": "propuesta",
       "lugar": "Madrid",
       "fecha": "2026-11-27",
       "url": "https://solaro.manaestudio.ar/",
       "color": "#FBF0D9",
-      "resumen": "Propuesta de web para una instaladora de placas solares y aerotermia, con una calculadora de cuánto se ahorra con placas en el tejado.",
+      "resumen": "Web para una instaladora de placas solares y aerotermia, con una calculadora de cuánto se ahorra con placas en el tejado.",
       "cliente": "Ingenieros eléctricos e instaladores autorizados en la Comunidad de Madrid: placas solares, aerotermia, baterías y cargadores, del estudio del tejado al mantenimiento.",
-      "funcionalidades": ["Calculadora de ahorro", "Un camino para cada tejado", "Instalaciones en marcha", "Comunidades de vecinos", "Opiniones"],
+      "funcionalidades": [
+        "Calculadora de ahorro",
+        "Un camino para cada tejado",
+        "Instalaciones en marcha",
+        "Comunidades de vecinos",
+        "Opiniones"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/solaro-1.webp",
         "completa": "/assets/img/proyectos/solaro/completa.webp",
-        "movil": ["/assets/img/proyectos/solaro/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/solaro/movil.webp"
+        ]
       }
     },
     {
@@ -332,18 +432,25 @@
       "nombre": "Inmobiliarias Encuentro",
       "tipo": "Web + buscador",
       "rubro": "Inmobiliaria",
-      "estado": "propuesta",
       "lugar": "Madrid y Sevilla",
       "fecha": "2026-11-27",
       "url": "https://iencuentro.manaestudio.ar/",
       "color": "#F3ECDF",
-      "resumen": "Propuesta de web para una red de inmobiliarias de barrio: buscador de pisos en venta y en alquiler, las oficinas de la red y una valoración gratis.",
+      "resumen": "Web para una red de inmobiliarias de barrio: buscador de pisos en venta y en alquiler, las oficinas de la red y una valoración gratis.",
       "cliente": "Red de oficinas inmobiliarias en Madrid y Sevilla: compra, venta y alquiler de pisos con la oficina del barrio.",
-      "funcionalidades": ["Buscador de pisos", "Venta y alquiler", "Mapa de oficinas", "Valoración gratis", "Opiniones"],
+      "funcionalidades": [
+        "Buscador de pisos",
+        "Venta y alquiler",
+        "Mapa de oficinas",
+        "Valoración gratis",
+        "Opiniones"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/iencuentro-1.webp",
         "completa": "/assets/img/proyectos/inmobiliarias-encuentro/completa.webp",
-        "movil": ["/assets/img/proyectos/inmobiliarias-encuentro/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/inmobiliarias-encuentro/movil.webp"
+        ]
       }
     },
     {
@@ -351,18 +458,25 @@
       "nombre": "Jarmauto",
       "tipo": "Web + stock",
       "rubro": "Automoción",
-      "estado": "propuesta",
       "lugar": "Madrid",
       "fecha": "2026-11-27",
       "url": "https://jarmauto.manaestudio.ar/",
       "color": "#E6E9EE",
-      "resumen": "Propuesta de web para un concesionario oficial: el stock de coches nuevos y de ocasión, la tasación del coche propio y la compra en cuatro pasos.",
+      "resumen": "Web para un concesionario oficial: el stock de coches nuevos y de ocasión, la tasación del coche propio y la compra en cuatro pasos.",
       "cliente": "Concesionario oficial Audi, Volkswagen y Volkswagen Comerciales en Madrid desde 1989: coches nuevos, de ocasión, renting y taller oficial.",
-      "funcionalidades": ["Stock de coches", "Tasación del coche", "De la web a las llaves en cuatro pasos", "Sedes", "WhatsApp y llamada"],
+      "funcionalidades": [
+        "Stock de coches",
+        "Tasación del coche",
+        "De la web a las llaves en cuatro pasos",
+        "Sedes",
+        "WhatsApp y llamada"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/jarmauto-1.webp",
         "completa": "/assets/img/proyectos/jarmauto/completa.webp",
-        "movil": ["/assets/img/proyectos/jarmauto/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/jarmauto/movil.webp"
+        ]
       }
     },
     {
@@ -370,18 +484,25 @@
       "nombre": "A.C. Logística",
       "tipo": "Web corporativa",
       "rubro": "Logística",
-      "estado": "propuesta",
       "lugar": "Valencia y Madrid",
       "fecha": "2026-11-27",
       "url": "https://aclogistica.manaestudio.ar/",
       "color": "#DFE8F3",
-      "resumen": "Propuesta de web para un transitario: servicios por tipo de carga, certificados que respaldan cada envío y herramientas gratis para importar y exportar.",
+      "resumen": "Web para un transitario: servicios por tipo de carga, certificados que respaldan cada envío y herramientas gratis para importar y exportar.",
       "cliente": "Transitario y representante aduanero en Valencia y Madrid: transporte marítimo, aéreo y por carretera, despacho de aduanas y almacenaje.",
-      "funcionalidades": ["Servicios por tipo de carga", "Certificados y seguros", "Herramientas para importar y exportar", "Área de clientes", "Pedir presupuesto"],
+      "funcionalidades": [
+        "Servicios por tipo de carga",
+        "Certificados y seguros",
+        "Herramientas para importar y exportar",
+        "Área de clientes",
+        "Pedir presupuesto"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/aclogistica-1.webp",
         "completa": "/assets/img/proyectos/ac-logistica/completa.webp",
-        "movil": ["/assets/img/proyectos/ac-logistica/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/ac-logistica/movil.webp"
+        ]
       }
     },
     {
@@ -389,18 +510,26 @@
       "nombre": "Los 33",
       "tipo": "Web + reservas",
       "rubro": "Gastronomía",
-      "estado": "propuesta",
       "lugar": "Madrid",
       "fecha": "2026-11-27",
       "url": "https://los33.manaestudio.ar/",
       "color": "#EDE3D8",
-      "resumen": "Propuesta de web para una parrilla uruguaya: la carta, los platos más nombrados y un aviso de cuándo se abren las reservas de cada fecha.",
+      "resumen": "Web para una parrilla uruguaya: la carta, los platos más nombrados y un aviso de cuándo se abren las reservas de cada fecha.",
       "cliente": "Parrilla uruguaya a la leña en la plaza de las Salesas, Madrid.",
-      "funcionalidades": ["Carta", "Reservas", "Cuenta atrás para reservar", "Grupos", "Tarjeta regalo", "Cómo llegar"],
+      "funcionalidades": [
+        "Carta",
+        "Reservas",
+        "Cuenta atrás para reservar",
+        "Grupos",
+        "Tarjeta regalo",
+        "Cómo llegar"
+      ],
       "capturas": {
         "home": "/assets/img/proyectos/los33-1.webp",
         "completa": "/assets/img/proyectos/los-33/completa.webp",
-        "movil": ["/assets/img/proyectos/los-33/movil.webp"]
+        "movil": [
+          "/assets/img/proyectos/los-33/movil.webp"
+        ]
       }
     },
     {
@@ -408,13 +537,22 @@
       "nombre": "FitCore",
       "tipo": "Plataforma",
       "rubro": "Gestión de gimnasios",
-      "estado": "desarrollo",
       "fecha": "2026-11-24",
       "color": "#EDF0F4",
       "resumen": "Sistema para gimnasios de musculación: socios, membresías, cobranzas, asistencias y un portal para que cada cliente gestione lo suyo.",
       "cliente": "Gimnasios tradicionales de musculación que hoy llevan socios, cuotas y asistencias a mano o en planillas.",
-      "funcionalidades": ["Socios y membresías", "Cobranzas con Mercado Pago, tarjeta y transferencia", "Control de asistencias", "Estados de cuenta", "Portal del cliente"],
-      "stack": ["ASP.NET Core", "React", "PostgreSQL"],
+      "funcionalidades": [
+        "Socios y membresías",
+        "Cobranzas con Mercado Pago, tarjeta y transferencia",
+        "Control de asistencias",
+        "Estados de cuenta",
+        "Portal del cliente"
+      ],
+      "stack": [
+        "ASP.NET Core",
+        "React",
+        "PostgreSQL"
+      ],
       "portada": {
         "mockup": "fitcore"
       }
@@ -424,13 +562,23 @@
       "nombre": "Mesa-Autónoma",
       "tipo": "Sistema POS & KDS",
       "rubro": "Gastronomía",
-      "estado": "desarrollo",
       "fecha": "2026-11-24",
       "color": "#D8ECFB",
       "resumen": "Punto de venta y pantalla de cocina para restaurantes con mesas autónomas: pedidos desde la mesa, cocina en tiempo real y funcionamiento sin internet.",
       "cliente": "Restaurantes que quieren que la mesa pida sola y que la cocina y la caja se enteren al instante.",
-      "funcionalidades": ["Pedido desde la mesa", "Pantalla de cocina (KDS)", "Caja y panel", "Funciona sin internet", "Tiempo real"],
-      "stack": [".NET", "SignalR", "React", "PostgreSQL"],
+      "funcionalidades": [
+        "Pedido desde la mesa",
+        "Pantalla de cocina (KDS)",
+        "Caja y panel",
+        "Funciona sin internet",
+        "Tiempo real"
+      ],
+      "stack": [
+        ".NET",
+        "SignalR",
+        "React",
+        "PostgreSQL"
+      ],
       "portada": {
         "mockup": "mesa-autonoma"
       }

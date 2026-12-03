@@ -12,7 +12,6 @@ grilla, la ficha y (si va en la home) las tarjetas del carrusel. Los ejemplos m�
 | `nombre` | Como lo escribe el cliente | `NAN Arquitectos` |
 | `tipo` | Qué hicimos, en dos o tres palabras | `Web corporativa`, `Rediseño de web`, `Web + reservas`, `Plataforma` |
 | `rubro` | El rubro del cliente | `Arquitectura` |
-| `estado` | `cliente`, `propuesta`, `plantilla` o `desarrollo` (ver SKILL.md). Si falta, es `cliente` | `propuesta` |
 | `lugar` | Ciudad o país, si se sabe | `Pontevedra` |
 | `fecha` | Cuándo se sumó al archivo (`AAAA-MM-DD`) | `2026-12-03` |
 | `destacado` | `true`: tarjeta ancha en la grilla; si además es de los últimos 7 días, "Destacado de la semana" | `true` |
@@ -44,8 +43,8 @@ cliente: tiene que reconocer su propio problema en "Qué le faltaba" y entender 
 - **Del lado del cliente.** "El aviso de cookies tapaba media pantalla" se entiende sin saber de webs; "CLS alto" no.
   Lo técnico va si el cliente lo puede sentir (seguridad, velocidad, Google), dicho en simple.
 - **Sin inventar ni exagerar.** Nada de resultados que no se midieron ("duplicó las consultas"), ni citas del cliente
-  que no están escritas, ni plazos o precios. Si una propuesta todavía no se aprobó, no se escribe como si estuviera
-  publicada.
+  que no están escritas, ni plazos o precios. Si la web todavía no está publicada en el dominio del cliente,
+  no se escribe como si lo estuviera.
 - **Sin repetir.** Cada problema dice una cosa; cada solución, también. Entre 3 y 6 de cada uno alcanza.
 - **Respetuoso con la web vieja.** Se describe lo que se ve, sin burlas: alguien la hizo y el cliente la eligió.
 - **Datos privados afuera.** Ni precios, ni nombres de personas que no figuran en la web, ni nada que el cerebro
@@ -59,14 +58,13 @@ cliente: tiene que reconocer su propio problema en "Qué le faltaba" y entender 
   "nombre": "NAN Arquitectos",
   "tipo": "Rediseño de web",
   "rubro": "Arquitectura",
-  "estado": "propuesta",
   "lugar": "Pontevedra",
   "fecha": "2026-12-03",
   "destacado": true,
   "url": "https://nan-arquitectos.vercel.app/nanarquitectura/",
   "repo": "Mana-Estudio/nanarquitectos",
   "color": "#ECE8E1",
-  "resumen": "Propuesta de web nueva para un estudio de arquitectura e interiorismo de Pontevedra: la obra a pantalla completa, fichas editoriales y un sitio sin nada que hackear.",
+  "resumen": "Web nueva para un estudio de arquitectura e interiorismo de Pontevedra: la obra a pantalla completa, fichas editoriales y un sitio sin nada que hackear.",
   "cliente": "Estudio de arquitectura e interiorismo en Pontevedra (Galicia). Hace clínicas, hostelería, comercio, oficinas y vivienda.",
   "antes": {
     "url": "https://www.nanarquitectos.com/",
