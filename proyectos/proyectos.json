@@ -6,9 +6,853 @@
     "mana",
     "cerebro",
     "radar-panel",
-    "plantilla-juridico"
+    "plantilla-juridico",
+    "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "oyrsa",
+      "nombre": "OYRSA",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Salamanca, Madrid y Tenerife",
+      "fecha": "2026-12-03",
+      "destacado": true,
+      "home": true,
+      "url": "https://oyrsa.manaestudio.ar/",
+      "repo": "Mana-Estudio/oyrsa",
+      "color": "#EEF0F5",
+      "resumen": "Web para una constructora llave en mano con sedes en Salamanca, Madrid y Tenerife: las obras con ficha y filtros, un sector por página y un presupuesto según el tipo de obra.",
+      "cliente": "Constructora y promotora con sedes en Salamanca, Madrid y Tenerife. Hace hospitales, residencias, colegios, hoteles, oficinas, comunidades y reformas, llave en mano, con arquitectura, interiorismo y licencias propias.",
+      "antes": {
+        "url": "https://oyrsa.es/",
+        "texto": "Un WordPress con el tema Enfold, rehecho en 2026: un video de una ciudad de fondo y unas 12 miniaturas sin nombre por sector.",
+        "home": "/assets/img/proyectos/oyrsa/antes-home.webp",
+        "completa": "/assets/img/proyectos/oyrsa/antes-completa.webp"
+      },
+      "problemas": [
+        "Más de 1.100 proyectos y ni una obra con nombre: cada sector mostraba miniaturas de 300×220 sin ficha, así que nadie podía ver una obra parecida a la suya.",
+        "La barra fija del celular llamaba a un número que no era el de la empresa: justo el canal más directo no les llegaba.",
+        "El primer pantallazo no decía qué hacen ni dónde: una frase genérica sobre un video de una ciudad.",
+        "Casi cien clientes de primer nivel, como Quirónsalud, AENA o Mahou, aparecían como logos sin nombre en un carrusel.",
+        "El presupuesto era el mismo formulario genérico en todas las páginas, sin distinguir un hospital de una comunidad."
+      ],
+      "soluciones": [
+        "Obras con ficha y filtros por sector, y las que están en curso a la vista.",
+        "El teléfono correcto en una barra fija del celular, con llamada y WhatsApp.",
+        "Un primer pantallazo con una obra real a sangre que dice qué hacen y en qué ciudades.",
+        "Los clientes con nombre, como prueba de solvencia.",
+        "Presupuesto por pasos según el sector, y una página por sector que conserva sus direcciones de siempre."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra",
+        "Página por sector",
+        "Presupuesto por pasos",
+        "Cómo trabajamos"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/oyrsa/home.webp",
+        "completa": "/assets/img/proyectos/oyrsa/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/oyrsa/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "geneo",
+      "nombre": "Geneo",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://geneo.manaestudio.ar/",
+      "repo": "Mana-Estudio/geneo",
+      "color": "#EEEDE8",
+      "resumen": "Web para una constructora de Madrid que trabaja a precio cerrado: obra nueva, rehabilitación y obra pública, con las obras institucionales al frente.",
+      "cliente": "Constructora general en Madrid con más de 25 años de obra: vivienda plurifamiliar y unifamiliar, rehabilitación integral de edificios y obra pública, como la Casa de Velázquez o el Centro Militar de Veterinaria.",
+      "antes": {
+        "url": "https://geneop.com/",
+        "texto": "Una web de plantilla sobre Umbraco, con las obras en una lista paginada y el pie con copyright de 2021.",
+        "home": "/assets/img/proyectos/geneo/antes-home.webp",
+        "completa": "/assets/img/proyectos/geneo/antes-completa.webp"
+      },
+      "problemas": [
+        "El diseño no estaba a la altura de las obras: un promotor que compara constructoras veía una web de plantilla.",
+        "Las obras institucionales, su mejor prueba de solvencia, quedaban perdidas en una lista paginada sin filtros.",
+        "Ninguna ficha tenía un botón para pedir presupuesto: había que volver al menú y llenar un formulario.",
+        "Fotos de obra irregulares y pesadas, algunas mandadas por WhatsApp, y una portada de 3,6 MB.",
+        "La página se declaraba en inglés, tenía cinco H1 en la home y ninguna imagen con texto alternativo."
+      ],
+      "soluciones": [
+        "Un inicio con una obra terminada en grande y la promesa de construir a precio cerrado en Madrid.",
+        "Obras con filtros por tipo y estado, y una ficha por obra con su botón de presupuesto.",
+        "Una sección para obra pública y clientes institucionales.",
+        "Presupuesto por pasos con un camino por tipo de obra.",
+        "SEO de base en regla: idioma, un H1 por página, textos alternativos y sin páginas duplicadas."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra",
+        "Presupuesto por pasos",
+        "Obra pública",
+        "Cómo trabajamos"
+      ],
+      "stack": [
+        "Astro",
+        "Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/geneo/home.webp",
+        "completa": "/assets/img/proyectos/geneo/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/geneo/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "edhinor",
+      "nombre": "Edhinor",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://edhinor.manaestudio.ar/",
+      "repo": "Mana-Estudio/edhinor",
+      "color": "#EFEBE6",
+      "resumen": "Web para una constructora de Madrid especializada en patrimonio y obra pública, con más de cincuenta obras que por fin tienen su propio listado.",
+      "cliente": "Constructora fundada en 1981, especializada en rehabilitación singular y restauración de patrimonio, además de edificación, obra civil e industrial. Obras como la Cineteca del Matadero, la Casa Pinillos o la cubierta de Las Ventas.",
+      "antes": {
+        "url": "https://www.edhinor.es/",
+        "texto": "Un WordPress con Divi: las obras repartidas en grillas dentro de cada servicio y mezcladas con noticias.",
+        "home": "/assets/img/proyectos/edhinor/antes-home.webp",
+        "completa": "/assets/img/proyectos/edhinor/antes-completa.webp"
+      },
+      "problemas": [
+        "Las obras no tenían casa propia: más de cincuenta fichas repartidas dentro de cada servicio, sin un listado ni filtros.",
+        "Google no recibía las obras: el sitemap de proyectos daba error y el robots.txt apuntaba a un dominio de ejemplo.",
+        "El primer pantallazo no decía qué hacen: una foto oscura sin texto en computadora y un hueco en blanco en el celular.",
+        "Fichas con datos de lujo pero sin año, plazo ni botón para pedir presupuesto.",
+        "Unos 4,8 MB en la home, con diez videos de YouTube incrustados."
+      ],
+      "soluciones": [
+        "Una sección de obras con filtros y una ficha completa por obra, con sus noticias enlazadas.",
+        "Un inicio que dice qué hacen: patrimonio, obra pública y edificación en Madrid, con cifras y premios.",
+        "Una página por servicio y un apartado para administraciones públicas.",
+        "Presupuesto por pasos y contacto directo desde cada obra.",
+        "SEO técnico arreglado para que Google pueda leer cada obra."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra",
+        "Para administraciones",
+        "Premios",
+        "Presupuesto por pasos"
+      ],
+      "stack": [
+        "Astro"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/edhinor/home.webp",
+        "completa": "/assets/img/proyectos/edhinor/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/edhinor/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "industrias-marquino",
+      "nombre": "Industrias Marquino",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Coslada, Madrid",
+      "fecha": "2026-12-03",
+      "home": true,
+      "url": "https://industriasmarquino.manaestudio.ar/",
+      "repo": "Mana-Estudio/industriasmarquino",
+      "color": "#ECEDEE",
+      "resumen": "Web para una carpintería metálica familiar desde 1960: cerramiento de áticos, terrazas y ventanas de aluminio, con sus reseñas a la vista y una página por servicio.",
+      "cliente": "Carpintería metálica familiar de Coslada (Madrid), desde 1960, con fábrica y exposición propias. Hace cerramientos de áticos y terrazas, ventanas de aluminio y PVC, y cerrajería.",
+      "antes": {
+        "url": "https://industriasmarquino.com/",
+        "texto": "Una sola página hecha en 2015, con los servicios escondidos en bloques que se abren y una foto de 530 px estirada como portada.",
+        "home": "/assets/img/proyectos/industrias-marquino/antes-home.webp",
+        "completa": "/assets/img/proyectos/industrias-marquino/antes-completa.webp"
+      },
+      "problemas": [
+        "Toda la empresa en una sola dirección: Google solo podía posicionar la home y ningún servicio.",
+        "137 reseñas con 4,9 en Google que la web no mostraba.",
+        "Contactar costaba: sin menú ni botón de presupuesto, y en el celular el teléfono aparecía a unas cuatro pantallas.",
+        "La home pesaba 18,6 MB porque se bajaban las 130 fotos de una vez.",
+        "Los trabajos eran miniaturas de 75 px sin lugar ni año."
+      ],
+      "soluciones": [
+        "Una página por servicio, con el cerramiento de áticos como estrella y sus preguntas frecuentes.",
+        "Las reseñas de Google integradas, con el total real.",
+        "Presupuesto por pasos y llamar o escribir con un toque desde el celular.",
+        "Trabajos con ficha, lugar y año.",
+        "Una web liviana, con las fotos optimizadas."
+      ],
+      "funcionalidades": [
+        "Página por servicio",
+        "Reseñas de Google",
+        "Presupuesto por pasos",
+        "Trabajos con ficha"
+      ],
+      "stack": [
+        "Next.js",
+        "Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/industrias-marquino/home.webp",
+        "completa": "/assets/img/proyectos/industrias-marquino/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/industrias-marquino/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "luxor-espacios",
+      "nombre": "Luxor Espacios",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://luxorespacios.manaestudio.ar/",
+      "repo": "Mana-Estudio/luxorespacios",
+      "color": "#EAEFF7",
+      "resumen": "Web para una constructora de rehabilitación de edificios en Madrid: SATE, fachadas y cubiertas para comunidades de propietarios, con las obras y las subvenciones al frente.",
+      "cliente": "Constructora de rehabilitación de edificios en Madrid desde 2008, agente rehabilitador: aislamiento SATE, fachadas, cubiertas y edificios históricos, sobre todo para comunidades de propietarios.",
+      "antes": {
+        "url": "https://luxorespacios.com/",
+        "texto": "Un WordPress con Elementor que hablaba de obra nueva y «la casa de tus sueños», con las obras escondidas en una galería.",
+        "home": "/assets/img/proyectos/luxor-espacios/antes-home.webp",
+        "completa": "/assets/img/proyectos/luxor-espacios/antes-completa.webp"
+      },
+      "problemas": [
+        "La home no vendía su especialidad: hablaba de obra nueva cuando su trabajo es la rehabilitación para comunidades.",
+        "Una reseña spam seguía publicada en el carrusel de opiniones.",
+        "Sus mejores obras vivían en una «galería» repartida en tres, sin filtros ni acceso desde la home.",
+        "En el celular el logo ocupaba casi 300 px de alto y el botón de contacto se montaba sobre el texto.",
+        "La carga tardaba unos 5,4 segundos."
+      ],
+      "soluciones": [
+        "Un inicio que dice en segundos que se dedican a rehabilitar edificios para comunidades.",
+        "Obras con filtros y una ficha por obra.",
+        "Una sección de subvenciones con un estimador y preguntas frecuentes.",
+        "Un estudio por pasos para pedir presupuesto.",
+        "Las direcciones de siempre conservadas y una carga rápida."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra",
+        "Estimador de subvenciones",
+        "Presupuesto por pasos"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/luxor-espacios/home.webp",
+        "completa": "/assets/img/proyectos/luxor-espacios/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/luxor-espacios/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "aroca-arquitectos",
+      "nombre": "Aroca Arquitectos",
+      "tipo": "Web corporativa",
+      "rubro": "Arquitectura",
+      "lugar": "Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://aroca-arquitectos.manaestudio.ar/",
+      "repo": "Mana-Estudio/aroca-arquitectos",
+      "color": "#ECEEEB",
+      "resumen": "Web para un estudio de arquitectura y estructuras de Madrid desde 1965: rehabilitación, patología y comunidades de propietarios, con obras que por fin cuentan lo que hicieron.",
+      "cliente": "Estudio de arquitectura y estructuras de Chamberí, Madrid, desde 1965, dirigido por un catedrático de Estructuras. Rehabilitación, patología, comunidades de propietarios y cálculo.",
+      "antes": {
+        "url": "https://arocaarquitectos.com/",
+        "texto": "Un WordPress de 2018, con el blog detenido ese año y un aviso de WooCommerce al pie de todas las páginas.",
+        "home": "/assets/img/proyectos/aroca-arquitectos/antes-home.webp",
+        "completa": "/assets/img/proyectos/aroca-arquitectos/antes-completa.webp"
+      },
+      "problemas": [
+        "Google no sabía qué hacen ni dónde: ninguna página tenía H1 y los títulos salían con trozos de plantilla.",
+        "No se podía contactar desde el celular con un toque: teléfono y mail como texto, sin WhatsApp.",
+        "Señales de abandono: el cartel «WooCommerce not Activated!», © 2018 y un blog con una sola entrada.",
+        "Las obras tenían dos a cuatro líneas, sin año, superficie ni botón de contacto.",
+        "Datos que no cuadraban: dos códigos postales y tres años de fundación distintos."
+      ],
+      "soluciones": [
+        "Obras con filtros y una ficha con datos por obra.",
+        "Una página por servicio: rehabilitación, estructuras y patología, comunidades y cálculo.",
+        "Contacto directo desde el celular y un camino propio para comunidades de propietarios.",
+        "Un diseño técnico, con anotaciones que explican las decisiones de estructura.",
+        "SEO por servicio y zona, con un H1 por página."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra",
+        "Página por servicio",
+        "Comunidades de propietarios"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/aroca-arquitectos/home.webp",
+        "completa": "/assets/img/proyectos/aroca-arquitectos/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/aroca-arquitectos/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "bab-arquitectos",
+      "nombre": "BAB Arquitectos",
+      "tipo": "Web corporativa",
+      "rubro": "Arquitectura",
+      "lugar": "Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://bab-arquitectos.manaestudio.ar/",
+      "repo": "Mana-Estudio/bab-arquitectos",
+      "color": "#ECECEC",
+      "resumen": "Web para un estudio de arquitectura de Madrid desde 1975: vivienda colectiva, restauración de patrimonio y equipamientos, con una ficha técnica por proyecto y una propuesta por pasos.",
+      "cliente": "Estudio de arquitectura del barrio de Salamanca, Madrid, desde 1975: vivienda colectiva y cooperativas (más de 2.000 viviendas), restauración de patrimonio (Premio Nacional de Restauración 2014) y equipamientos.",
+      "antes": {
+        "url": "https://bab-arquitectos.com/",
+        "texto": "Un WordPress de 2021 sin actualizar, con Slider Revolution.",
+        "home": "/assets/img/proyectos/bab-arquitectos/antes-home.webp",
+        "completa": "/assets/img/proyectos/bab-arquitectos/antes-completa.webp"
+      },
+      "problemas": [
+        "Entradas de spam publicadas en la home y en el sitemap, señal de un WordPress vulnerado.",
+        "WordPress y Slider Revolution sin actualizar desde 2021, con vulnerabilidades conocidas.",
+        "No había forma de pedir una propuesta más allá de un formulario genérico, y el teléfono no se podía tocar.",
+        "Google no sabía qué hacen ni dónde: títulos como «Home - bab / arquitectos».",
+        "Datos de obra mal cargados, con presupuestos escritos en metros cuadrados."
+      ],
+      "soluciones": [
+        "Un sitio estático, sin WordPress ni plugins que vulnerar.",
+        "Proyectos con filtros y una ficha técnica por proyecto, con los datos revisados.",
+        "Una página por servicio: vivienda para promotoras, rehabilitación y restauración, equipamientos.",
+        "Una propuesta por pasos y contacto directo.",
+        "Los premios a la vista y la barra «/» de su logo como recurso gráfico."
+      ],
+      "funcionalidades": [
+        "Proyectos con filtros",
+        "Ficha técnica",
+        "Propuesta por pasos",
+        "Premios"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/bab-arquitectos/home.webp",
+        "completa": "/assets/img/proyectos/bab-arquitectos/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/bab-arquitectos/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "agc-arquitectos",
+      "nombre": "AGC Arquitectos",
+      "tipo": "Web corporativa",
+      "rubro": "Arquitectura",
+      "lugar": "Madrid y Ávila",
+      "fecha": "2026-12-03",
+      "url": "https://agc-arquitectos.manaestudio.ar/",
+      "repo": "Mana-Estudio/agc-arquitectos",
+      "color": "#EDEEF0",
+      "resumen": "Web para un estudio de arquitectura con constructora propia en Madrid y Ávila: vivienda, reformas, licencias e ITE, con presupuesto por pasos y fichas de obra completas.",
+      "cliente": "Estudio de arquitectura en Retiro (Madrid) con constructora propia: vivienda, reformas, licencias de actividad, ITE y comunidades. Trabaja en Madrid y en el valle del Tiétar (Ávila).",
+      "antes": {
+        "url": "https://agc-arquitectos.com/",
+        "texto": "Una web con 158 obras cargadas casi sin texto y un blog vacío en el menú.",
+        "home": "/assets/img/proyectos/agc-arquitectos/antes-home.webp",
+        "completa": "/assets/img/proyectos/agc-arquitectos/antes-completa.webp"
+      },
+      "problemas": [
+        "El teléfono de la página de contacto estaba mal escrito: justo donde la gente busca a quién llamar.",
+        "Las fichas de obra estaban vacías: una foto, tres palabras y sin descripción.",
+        "Pedir presupuesto era un formulario genérico, sin botones desde las obras ni los servicios.",
+        "El blog del menú no tenía ninguna entrada.",
+        "En el celular no se podía hacer zoom y no había barra fija para llamar."
+      ],
+      "soluciones": [
+        "Proyectos con filtros y una ficha completa por obra.",
+        "Una página por servicio: vivienda, reformas, licencias, cambio de uso, ITE y dirección de obra.",
+        "Presupuesto por pasos, con un botón desde cada obra.",
+        "Barra fija en el celular con el teléfono correcto y WhatsApp.",
+        "Reseñas de Google integradas."
+      ],
+      "funcionalidades": [
+        "Proyectos con filtros",
+        "Ficha por obra",
+        "Presupuesto por pasos",
+        "Página por servicio"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/agc-arquitectos/home.webp",
+        "completa": "/assets/img/proyectos/agc-arquitectos/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/agc-arquitectos/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "gorka-villanueva",
+      "nombre": "Gorka Villanueva Arquitecto",
+      "tipo": "Web corporativa",
+      "rubro": "Arquitectura",
+      "lugar": "Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://gorkavillanueva.manaestudio.ar/",
+      "repo": "Mana-Estudio/gorkavillanueva",
+      "color": "#EEF0EC",
+      "resumen": "Web para un arquitecto de Madrid especializado en licencias de actividad: el que va a abrir un local entiende el trámite, ve proyectos reales y pregunta en un toque.",
+      "cliente": "Arquitecto de Madrid especializado en licencias de actividad, declaraciones responsables y trámites sanitarios. También diseña el local o la reforma, y hace obra nueva y dirección de obra.",
+      "antes": {
+        "url": "https://gorkavillanueva.com/",
+        "texto": "Un WordPress con forma de blog de trámites, con anuncios de Google AdSense.",
+        "home": "/assets/img/proyectos/gorka-villanueva/antes-home.webp",
+        "completa": "/assets/img/proyectos/gorka-villanueva/antes-completa.webp"
+      },
+      "problemas": [
+        "Ningún proyecto a la vista: quien quería contratarlo no tenía ninguna prueba de su trabajo.",
+        "Se veía como un blog de trámites, no como un estudio de arquitectura.",
+        "Cargaba anuncios de Google AdSense en la web de un servicio profesional.",
+        "Sin WhatsApp ni un botón fijo para preguntar desde el celular.",
+        "La home no tenía H1 ni descripción, y el título tenía errores de ortografía."
+      ],
+      "soluciones": [
+        "Proyectos reales con su ficha, como prueba de calidad.",
+        "Una página por trámite que explica cómo sacar la licencia, paso a paso.",
+        "Sin anuncios: la web trabaja solo para el estudio.",
+        "Contacto directo y WhatsApp a un toque desde el celular.",
+        "SEO de base en regla."
+      ],
+      "funcionalidades": [
+        "Licencias de actividad",
+        "Proyectos con ficha",
+        "WhatsApp",
+        "Página por trámite"
+      ],
+      "stack": [
+        "Astro",
+        "Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/gorka-villanueva/home.webp",
+        "completa": "/assets/img/proyectos/gorka-villanueva/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/gorka-villanueva/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "lafuente-silva",
+      "nombre": "Lafuente Silva Arquitectos",
+      "tipo": "Web corporativa",
+      "rubro": "Arquitectura",
+      "lugar": "Madrid, Plasencia y Vitoria-Gasteiz",
+      "fecha": "2026-12-03",
+      "url": "https://lafuentesilva.manaestudio.ar/",
+      "repo": "Mana-Estudio/lafuentesilva",
+      "color": "#F0EDE8",
+      "resumen": "Web para un estudio de arquitectura contemporánea con tres sedes: casas que parten del lugar y la luz, concursos ganados y un estudio de render, en un tono cálido y editorial.",
+      "cliente": "Estudio de arquitectura contemporánea con sedes en Madrid, Plasencia y Vitoria-Gasteiz: viviendas unifamiliares, equipamiento público e interiorismo, con concursos públicos ganados y su propio estudio de render.",
+      "antes": {
+        "url": "https://www.lafuentesilva.com/",
+        "texto": "Una web en Wix sin página de estudio y con contenido de plantilla publicado."
+      },
+      "problemas": [
+        "Contenido de plantilla publicado: la tabla de proyectos históricos listaba recetas de postres.",
+        "No había página de estudio: no se sabía quiénes son, su trayectoria ni sus servicios.",
+        "Fichas de proyecto rotas o vacías, con títulos y lugares cambiados.",
+        "Ninguna forma rápida de contacto: ni formulario, ni WhatsApp, ni botones.",
+        "SEO casi nulo: la home no tenía H1 ni texto."
+      ],
+      "soluciones": [
+        "Proyectos con filtros por tipología, lugar y estado, y una ficha con datos y galería.",
+        "Una página de estudio con el equipo, las tres sedes, la prensa y los premios.",
+        "Su estudio de render con su propia sección.",
+        "Formulario corto y WhatsApp.",
+        "Un tono cálido y editorial, con mucho aire y las fotos a sangre."
+      ],
+      "funcionalidades": [
+        "Proyectos con filtros",
+        "Ficha por proyecto",
+        "Estudio y premios",
+        "Tres sedes"
+      ],
+      "stack": [
+        "Astro"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/lafuente-silva/home.webp",
+        "completa": "/assets/img/proyectos/lafuente-silva/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/lafuente-silva/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "aurianova",
+      "nombre": "Aurianova Arquitectos",
+      "tipo": "Web corporativa",
+      "rubro": "Arquitectura",
+      "lugar": "Madrid y Guadalajara",
+      "fecha": "2026-12-03",
+      "url": "https://aurianova.manaestudio.ar/",
+      "repo": "Mana-Estudio/aurianova",
+      "color": "#EFEDE9",
+      "resumen": "Web para un estudio de arquitectura de Madrid y Guadalajara que trabaja para promotoras, fondos y ayuntamientos: vivienda colectiva, rehabilitación y urbanismo, con datos en cada obra.",
+      "cliente": "Estudio de arquitectura con sedes en Madrid y Guadalajara: vivienda colectiva, rehabilitación de edificios, terciario y urbanismo, sobre todo para promotoras, fondos y ayuntamientos.",
+      "antes": {
+        "url": "https://aurianova.es/",
+        "texto": "Un WordPress cuya home solo decía el nombre del estudio, con tres cifras y logos de asociaciones.",
+        "home": "/assets/img/proyectos/aurianova/antes-home.webp",
+        "completa": "/assets/img/proyectos/aurianova/antes-completa.webp"
+      },
+      "problemas": [
+        "La home no decía qué hacen ni ofrecía ninguna forma de contactarlos.",
+        "Sus mejores clientes, como Merlin Properties o Neinor Homes, aparecían recién al final de la página de proyectos.",
+        "Fichas de obra solo con fotos: sin viviendas, metros, año ni qué hizo el estudio.",
+        "Una página de equipo sin ninguna persona.",
+        "En el celular los teléfonos no se podían tocar y el zoom estaba bloqueado."
+      ],
+      "soluciones": [
+        "Un inicio que dice qué hacen y para quién, con los clientes y las reseñas a la vista.",
+        "Proyectos con filtros y una ficha con datos por obra.",
+        "Un camino propio para promotoras e inversores.",
+        "Una página de estudio con equipo y sedes.",
+        "Contacto directo desde el celular."
+      ],
+      "funcionalidades": [
+        "Proyectos con filtros",
+        "Ficha con datos",
+        "Para promotoras",
+        "Reseñas de Google"
+      ],
+      "stack": [
+        "Astro",
+        "Motion",
+        "Lenis"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/aurianova/home.webp",
+        "completa": "/assets/img/proyectos/aurianova/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/aurianova/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "perfecta-energia",
+      "nombre": "Perfecta Energía",
+      "tipo": "Web + calculadora",
+      "rubro": "Energía solar",
+      "lugar": "España",
+      "fecha": "2026-12-03",
+      "url": "https://perfectaenergia.manaestudio.ar/",
+      "repo": "Mana-Estudio/perfectaenergia",
+      "color": "#E8EEF6",
+      "resumen": "Web para una instaladora de placas solares en toda España, con un estimador que devuelve una cifra de ahorro de verdad y las instalaciones reales a la vista.",
+      "cliente": "Instaladora de placas solares, baterías, aerotermia y cargadores en toda España, con financiación propia de hasta 25 años.",
+      "antes": {
+        "url": "https://perfectaenergia.com/",
+        "texto": "Un WordPress con Elementor, con un chat y un aviso de cookies que tapaban media pantalla.",
+        "home": "/assets/img/proyectos/perfecta-energia/antes-home.webp",
+        "completa": "/assets/img/proyectos/perfecta-energia/antes-completa.webp"
+      },
+      "problemas": [
+        "La calculadora de ahorro estaba rota: mostraba un código en lugar de la calculadora.",
+        "Ningún «calcula tu ahorro» devolvía una cifra: todos terminaban en «déjanos tu teléfono».",
+        "El chat y el aviso de cookies se abrían solos y tapaban más de media pantalla.",
+        "Con más de 6.000 instalaciones, no mostraba ninguna: solo fotos de banco.",
+        "SEO desordenado, con páginas de prueba indexadas y descripciones repetidas."
+      ],
+      "soluciones": [
+        "Un estimador que devuelve una cifra de ahorro antes de pedir datos.",
+        "Instalaciones con ficha y filtros.",
+        "Reseñas reales y una barra fija en el celular.",
+        "Un chat que no se impone.",
+        "Una página por solución, conservando sus direcciones."
+      ],
+      "funcionalidades": [
+        "Estimador de ahorro",
+        "Instalaciones con ficha",
+        "Página por solución",
+        "Reseñas"
+      ],
+      "stack": [
+        "Next.js",
+        "Motion",
+        "Tailwind"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/perfecta-energia/home.webp",
+        "completa": "/assets/img/proyectos/perfecta-energia/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/perfecta-energia/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "madrid-solar-kwp",
+      "nombre": "Madrid Solar kWp",
+      "tipo": "Web + calculadora",
+      "rubro": "Energía solar",
+      "lugar": "Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://madridsolarkwp.manaestudio.ar/",
+      "repo": "Mana-Estudio/madrid-solar-kwp",
+      "color": "#EAF2F8",
+      "resumen": "Web para una instaladora de placas solares en la Comunidad de Madrid, con el estimador de ahorro como pieza central y la instalación real como protagonista.",
+      "cliente": "Instaladora de placas solares, baterías y aerotermia en la Comunidad de Madrid, con un equipo chico que sus clientes nombran en las reseñas.",
+      "antes": {
+        "url": "https://madridsolarkwp.com/",
+        "texto": "Un WordPress con Elementor y el post «Hello world!» de ejemplo todavía publicado.",
+        "home": "/assets/img/proyectos/madrid-solar-kwp/antes-home.webp",
+        "completa": "/assets/img/proyectos/madrid-solar-kwp/antes-completa.webp"
+      },
+      "problemas": [
+        "Ninguna instalación con ficha: quien compara presupuestos no veía trabajos en su zona.",
+        "Las reseñas, su mejor activo, estaban en un widget de terceros con un total desactualizado.",
+        "El formulario no devolvía ninguna cifra y preguntaba el «nivel de conocimiento».",
+        "Sin H1 y con dos páginas de aerotermia compitiendo entre sí.",
+        "El servidor tardaba 3,4 segundos en responder."
+      ],
+      "soluciones": [
+        "Un estimador de ahorro como pieza central.",
+        "Instalaciones con ficha.",
+        "Una página para placas solares, baterías y aerotermia, y otra para ayudas y trámites.",
+        "Las reseñas cerca del botón de contacto.",
+        "Una web clara y liviana, con la instalación real de protagonista."
+      ],
+      "funcionalidades": [
+        "Estimador de ahorro",
+        "Instalaciones con ficha",
+        "Ayudas y trámites"
+      ],
+      "stack": [
+        "Astro"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/madrid-solar-kwp/home.webp",
+        "completa": "/assets/img/proyectos/madrid-solar-kwp/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/madrid-solar-kwp/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "odf-energia",
+      "nombre": "ODF Energía",
+      "tipo": "Web corporativa",
+      "rubro": "Energía",
+      "lugar": "Sevilla y Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://odfenergia.manaestudio.ar/",
+      "repo": "Mana-Estudio/odf-energia",
+      "color": "#F6EEE6",
+      "resumen": "Web para una comercializadora de electricidad y gas para empresas: un camino por tipo de cliente, casos de éxito con ficha y un estudio de factura.",
+      "cliente": "Comercializadora de electricidad y gas para empresas desde 2004, en España y Portugal, con sede en Sevilla y oficina en Madrid.",
+      "antes": {
+        "url": "https://www.odfenergia.es/",
+        "texto": "Un WordPress con Elementor y una portada con una foto de banco de imágenes.",
+        "home": "/assets/img/proyectos/odf-energia/antes-home.webp",
+        "completa": "/assets/img/proyectos/odf-energia/antes-completa.webp"
+      },
+      "problemas": [
+        "148 reseñas con 4,8 en Google que la web no mostraba.",
+        "Mails mal escritos justo donde la gente escribe, y consultas que se perdían.",
+        "Ninguna página tenía H1.",
+        "El primer pantallazo no decía qué venden ni a quién.",
+        "El último caso de éxito era de 2018."
+      ],
+      "soluciones": [
+        "Un camino por tipo de cliente: grandes corporaciones, pymes e industria.",
+        "Casos de éxito con ficha, en sus direcciones de siempre.",
+        "Un estudio de factura para pedir contacto.",
+        "Las reseñas a la vista.",
+        "Teléfono y WhatsApp a un toque desde el celular."
+      ],
+      "funcionalidades": [
+        "Caminos por tipo de cliente",
+        "Casos de éxito",
+        "Estudio de factura",
+        "Reseñas"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/odf-energia/home.webp",
+        "completa": "/assets/img/proyectos/odf-energia/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/odf-energia/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "skoda-motor-pacifico",
+      "nombre": "Škoda Motor Pacífico",
+      "tipo": "Web + stock",
+      "rubro": "Automoción",
+      "lugar": "Madrid y 12 sedes",
+      "fecha": "2026-12-03",
+      "url": "https://motorpacificoskoda.manaestudio.ar/",
+      "repo": "Mana-Estudio/motorpacificoskoda",
+      "color": "#E9F1EC",
+      "resumen": "Web para un concesionario oficial Škoda con doce sedes: el stock de ocasión con una ficha que vende, la tasación del coche propio y miles de reseñas a la vista.",
+      "cliente": "Concesionario oficial Škoda con 12 sedes en Madrid, Castilla-La Mancha, Castilla y León y Valencia, y unos 260 coches de ocasión en stock.",
+      "antes": {
+        "url": "https://motorpacificoskoda.com/",
+        "texto": "Una web con el stock de ocasión en un listado cuyas fichas Google no podía leer.",
+        "home": "/assets/img/proyectos/skoda-motor-pacifico/antes-home.webp",
+        "completa": "/assets/img/proyectos/skoda-motor-pacifico/antes-completa.webp"
+      },
+      "problemas": [
+        "Las fichas de coche no existían para Google: todas tenían la misma dirección canónica y el mismo título.",
+        "Unas 4.200 reseñas en Google y la web mostraba tres testimonios sin fecha.",
+        "Casi la mitad de las fotos principales del stock no cargaban.",
+        "La ficha no mostraba los kilómetros, la fecha ni el combustible, y el botón de llamar estaba roto.",
+        "No había forma de tasar el coche actual."
+      ],
+      "soluciones": [
+        "Coches de ocasión con listado, filtros y una ficha por coche que Google puede leer.",
+        "Tasación del coche actual.",
+        "Las reseñas de Google y los premios a la vista.",
+        "Contacto por WhatsApp con la referencia del coche.",
+        "Páginas para la gama, ofertas, empresas, taller y cita previa."
+      ],
+      "funcionalidades": [
+        "Stock con filtros",
+        "Ficha por coche",
+        "Tasación",
+        "Cita de taller",
+        "Reseñas"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion",
+        "Tailwind"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/skoda-motor-pacifico/home.webp",
+        "completa": "/assets/img/proyectos/skoda-motor-pacifico/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/skoda-motor-pacifico/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "fanz",
+      "nombre": "Fanz",
+      "tipo": "Web de producto",
+      "rubro": "Software",
+      "lugar": "Argentina",
+      "fecha": "2026-12-03",
+      "url": "https://fanz.manaestudio.ar/",
+      "repo": "Mana-Estudio/fanz",
+      "color": "#E8ECF5",
+      "resumen": "Web para una ticketera marca blanca para teatros, festivales y productoras: cifras que coinciden en todos lados, SEO técnico en regla y la empresa detrás a la vista.",
+      "cliente": "Ticketera marca blanca para teatros, centros culturales, festivales y productoras, que opera desde Argentina en varios países.",
+      "antes": {
+        "url": "https://fanz.com.ar/",
+        "texto": "Un sitio en Next.js con muchas páginas, cifras distintas según dónde se leyeran y contadores que llegaban en cero.",
+        "home": "/assets/img/proyectos/fanz/antes-home.webp",
+        "completa": "/assets/img/proyectos/fanz/antes-completa.webp"
+      },
+      "problemas": [
+        "Las cifras no coincidían: la vista previa al compartir decía una cosa y la web otra.",
+        "Los contadores llegaban en cero a Google y a las vistas previas.",
+        "Su calculadora no podía posicionar porque apuntaba a la home.",
+        "Decenas de páginas de alternativas y comparativas compitiendo por la misma búsqueda.",
+        "No se veía quién estaba detrás: sin equipo, año ni ciudad."
+      ],
+      "soluciones": [
+        "Cifras únicas y verdaderas en todos lados.",
+        "SEO técnico corregido, con la calculadora en su propia página.",
+        "Alternativas y comparativas unidas, una por competidor.",
+        "Una página de nosotros con equipo e historia, y reseñas de terceros.",
+        "Su azul noche y su tipografía de siempre, más prolijos."
+      ],
+      "funcionalidades": [
+        "Calculadora de costos",
+        "Comparativas",
+        "Casos",
+        "Precios"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/fanz/home.webp",
+        "completa": "/assets/img/proyectos/fanz/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/fanz/movil.webp"
+        ]
+      }
+    },
+    {
+      "slug": "clinica-puerta-de-toledo",
+      "nombre": "Clínica Dental Puerta de Toledo",
+      "tipo": "Web + reservas",
+      "rubro": "Odontología",
+      "lugar": "Madrid",
+      "fecha": "2026-12-03",
+      "url": "https://dentistasmadridcentro.manaestudio.ar/",
+      "repo": "Mana-Estudio/dentistasmadridcentro",
+      "color": "#EAF3F3",
+      "resumen": "Web para una clínica dental del centro de Madrid con 660 opiniones de 5 estrellas: las reseñas al frente, una página por tratamiento y la cita por pasos.",
+      "cliente": "Clínica dental en el centro de Madrid, con trece profesionales y 5,0 en Google con unas 660 opiniones.",
+      "antes": {
+        "url": "https://dentistasmadridcentro.com/",
+        "texto": "Un WordPress con un tema médico de plantilla y una home de 13 MB.",
+        "home": "/assets/img/proyectos/clinica-puerta-de-toledo/antes-home.webp",
+        "completa": "/assets/img/proyectos/clinica-puerta-de-toledo/antes-completa.webp"
+      },
+      "problemas": [
+        "5,0 en Google con 660 opiniones y la web mostraba cuatro testimonios con nombre de pila.",
+        "La home pesaba 13 MB y tardaba varios segundos en 4G.",
+        "No se podía pedir cita sin llamar o escribir un mail, y el formulario no pedía teléfono.",
+        "La primera visita gratuita, su mejor gancho, estaba escondida en «Financiación».",
+        "En el celular no se podía hacer zoom y el texto del hero pisaba la foto."
+      ],
+      "soluciones": [
+        "Las reseñas de Google al frente.",
+        "Cita por pasos y WhatsApp, también fuera de horario.",
+        "Una página por tratamiento, conservando sus direcciones.",
+        "La primera visita gratuita a la vista.",
+        "Una web liviana y luminosa."
+      ],
+      "funcionalidades": [
+        "Reseñas de Google",
+        "Cita por pasos",
+        "Página por tratamiento",
+        "Equipo"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion",
+        "Tailwind"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/clinica-puerta-de-toledo/home.webp",
+        "completa": "/assets/img/proyectos/clinica-puerta-de-toledo/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/clinica-puerta-de-toledo/movil.webp"
+        ]
+      }
+    },
     {
       "slug": "nan-arquitectos",
       "nombre": "NAN Arquitectos",
@@ -140,8 +984,8 @@
       "rubro": "Regalos digitales",
       "lugar": "Argentina",
       "fecha": "2026-11-24",
-      "home": true,
       "destacado": true,
+      "home": true,
       "url": "https://www.ribbly.com.ar/",
       "repo": "Mana-Estudio/Ribbly",
       "color": "#FFF0F3",
@@ -195,8 +1039,8 @@
       "rubro": "Arquitectura",
       "lugar": "Madrid",
       "fecha": "2026-11-26",
-      "home": true,
       "destacado": true,
+      "home": true,
       "url": "https://bramantiarquitectos.manaestudio.ar/",
       "repo": "Mana-Estudio/bramantiarquitectos",
       "color": "#ECE6DD",
@@ -347,7 +1191,8 @@
         "movil": [
           "/assets/img/proyectos/madehome/movil.webp"
         ]
-      }
+      },
+      "repo": "Mana-Estudio/madehome"
     },
     {
       "slug": "aldara",
@@ -372,7 +1217,8 @@
         "movil": [
           "/assets/img/proyectos/aldara/movil.webp"
         ]
-      }
+      },
+      "repo": "Mana-Estudio/aldara"
     },
     {
       "slug": "clinica-odontal",
@@ -425,7 +1271,8 @@
         "movil": [
           "/assets/img/proyectos/solaro/movil.webp"
         ]
-      }
+      },
+      "repo": "Mana-Estudio/Solaro"
     },
     {
       "slug": "inmobiliarias-encuentro",
@@ -451,7 +1298,8 @@
         "movil": [
           "/assets/img/proyectos/inmobiliarias-encuentro/movil.webp"
         ]
-      }
+      },
+      "repo": "Mana-Estudio/iencuentro"
     },
     {
       "slug": "jarmauto",
@@ -477,7 +1325,8 @@
         "movil": [
           "/assets/img/proyectos/jarmauto/movil.webp"
         ]
-      }
+      },
+      "repo": "Mana-Estudio/jarmauto"
     },
     {
       "slug": "ac-logistica",
@@ -503,7 +1352,8 @@
         "movil": [
           "/assets/img/proyectos/ac-logistica/movil.webp"
         ]
-      }
+      },
+      "repo": "Mana-Estudio/aclogistica"
     },
     {
       "slug": "los-33",
@@ -530,7 +1380,8 @@
         "movil": [
           "/assets/img/proyectos/los-33/movil.webp"
         ]
-      }
+      },
+      "repo": "Mana-Estudio/los33"
     },
     {
       "slug": "fitcore",

@@ -27,9 +27,13 @@ Todo se corre desde la raíz del repo `mana`. Las herramientas están en `herram
 node herramientas/proyectos/nuevos.mjs --json
 ```
 
-Devuelve los repos de la org que no están en el archivo: nombre, descripción, web (`homepage`), si responde, título,
-si tiene `noindex`, y la carpeta del cerebro si su `CLAUDE.md` la nombra. Sin `gh` usa la API pública de GitHub, que
-solo ve los repos públicos; si se sospecha que falta alguno privado, decilo en el resumen.
+Devuelve los repos de la org que no están en el archivo: nombre, descripción, web, si responde, título, si tiene
+`noindex`, y la carpeta del cerebro si su `CLAUDE.md` la nombra. Casi todos los repos son privados: hace falta `gh`
+con sesión iniciada (`gh auth status`). Sin `gh` usa la API pública, que solo ve los públicos; si pasa eso, decilo en
+el resumen, porque se van a escapar casi todas las webs nuevas.
+
+La web de cada demo casi nunca está en GitHub: `nuevos.mjs` prueba `<repo>.manaestudio.ar`. Si no responde, la
+dirección buena está en el cerebro, en el archivo principal del cliente (`demo:`), y la web vieja en `dominio:`.
 
 - Si no hay nada nuevo, el resumen es una línea ("Esta semana no hubo webs nuevas en Mana-Estudio") y no se commitea
   nada.
@@ -45,10 +49,13 @@ solo ve los repos públicos; si se sospecha que falta alguno privado, decilo en 
 
 Antes de escribir una sola línea de la ficha, leé las fuentes. En orden de valor:
 
-1. **El cerebro**: `04 Clientes/<Rubro>/<Cliente>/` en `Mana-Estudio/cerebro` (privado). Ahí están la propuesta, la
-   auditoría de la web vieja, las notas de reuniones y si es cliente o prospecto. Si la skill `cerebro-mana` está
-   disponible, usala. Si no, buscá un clon local; si no hay, `git clone --depth 1` del cerebro en una carpeta temporal
-   (git usa las credenciales que ya tiene la máquina; nunca saques ni copies tokens).
+1. **El cerebro**: `Maná/04 Clientes/<Rubro>/<Cliente>/` en `Mana-Estudio/cerebro` (privado). Si la skill
+   `cerebro-mana` está disponible, usala. Si no, buscá un clon local; si no hay, `git clone --depth 1` del cerebro en
+   una carpeta temporal (git usa las credenciales que ya tiene la máquina; nunca saques ni copies tokens). Lo que sirve:
+   - `<Cliente>.md`: `demo:` y `dominio:` arriba, y "Qué es" en el resumen (de ahí sale `cliente`).
+   - `Auditoría web.md`: "Puntos débiles" es "qué le faltaba" y "Su nueva web hecha por Maná" es "qué resolvimos".
+     Pasalos a frases cortas, sin teléfonos, CIF, facturación ni nombres de personas.
+   - `<Rubro>/01 Funcionalidades <rubro>.md`: qué vende el rubro y qué no puede faltar en su web (para la home, paso 4).
 2. **El repo**: `README.md`, `CLAUDE.md`, `AGENTS.md`, `PLAN.md`, `PENDIENTES.md`, `docs/`. Un `PLAN.md` suele traer
    la auditoría ("qué le faltaba") y el plan ("qué resolvimos") casi listos.
 3. **La web**: lo que guarda `capturar.mjs` en `herramientas/proyectos/.cache/<slug>.json` (títulos, menú, texto).
@@ -99,6 +106,12 @@ Lo esencial:
   dice que no se muestre, o que el cliente pidió reserva, va con `"visible": false`.
 
 Al terminar, `actualizado` (arriba del archivo) va con la fecha de hoy.
+
+**Rubros de la home.** La sección Rubros de `index.html` lista, a mano, los rubros que trabajamos, con hasta dos
+referencias cada uno (un `.rbx-item`, como los que ya están). Si la web nueva es de un rubro que todavía no está,
+sumalo: el nombre del cerebro, una frase de qué necesita la web y cuatro etiquetas sacadas de su `01 Funcionalidades`,
+un color (`--rb-c`) distinto de los demás y la referencia con la captura `home.webp`. Si el rubro ya está y tiene una
+sola referencia, o la nueva es claramente mejor, sumala o cambiala. Subí el número de `data-rubros-count`.
 
 ## 5. Generar y revisar
 

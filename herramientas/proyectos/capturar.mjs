@@ -1,6 +1,6 @@
 // Saca las capturas de una web para su ficha en /proyectos/ y guarda lo que dice la página, para escribir la ficha.
 //
-//   node herramientas/proyectos/capturar.mjs <slug> <url> [--antes <url>] [--solo home,completa,movil]
+//   node herramientas/proyectos/capturar.mjs <slug> <url> [--antes <url>] [--solo home,completa,movil] [--espera ms]
 //
 // Deja en assets/img/proyectos/<slug>/:
 //   home.webp      la primera pantalla en computadora (1440×900)
@@ -31,6 +31,8 @@ const opcion = (nombre) => {
 };
 const antes = opcion('antes');
 const solo = (opcion('solo') || 'home,completa,movil').split(',').map((s) => s.trim());
+// Milisegundos de más antes de capturar, para las webs con intro o pantalla de carga (ej. --espera 6000).
+const ESPERA = Number(opcion('espera')) || 0;
 const [slug, url] = args;
 if (!slug || !url || !/^[a-z0-9-]+$/.test(slug) || !/^https?:\/\//.test(url)) {
   console.error('Uso: node herramientas/proyectos/capturar.mjs <slug> <url> [--antes <url>] [--solo home,completa,movil]');
@@ -65,10 +67,12 @@ async function abrir(page, url) {
 
 // Recorre la página hasta abajo para que carguen las imágenes diferidas y corran las animaciones de entrada.
 async function prepararPagina(page) {
+  if (ESPERA) await page.waitForTimeout(ESPERA);
   await page.evaluate(async () => {
     const espera = (ms) => new Promise((r) => setTimeout(r, ms));
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     // Fuera avisos de cookies y chats flotantes: no son parte del diseño.
+    document.querySelectorAll('#usercentrics-root, #usercentrics-cmp-ui, #CybotCookiebotDialog').forEach((el) => el.remove());
     const tapar = /cookie|consent|gdpr|cmp-|onetrust|didomi|crisp|tawk|intercom|whatsapp-float/i;
     for (const el of document.querySelectorAll('body *')) {
       const id = `${el.id} ${typeof el.className === 'string' ? el.className : ''}`;
