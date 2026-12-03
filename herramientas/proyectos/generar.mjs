@@ -13,6 +13,7 @@
 import { readFile, writeFile, mkdir, readdir, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..', '..');
@@ -61,6 +62,14 @@ async function mockup(nombre) {
 const FLECHA_DIAG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 const FLECHA = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
+// CSS y JS con ?v=<huella del archivo>: el dominio guarda los assets 4 horas en el navegador, y sin esto una página
+// nueva puede correr con el script viejo (el filtro quedaba vacío). Cambia el archivo, cambia la dirección.
+const VERSIONES = new Map();
+for (const a of ['css/styles.css', 'js/gsap.min.js', 'js/ScrollTrigger.min.js', 'js/motion.min.js', 'js/main.js', 'js/legal.js', 'js/hablemos.js', 'js/micro.js', 'js/proyectos.js']) {
+  VERSIONES.set(a, createHash('sha1').update(await readFile(path.join(RAIZ, 'assets', a))).digest('hex').slice(0, 10));
+}
+const asset = (a) => `/assets/${a}?v=${VERSIONES.get(a)}`;
+
 // ---------- Página: cabecera y pie (los mismos de /rubros/) ----------
 function cabeza({ titulo, descripcion, imagen, ruta }) {
   return `<!DOCTYPE html>
@@ -79,15 +88,15 @@ ${SITIO ? `<link rel="canonical" href="${esc(SITIO + ruta)}">\n` : ''}<meta prop
 ${imagen ? `<meta property="og:image" content="${esc(absoluta(imagen))}">\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css">
-<script src="/assets/js/gsap.min.js" defer></script>
-<script src="/assets/js/ScrollTrigger.min.js" defer></script>
-<script src="/assets/js/motion.min.js" defer></script>
-<script src="/assets/js/main.js" defer></script>
-<script src="/assets/js/legal.js" defer></script>
-<script src="/assets/js/hablemos.js" defer></script>
-<script src="/assets/js/micro.js" defer></script>
-<script src="/assets/js/proyectos.js" defer></script>
+<link rel="stylesheet" href="${asset('css/styles.css')}">
+<script src="${asset('js/gsap.min.js')}" defer></script>
+<script src="${asset('js/ScrollTrigger.min.js')}" defer></script>
+<script src="${asset('js/motion.min.js')}" defer></script>
+<script src="${asset('js/main.js')}" defer></script>
+<script src="${asset('js/legal.js')}" defer></script>
+<script src="${asset('js/hablemos.js')}" defer></script>
+<script src="${asset('js/micro.js')}" defer></script>
+<script src="${asset('js/proyectos.js')}" defer></script>
 </head>
 <body>
 <div id="top" class="mana" data-mana-root="" style="--mana: #56B3F2; position: relative; background: #FAFBFC; color: #0D1117; font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: clip">
