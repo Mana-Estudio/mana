@@ -333,7 +333,7 @@ async function paginaFicha(p, i) {
 
   const cuerpo = [
     bloque(L('El cliente', 'The client'), parrafos(tx(p, 'cliente'))),
-    bloque(L('Cómo estaba', 'How it was'), antes ? `${parrafos(antesTexto(p))}${antes.url ? `<p class="pf-small"><a class="ulink" href="${esc(antes.url)}" target="_blank" rel="noopener">${esc(host(antes.url))}</a>${antes.home ? L(' · abajo, la comparación', ' · the comparison is below') : ''}</p>` : ''}` : ''),
+    bloque(L('Cómo estaba', 'How it was'), antes ? `${parrafos(antesTexto(p))}${antes.url ? `<p class="pf-small"><a class="ulink" href="${esc(antes.url)}" target="_blank" rel="noopener">${esc(host(antes.url))}</a>${antes.home && c.home ? L(' · arriba, el antes y el después', ' · the before and after is at the top') : ''}</p>` : ''}` : ''),
     bloque(L('Qué le faltaba', 'What it was missing'), lista(tx(p, 'problemas'), 'pf-list--no')),
     bloque(L('Qué resolvimos', 'What we solved'), lista(tx(p, 'soluciones'), 'pf-list--ok')),
     bloque(L('Qué tiene la web', 'What the website has'), tx(p, 'funcionalidades') && tx(p, 'funcionalidades').length ? `<ul class="rbx-tags mono pf-tags" style="--rb-c: var(--mana)">${tx(p, 'funcionalidades').map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''),
@@ -349,14 +349,18 @@ async function paginaFicha(p, i) {
 </div>`
     : '';
 
+  // Antes y después: lo primero de la ficha. Un comparador que se desliza (proyectos.js); sin JS queda partido al medio.
   const comparacion = antes && antes.home && c.home
-    ? `<section class="wrap pf-ba" aria-labelledby="pf-ba-t">
-<div class="pf-ba-head" data-m="reveal"><h2 class="d pf-h" id="pf-ba-t">${L('Antes y después', 'Before and after')}</h2><p>${L('La misma página de inicio, en la web que tenía y en la nuestra.', 'The same home page, on the website they had and on ours.')}</p></div>
-<div class="pf-ba-grid" data-m="stagger">
-<figure>${ventana(antes.home, antes.url, L(`La web anterior de ${p.nombre}`, `${p.nombre}’s previous website`))}<figcaption class="mono"><span>${L('Antes', 'Before')}</span>${antes.completa ? `<a class="ulink" href="${esc(antes.completa)}" target="_blank" rel="noopener">${L('Página entera', 'Whole page')}</a>` : ''}</figcaption></figure>
-<figure>${ventana(c.home, p.url, L(`La web nueva de ${p.nombre}`, `${p.nombre}’s new website`))}<figcaption class="mono"><span>${L('Después', 'After')}</span>${c.completa ? `<a class="ulink" href="${esc(c.completa)}" target="_blank" rel="noopener">${L('Página entera', 'Whole page')}</a>` : ''}</figcaption></figure>
+    ? `<figure class="pf-cmp" data-pf-cmp data-g="fade" style="--pos: 50%">
+<div class="pf-cmp-view" data-pf-cmp-view>
+<img class="pf-cmp-after" src="${esc(c.home)}" alt="${esc(L(`La web nueva de ${p.nombre}`, `${p.nombre}’s new website`))}" decoding="async" draggable="false">
+<div class="pf-cmp-before"><img src="${esc(antes.home)}" alt="${esc(L(`La web anterior de ${p.nombre}`, `${p.nombre}’s previous website`))}" decoding="async" draggable="false"></div>
+<span class="pf-cmp-tag pf-cmp-tag--a mono">${L('Antes', 'Before')}</span><span class="pf-cmp-tag pf-cmp-tag--d mono">${L('Después', 'After')}</span>
+<span class="pf-cmp-line" aria-hidden="true"><span class="pf-cmp-knob"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 5l-4 5 4 5M13 5l4 5-4 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+<input class="pf-cmp-range" type="range" min="0" max="100" value="50" step="1" aria-label="${L('Deslizá para comparar la web anterior con la nueva', 'Slide to compare the previous website with the new one')}" data-pf-cmp-range>
 </div>
-</section>`
+<figcaption class="pf-cmp-cap mono"><span>${L('Antes', 'Before')}${antes.url ? ` · ${esc(host(antes.url))}` : ''}${antes.completa ? ` · <a class="ulink" href="${esc(antes.completa)}" target="_blank" rel="noopener">${L('página entera', 'whole page')}</a>` : ''}</span><span class="pf-cmp-hint">${L('← Deslizá para comparar →', '← Slide to compare →')}</span><span>${L('Después', 'After')}${p.url ? ` · ${esc(host(p.url))}` : ''}</span></figcaption>
+</figure>`
     : '';
 
   const descripcion = tx(p, 'resumen') || `${p.nombre}: ${meta(p)}. ${L('Un proyecto de Maná.', 'A Maná project.')}`;
@@ -377,7 +381,7 @@ ${tx(p, 'resumen') ? `<p class="pf-lead" data-g="fade">${esc(tx(p, 'resumen'))}<
 </div>
 </header>
 
-<div class="wrap"><figure class="pf-hero" data-g="fade">${hero}</figure></div>
+${comparacion ? `<div class="wrap pf-cmp-wrap">${comparacion}</div>\n` : ''}<div class="wrap"><figure class="pf-hero" data-g="fade">${hero}</figure></div>
 
 ${cuerpo || recorrido ? `<section class="wrap pf-story${recorrido ? '' : ' pf-story--solo'}" data-pf-story aria-label="${L('El proyecto', 'The project')}">
 <div class="pf-text">
@@ -385,7 +389,6 @@ ${cuerpo || bloque(L('El proyecto', 'The project'), parrafos(tx(p, 'resumen')))}
 </div>
 ${recorrido}
 </section>` : ''}
-${comparacion}
 <nav class="wrap pf-next" aria-label="${L('Siguiente proyecto', 'Next project')}">
 <a class="card pf-next-link" href="${fichaUrl(sig)}" data-m="card" data-cursor="${L('Ver ficha', 'View project')}" style="--pj-c: ${esc(sig.color || '#EDF0F4')}">
 <span class="pf-next-l mono">${L('Siguiente proyecto', 'Next project')}</span>

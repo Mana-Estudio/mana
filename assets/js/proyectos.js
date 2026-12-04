@@ -67,6 +67,64 @@
     videos.forEach((v) => io.observe(v));
   }
 
+  // ---------- Antes y después ----------
+  // Se arrastra en cualquier parte de la captura (mouse o dedo; el scroll vertical del celular sigue andando) y con el
+  // teclado por el range. Al verse por primera vez hace un vaivén corto para mostrar que se desliza.
+  root.querySelectorAll('[data-pf-cmp]').forEach((cmp) => {
+    const view = cmp.querySelector('[data-pf-cmp-view]');
+    const range = cmp.querySelector('[data-pf-cmp-range]');
+    if (!view || !range) return;
+    cmp.classList.add('is-on');
+    let touched = false;
+    const set = (v) => {
+      const pos = Math.min(100, Math.max(0, v));
+      cmp.style.setProperty('--pos', `${pos}%`);
+      range.value = String(Math.round(pos));
+    };
+    const fromX = (x) => {
+      const r = view.getBoundingClientRect();
+      set(((x - r.left) / r.width) * 100);
+    };
+    let dragging = false;
+    view.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      touched = true;
+      dragging = true;
+      cmp.classList.add('is-drag');
+      if (view.setPointerCapture) view.setPointerCapture(e.pointerId);
+      fromX(e.clientX);
+    });
+    view.addEventListener('pointermove', (e) => { if (dragging) fromX(e.clientX); });
+    const stop = () => { dragging = false; cmp.classList.remove('is-drag'); };
+    view.addEventListener('pointerup', stop);
+    view.addEventListener('pointercancel', stop);
+    range.addEventListener('input', () => { touched = true; set(Number(range.value)); });
+
+    if (reduced || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const keys = [[0, 50], [700, 22], [1500, 78], [2200, 50]];
+      const t0 = performance.now() + 500;
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const step = (now) => {
+        if (touched) return;
+        const t = now - t0;
+        if (t >= keys[keys.length - 1][0]) return set(50);
+        if (t >= 0) {
+          let k = 0;
+          while (k < keys.length - 2 && t > keys[k + 1][0]) k += 1;
+          const [ta, va] = keys[k];
+          const [tb, vb] = keys[k + 1];
+          set(va + (vb - va) * ease((t - ta) / (tb - ta)));
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.5 });
+    io.observe(view);
+  });
+
   // ---------- Recorrido de la página entera ----------
   const story = root.querySelector('[data-pf-story]');
   const tour = story && story.querySelector('.pf-tour');

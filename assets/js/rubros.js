@@ -145,7 +145,7 @@ export function floater(byKey) {
       });
       scope.addEventListener('mousemove', (e) => {
         const row = e.target.closest('.rb-row');
-        if (!row) return hide();
+        if (!row || !row.dataset.rubro) return hide();
         show(byKey(row.dataset.rubro), e);
         place(e);
       });
@@ -187,30 +187,87 @@ async function initHome(section) {
   Mana.refresh();
 }
 
+// The webs we built, by rubro: read from proyectos/proyectos.json (the same file the /proyectos/ pages are built from),
+// so a new project shows up here as soon as it's published. Each rubro links to /proyectos/ filtered by it.
+const claveRubro = (r) => String(r || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+async function loadProjects() {
+  const r = await fetch('/proyectos/proyectos.json', { headers: { accept: 'application/json' } });
+  if (!r.ok) throw new Error(`proyectos.json: ${r.status}`);
+  const data = await r.json();
+  const en = window.ManaI18n && window.ManaI18n.en;
+  const map = new Map();
+  (data.proyectos || []).filter((p) => p.visible !== false && p.rubro).forEach((p) => {
+    const k = claveRubro(p.rubro);
+    const g = map.get(k) || { clave: k, nombre: (en && p.en && p.en.rubro) || p.rubro, proyectos: [] };
+    g.proyectos.push(p);
+    map.set(k, g);
+  });
+  return [...map.values()].sort((a, b) => b.proyectos.length - a.proyectos.length || a.nombre.localeCompare(b.nombre));
+}
+
+function projectRowHtml(g, i) {
+  const href = `${L('', '/en')}/proyectos/?rubro=${encodeURIComponent(g.clave)}`;
+  const shots = g.proyectos.filter((p) => p.capturas && p.capturas.home);
+  const names = g.proyectos.map((p) => p.nombre).join(' · ');
+  const thumbs = shots.slice(0, 3).map((p) => `<img src="${escapeHtml(p.capturas.home)}" alt="" loading="lazy" decoding="async">`).join('');
+  return `<li class="rb-item">
+    <a class="rb-row rb-row--pj" href="${href}" data-m="card" data-cursor="${L('Ver webs', 'View')}">
+      <span class="rb-num mono">${pad(i + 1)}</span>
+      <span class="rb-main">
+        <span class="rb-name d" data-m="title">${escapeHtml(g.nombre)}</span>
+        <span class="rb-who mono">${escapeHtml(names)}</span>
+      </span>
+      <span class="rb-shots" aria-hidden="true">${thumbs}</span>
+      <span class="rb-count mono">${plural(g.proyectos.length, L('web', 'website'), L('webs', 'websites'))}</span>
+      <span class="arrow rb-arrow" data-m="arrow" aria-hidden="true">${ARROW}</span>
+    </a>
+  </li>`;
+}
+
 async function initIndex(section) {
   const groups = section.querySelector('[data-rubros-groups]');
-  let catalog;
-  try {
-    catalog = await loadCatalog();
-  } catch (e) {
+  const [pj, cat] = await Promise.allSettled([loadProjects(), loadCatalog()]);
+  const projects = pj.status === 'fulfilled' ? pj.value : [];
+  const catalog = cat.status === 'fulfilled' ? cat.value : null;
+  if (!projects.length && !catalog) {
     groups.innerHTML = errorHtml(L('No pudimos cargar los rubros. Revisá la conexión y probá de nuevo.', 'We couldn’t load the industries. Check your connection and try again.'));
     groups.querySelector('[data-retry]').addEventListener('click', () => initIndex(section));
     return;
   }
-  countUp(section.querySelector('[data-rubros-count]'), catalog.total);
+  const webs = projects.reduce((n, g) => n + g.proyectos.length, 0);
+  const keys = new Set(projects.map((g) => g.nombre.toLowerCase()));
+  if (catalog) catalog.rubros.forEach((r) => keys.add(r.nombre.toLowerCase()));
+  countUp(section.querySelector('[data-rubros-count]'), keys.size);
   const total = section.querySelector('[data-rubros-total]');
-  if (total) total.textContent = `${plural(catalog.rubros.length, L('rubro', 'industry'), L('rubros', 'industries'))} · ${plural(catalog.total, L('diseño', 'design'), L('diseños', 'designs'))}`;
-  let i = 0;
-  groups.innerHTML = catalog.categorias.map((c) => {
-    const rubros = catalog.rubros.filter((r) => r.categoria === c.clave);
-    const rows = rubros.map((r) => rowHtml(r, i++)).join('');
-    return `<div class="rb-group">
-      <div class="rb-group-head mono"><span>${escapeHtml(c.nombre)}</span><span>${plural(rubros.length, L('rubro', 'industry'), L('rubros', 'industries'))}</span></div>
+  if (total) {
+    total.textContent = [
+      plural(keys.size, L('rubro', 'industry'), L('rubros', 'industries')),
+      webs ? plural(webs, L('web hecha', 'website built'), L('webs hechas', 'websites built')) : '',
+      catalog ? plural(catalog.total, L('diseño', 'design'), L('diseños', 'designs')) : '',
+    ].filter(Boolean).join(' · ');
+  }
+  let html = '';
+  if (projects.length) {
+    html += `<div class="rb-group rb-group--pj">
+      <div class="rb-group-head mono"><span>${L('Webs que hicimos, por rubro', 'Websites we built, by industry')}</span><span>${plural(projects.length, L('rubro', 'industry'), L('rubros', 'industries'))}</span></div>
+      <ol class="rb-list">${projects.map(projectRowHtml).join('')}</ol>
+    </div>`;
+  }
+  if (catalog) {
+    let i = 0;
+    html += catalog.categorias.map((c) => {
+      const rubros = catalog.rubros.filter((r) => r.categoria === c.clave);
+      const rows = rubros.map((r) => rowHtml(r, i++)).join('');
+      return `<div class="rb-group">
+      <div class="rb-group-head mono"><span>${L('Diseños', 'Designs')} · ${escapeHtml(c.nombre)}</span><span>${plural(rubros.length, L('rubro', 'industry'), L('rubros', 'industries'))}</span></div>
       <ol class="rb-list">${rows}</ol>
     </div>`;
-  }).join('') || `<p class="rb-empty">${L('Todavía no hay diseños publicados.', 'No designs published yet.')}</p>`;
+    }).join('');
+  }
+  groups.innerHTML = html || `<p class="rb-empty">${L('Todavía no hay diseños publicados.', 'No designs published yet.')}</p>`;
   groups.querySelectorAll('.rb-list').forEach(revealRows);
-  floater((k) => catalog.rubro(k)).attach(groups);
+  if (catalog) floater((k) => catalog.rubro(k)).attach(groups);
   Mana.refresh();
 }
 
