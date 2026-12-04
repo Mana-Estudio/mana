@@ -209,7 +209,8 @@ async function loadProjects() {
 function projectRowHtml(g, i) {
   const href = `${L('', '/en')}/proyectos/?rubro=${encodeURIComponent(g.clave)}`;
   const shots = g.proyectos.filter((p) => p.capturas && p.capturas.home);
-  const names = g.proyectos.map((p) => p.nombre).join(' · ');
+  const rest = g.proyectos.length - 4;
+  const names = g.proyectos.slice(0, 4).map((p) => p.nombre).join(' · ') + (rest > 0 ? L(` y ${rest} más`, ` and ${rest} more`) : '');
   const thumbs = shots.slice(0, 3).map((p) => `<img src="${escapeHtml(p.capturas.home)}" alt="" loading="lazy" decoding="async">`).join('');
   return `<li class="rb-item">
     <a class="rb-row rb-row--pj" href="${href}" data-m="card" data-cursor="${L('Ver webs', 'View')}">
