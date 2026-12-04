@@ -353,7 +353,7 @@
           });
           document.documentElement.addEventListener('mouseleave', () => { visible = false; animate(cursor, { opacity: 0 }, { duration: 0.25 }); });
           hoverable('[data-m="card"]', (card) => {
-            if (label) label.textContent = card.getAttribute('data-cursor') || 'Ver';
+            if (label) label.textContent = card.getAttribute('data-cursor') || (document.documentElement.lang === 'en' ? 'View' : 'Ver');
             animate(blob, { scale: 1 }, { type: 'spring', stiffness: 300, damping: 24 });
             if (label) animate(label, { opacity: 1 }, { duration: 0.2, delay: 0.08 });
           }, () => {

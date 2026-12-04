@@ -3,6 +3,10 @@
 
 export const RADAR = 'https://radar-panel-sandy.vercel.app';
 
+// Words and links in this page's language (i18n.js).
+export const I18N = window.ManaI18n || { en: false, L: (es) => es, path: (p) => p, rubro: (k, n) => n, categoria: (k, n) => n };
+export const L = I18N.L;
+
 const CACHE_KEY = 'mana:catalogo';
 const FRESH_MS = 60 * 1000; // Radar's CDN caches the catalog for a minute too
 
@@ -26,7 +30,7 @@ export function rubroUrl(clave, extra) {
   PERSONAL.forEach((k) => { if (current.get(k)) q.set(k, current.get(k)); });
   Object.entries(extra || {}).forEach(([k, v]) => (v ? q.set(k, v) : q.delete(k)));
   const qs = q.toString();
-  return `${LOCAL ? '/rubros/rubro.html' : `/rubros/${clave}`}${qs ? `?${qs}` : ''}`;
+  return I18N.path(`${LOCAL ? '/rubros/rubro.html' : `/rubros/${clave}`}${qs ? `?${qs}` : ''}`);
 }
 
 export function rubroFromUrl() {
@@ -76,14 +80,15 @@ function normalize(data) {
   }));
   const rubros = (data.rubros || []).map((r) => ({
     clave: r.clave,
-    nombre: DISPLAY[r.clave] || r.nombre,
+    nombre: I18N.rubro(r.clave, DISPLAY[r.clave] || r.nombre),
     categoria: r.categoria,
-    categoriaNombre: categorias.get(r.categoria) || '',
+    categoriaNombre: I18N.categoria(r.categoria, categorias.get(r.categoria) || ''),
     templates: r.plantillas.map((id) => templates.get(id)).filter(Boolean),
   })).filter((r) => r.templates.length);
   return {
     updated: data.actualizado,
-    categorias: (data.categorias || []).filter((c) => rubros.some((r) => r.categoria === c.clave)),
+    categorias: (data.categorias || []).filter((c) => rubros.some((r) => r.categoria === c.clave))
+      .map((c) => ({ ...c, nombre: I18N.categoria(c.clave, c.nombre) })),
     rubros,
     templates,
     total: templates.size,

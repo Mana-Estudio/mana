@@ -21,6 +21,10 @@
   const norm = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const anim = (el, frames, opts) => (reduced || !el || !el.animate ? null : el.animate(frames, { easing: EASE, ...opts }));
   const settle = (a) => (a ? a.finished.catch(() => {}) : Promise.resolve());
+  // This page's language (i18n.js): L('Hola', 'Hi'). Option keys stay the same in both: they're Radar's.
+  const I18N = window.ManaI18n || { en: false, L: (es) => es, path: (p) => p, rubros: {} };
+  const EN = I18N.en;
+  const L = I18N.L;
 
   const svg = (d, size) => `<svg width="${size || 22}" height="${size || 22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ICON = {
@@ -51,33 +55,35 @@
 
   // The keys are the ones Radar stores (lib/referidos.js there): a new option has to be added on both sides.
   const PROYECTOS = [
-    { v: 'cero', t: 'Una web desde cero', d: 'Diseño y desarrollo a medida, de punta a punta.' },
-    { v: 'rediseno', t: 'Mejorar la que tengo', d: 'Más rápida, más clara y que te traiga más consultas.' },
-    { v: 'landing', t: 'Una landing page', d: 'Una página enfocada en vender una sola cosa.' },
-    { v: 'tienda', t: 'Una tienda online', d: 'Catálogo, carrito y pagos para vender por internet.' },
-    { v: 'plataforma', t: 'Una plataforma a medida', d: 'Portal de clientes, reservas o un panel interno.' },
-    { v: 'nose', t: 'Todavía no sé', d: 'Contanos qué te pasa y lo definimos juntos.' },
+    { v: 'cero', t: L('Una web desde cero', 'A website from scratch'), d: L('Diseño y desarrollo a medida, de punta a punta.', 'Custom design and development, end to end.') },
+    { v: 'rediseno', t: L('Mejorar la que tengo', 'Improve the one I have'), d: L('Más rápida, más clara y que te traiga más consultas.', 'Faster, clearer and bringing you more inquiries.') },
+    { v: 'landing', t: L('Una landing page', 'A landing page'), d: L('Una página enfocada en vender una sola cosa.', 'One page focused on selling one thing.') },
+    { v: 'tienda', t: L('Una tienda online', 'An online store'), d: L('Catálogo, carrito y pagos para vender por internet.', 'Catalog, cart and payments to sell online.') },
+    { v: 'plataforma', t: L('Una plataforma a medida', 'A custom platform'), d: L('Portal de clientes, reservas o un panel interno.', 'Client portal, bookings or an internal dashboard.') },
+    { v: 'nose', t: L('Todavía no sé', 'Not sure yet'), d: L('Contanos qué te pasa y lo definimos juntos.', 'Tell us what’s going on and we’ll figure it out together.') },
   ];
   const OBJETIVOS = [
-    { v: 'consultas', t: 'Más consultas', d: 'Que te escriban más clientes.' },
-    { v: 'vender', t: 'Vender online', d: 'Cobrar desde la web.' },
-    { v: 'imagen', t: 'Verme más profesional', d: 'Que la web esté a la altura.' },
-    { v: 'automatizar', t: 'Ahorrar tiempo', d: 'Turnos, pedidos o cotizaciones solos.' },
-    { v: 'google', t: 'Aparecer en Google', d: 'Que te encuentren los que buscan.' },
+    { v: 'consultas', t: L('Más consultas', 'More inquiries'), d: L('Que te escriban más clientes.', 'More clients reaching out.') },
+    { v: 'vender', t: L('Vender online', 'Sell online'), d: L('Cobrar desde la web.', 'Take payments on the website.') },
+    { v: 'imagen', t: L('Verme más profesional', 'Look more professional'), d: L('Que la web esté a la altura.', 'A website that matches your work.') },
+    { v: 'automatizar', t: L('Ahorrar tiempo', 'Save time'), d: L('Turnos, pedidos o cotizaciones solos.', 'Bookings, orders or quotes on autopilot.') },
+    { v: 'google', t: L('Aparecer en Google', 'Show up on Google'), d: L('Que te encuentren los que buscan.', 'Get found by people searching.') },
   ];
-  const FUNCIONES = [['whatsapp', 'Consultas por WhatsApp'], ['turnos', 'Turnos o reservas'], ['cotizador', 'Cotizador o calculadora'], ['catalogo', 'Catálogo de productos o servicios'], ['pagos', 'Pagos online'], ['blog', 'Blog o novedades'], ['idiomas', 'Varios idiomas'], ['editar', 'Poder editarla yo'], ['integraciones', 'Conectarla con otros sistemas']];
-  const CONTENIDOS = [['logo', 'Logo'], ['textos', 'Textos'], ['fotos', 'Fotos'], ['dominio', 'Dominio propio'], ['nada', 'Nada todavía']];
+  const FUNCIONES = [['whatsapp', L('Consultas por WhatsApp', 'WhatsApp inquiries')], ['turnos', L('Turnos o reservas', 'Appointments or bookings')], ['cotizador', L('Cotizador o calculadora', 'Quote builder or calculator')], ['catalogo', L('Catálogo de productos o servicios', 'Product or service catalog')], ['pagos', L('Pagos online', 'Online payments')], ['blog', L('Blog o novedades', 'Blog or news')], ['idiomas', L('Varios idiomas', 'Multiple languages')], ['editar', L('Poder editarla yo', 'Edit it myself')], ['integraciones', L('Conectarla con otros sistemas', 'Connect it to other systems')]];
+  const CONTENIDOS = [['logo', 'Logo'], ['textos', L('Textos', 'Copy')], ['fotos', L('Fotos', 'Photos')], ['dominio', L('Dominio propio', 'My own domain')], ['nada', L('Nada todavía', 'Nothing yet')]];
   const PRESUPUESTOS = [
-    { v: 'hasta500', t: 'Hasta USD 500', s: 'Hasta 500', d: 'Alcanza para una landing simple o ajustes puntuales.' },
-    { v: '500a1500', t: 'USD 500 a 1.500', s: '500 a 1.500', d: 'Un sitio institucional de pocas páginas, bien hecho.' },
-    { v: '1500a3000', t: 'USD 1.500 a 3.000', s: '1.500 a 3.000', d: 'Un sitio completo, con funciones como turnos o cotizador.' },
-    { v: '3000a6000', t: 'USD 3.000 a 6.000', s: '3.000 a 6.000', d: 'Una tienda online o un sitio con varias integraciones.' },
-    { v: 'mas6000', t: 'Más de USD 6.000', s: 'Más de 6.000', d: 'Una plataforma a medida o un proyecto grande.' },
+    { v: 'hasta500', t: L('Hasta USD 500', 'Up to USD 500'), s: L('Hasta 500', 'Up to 500'), d: L('Alcanza para una landing simple o ajustes puntuales.', 'Enough for a simple landing page or a few fixes.') },
+    { v: '500a1500', t: L('USD 500 a 1.500', 'USD 500 to 1,500'), s: L('500 a 1.500', '500–1,500'), d: L('Un sitio institucional de pocas páginas, bien hecho.', 'A well-made company site with a few pages.') },
+    { v: '1500a3000', t: L('USD 1.500 a 3.000', 'USD 1,500 to 3,000'), s: L('1.500 a 3.000', '1,500–3,000'), d: L('Un sitio completo, con funciones como turnos o cotizador.', 'A full site, with features like bookings or a quote builder.') },
+    { v: '3000a6000', t: L('USD 3.000 a 6.000', 'USD 3,000 to 6,000'), s: L('3.000 a 6.000', '3,000–6,000'), d: L('Una tienda online o un sitio con varias integraciones.', 'An online store or a site with several integrations.') },
+    { v: 'mas6000', t: L('Más de USD 6.000', 'Over USD 6,000'), s: L('Más de 6.000', 'Over 6,000'), d: L('Una plataforma a medida o un proyecto grande.', 'A custom platform or a large project.') },
   ];
-  const PLAZOS = [['ya', 'Lo antes posible'], ['mes', 'En un mes'], ['trimestre', 'En 2 o 3 meses'], ['sinapuro', 'Sin apuro']];
-  const PREFERENCIAS = [['whatsapp', 'WhatsApp'], ['email', 'Email'], ['llamada', 'Llamada'], ['video', 'Videollamada']];
-  const PAISES = [['AR', 'Argentina', '+54'], ['ES', 'España', '+34'], ['MX', 'México', '+52'], ['US', 'EE. UU.', '+1'], ['CA', 'Canadá', '+1'], ['otro', 'Otro', '+']];
-  const PHONE_HINT = { AR: 'Con característica, sin 0 ni 15. Ej.: 11 5555 1234', ES: 'Ej.: 612 345 678', MX: 'A 10 dígitos. Ej.: 55 1234 5678', US: 'Ej.: (512) 555-0100', CA: 'Ej.: (416) 555-0100', otro: 'Con el código de tu país. Ej.: +56 9 1234 5678' };
+  const PLAZOS = [['ya', L('Lo antes posible', 'As soon as possible')], ['mes', L('En un mes', 'Within a month')], ['trimestre', L('En 2 o 3 meses', 'In 2 or 3 months')], ['sinapuro', L('Sin apuro', 'No rush')]];
+  const PREFERENCIAS = [['whatsapp', 'WhatsApp'], ['email', 'Email'], ['llamada', L('Llamada', 'Call')], ['video', L('Videollamada', 'Video call')]];
+  const PAISES = [['AR', 'Argentina', '+54'], ['ES', L('España', 'Spain'), '+34'], ['MX', L('México', 'Mexico'), '+52'], ['US', L('EE. UU.', 'USA'), '+1'], ['CA', L('Canadá', 'Canada'), '+1'], ['otro', L('Otro', 'Other'), '+']];
+  const PHONE_HINT = EN
+    ? { AR: 'With area code, no 0 or 15. E.g.: 11 5555 1234', ES: 'E.g.: 612 345 678', MX: '10 digits. E.g.: 55 1234 5678', US: 'E.g.: (512) 555-0100', CA: 'E.g.: (416) 555-0100', otro: 'With your country code. E.g.: +44 20 7946 0958' }
+    : { AR: 'Con característica, sin 0 ni 15. Ej.: 11 5555 1234', ES: 'Ej.: 612 345 678', MX: 'A 10 dígitos. Ej.: 55 1234 5678', US: 'Ej.: (512) 555-0100', CA: 'Ej.: (416) 555-0100', otro: 'Con el código de tu país. Ej.: +56 9 1234 5678' };
 
   // Radar's rubro keys (lib/config.js there), with names written for a client. Extra words help the search.
   const RUBROS = ('arquitectura:Arquitectura e interiorismo:arquitecto diseño interior|construccion:Constructoras y desarrolladoras:constructora obra desarrolladora|reformas:Reformas y remodelaciones:remodelacion|piscinas:Piscinas:pileta|inmobiliarias:Inmobiliarias:inmobiliaria propiedades|administracion:Administración de propiedades:consorcio|'
@@ -91,15 +97,20 @@
     + 'talleres:Talleres mecánicos:mecanico taller|chapa_pintura:Chapa y pintura|concesionarias:Concesionarias:autos usados|neumaticos:Neumáticos y lubricentros:gomeria|lavaderos:Lavaderos y detailing:lavadero|gruas:Grúas y auxilio:grua|'
     + 'idiomas:Institutos de idiomas:ingles|apoyo_escolar:Apoyo escolar y academias|autoescuelas:Autoescuelas:manejo|jardines:Jardines maternales:guarderia|musica_arte:Música, danza y arte:escuela|formacion:Formación y oficios:cursos instituto|'
     + 'mueblerias:Mueblerías y decoración:muebles|opticas:Ópticas:anteojos|joyerias:Joyerías:joyas|florerias:Florerías:flores|ferreterias:Ferreterías y materiales:corralon|viveros:Viveros:plantas|mascotas:Mascotas:pet shop|bicicleterias:Bicicleterías:bicicletas')
-    .split('|').map((x) => { const [clave, nombre, extra] = x.split(':'); return { clave, nombre, hay: norm(`${nombre} ${extra || ''}`) }; });
+    .split('|').map((x) => {
+      const [clave, es, extra] = x.split(':');
+      // In English the name is the English one, and the search also finds the Spanish words.
+      const nombre = (EN && I18N.rubros[clave]) || es;
+      return { clave, nombre, hay: norm(`${nombre} ${EN ? es : ''} ${extra || ''}`) };
+    });
   const RUBRO = new Map(RUBROS.map((r) => [r.clave, r]));
   const POPULARES = ['arquitectura', 'construccion', 'salud', 'odontologia', 'legal', 'contadores', 'restaurantes', 'estetica', 'gimnasios', 'inmobiliarias'];
 
-  const STEPS = ['Proyecto', 'Negocio', 'Objetivos', 'Alcance', 'Contacto'];
+  const STEPS = EN ? ['Project', 'Business', 'Goals', 'Scope', 'Contact'] : ['Proyecto', 'Negocio', 'Objetivos', 'Alcance', 'Contacto'];
   const REVIEW = STEPS.length;
 
   const blank = () => ({
-    proyecto: '', empresa: '', rubro: { clave: '', texto: '' }, pais: 'AR', pais_otro: '', ciudad: '', tiene_web: null, web: '',
+    proyecto: '', empresa: '', rubro: { clave: '', texto: '' }, pais: EN ? 'US' : 'AR', pais_otro: '', ciudad: '', tiene_web: null, web: '',
     objetivo: '', funciones: [], presupuesto: '', plazo: '', contenido: [],
     nombre: '', preferencia: 'whatsapp', telefono: '', email: '', mensaje: '',
   });
@@ -143,12 +154,12 @@
   /* ---------- where the visitor writes from ---------- */
   function context() {
     const q = new URLSearchParams(location.search);
-    const m = location.pathname.match(/^\/rubros\/([a-z_]+)\/?$/);
+    const m = location.pathname.match(/^(?:\/en)?\/rubros\/([a-z_]+)\/?$/);
     const r = q.get('r') || (m ? m[1] : '');
     const pais = (q.get('pais') || '').toUpperCase();
     return {
       rubro: RUBRO.has(r) ? r : '',
-      plantilla: location.pathname.startsWith('/rubros/') ? q.get('ver') || '' : '',
+      plantilla: /^(?:\/en)?\/rubros\//.test(location.pathname) ? q.get('ver') || '' : '',
       para: (q.get('para') || '').slice(0, 120),
       pais: PAISES.some(([k]) => k === pais) ? pais : '',
     };
@@ -165,7 +176,7 @@
   const find = (list, v) => list.find((x) => (x.v || x[0]) === v);
   const label = (list, v) => { const x = find(list, v); return x ? x.t || x[1] : ''; };
   const rubroName = () => (S.rubro.clave ? (RUBRO.get(S.rubro.clave) || {}).nombre : S.rubro.texto) || '';
-  const paisName = () => (S.pais === 'otro' ? S.pais_otro || 'Otro país' : label(PAISES, S.pais));
+  const paisName = () => (S.pais === 'otro' ? S.pais_otro || L('Otro país', 'Another country') : label(PAISES, S.pais));
   const prefix = () => (find(PAISES, S.pais) || PAISES[0])[2];
   const digits = (t) => String(t || '').replace(/\D/g, '');
   const validEmail = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(t || '').trim());
@@ -177,30 +188,30 @@
   function answer(i) {
     if (i === 0) return label(PROYECTOS, S.proyecto);
     if (i === 1) return [S.empresa.trim(), rubroName()].filter(Boolean).join(' · ');
-    if (i === 2) return [label(OBJETIVOS, S.objetivo), S.funciones.length ? `+${S.funciones.length} ${S.funciones.length === 1 ? 'función' : 'funciones'}` : ''].filter(Boolean).join(' ');
-    if (i === 3) return [S.presupuesto === 'charlar' ? 'A charlar' : label(PRESUPUESTOS, S.presupuesto), label(PLAZOS, S.plazo)].filter(Boolean).join(' · ');
-    if (i === 4) return [S.nombre.trim(), S.nombre.trim() ? `por ${label(PREFERENCIAS, S.preferencia)}` : ''].filter(Boolean).join(' ');
+    if (i === 2) return [label(OBJETIVOS, S.objetivo), S.funciones.length ? `+${S.funciones.length} ${S.funciones.length === 1 ? L('función', 'feature') : L('funciones', 'features')}` : ''].filter(Boolean).join(' ');
+    if (i === 3) return [S.presupuesto === 'charlar' ? L('A charlar', 'To discuss') : label(PRESUPUESTOS, S.presupuesto), label(PLAZOS, S.plazo)].filter(Boolean).join(' · ');
+    if (i === 4) return [S.nombre.trim(), S.nombre.trim() ? `${L('por', 'via')} ${label(PREFERENCIAS, S.preferencia)}` : ''].filter(Boolean).join(' ');
     return '';
   }
 
   /* ---------- validation ---------- */
   function check(i) {
-    if (i === 0 && !S.proyecto) return { field: 'proyecto', msg: 'Elegí una opción para seguir.' };
+    if (i === 0 && !S.proyecto) return { field: 'proyecto', msg: L('Elegí una opción para seguir.', 'Pick an option to continue.') };
     if (i === 1) {
-      if (!S.rubro.clave && !S.rubro.texto.trim()) return { field: 'rubro', msg: 'Elegí tu rubro o escribilo.' };
-      if (S.proyecto === 'rediseno' && !validWeb(S.web)) return { field: 'web', msg: 'Pasanos la dirección de tu web actual.' };
-      if (S.tiene_web === true && !validWeb(S.web)) return { field: 'web', msg: S.web.trim() ? 'Esa dirección no parece válida.' : 'Pasanos la dirección de tu web.' };
+      if (!S.rubro.clave && !S.rubro.texto.trim()) return { field: 'rubro', msg: L('Elegí tu rubro o escribilo.', 'Pick your industry or type it in.') };
+      if (S.proyecto === 'rediseno' && !validWeb(S.web)) return { field: 'web', msg: L('Pasanos la dirección de tu web actual.', 'Send us your current website’s address.') };
+      if (S.tiene_web === true && !validWeb(S.web)) return { field: 'web', msg: S.web.trim() ? L('Esa dirección no parece válida.', 'That address doesn’t look right.') : L('Pasanos la dirección de tu web.', 'Send us your website’s address.') };
     }
-    if (i === 2 && !S.objetivo) return { field: 'objetivo', msg: 'Elegí lo más importante para vos.' };
+    if (i === 2 && !S.objetivo) return { field: 'objetivo', msg: L('Elegí lo más importante para vos.', 'Pick what matters most to you.') };
     if (i === 3) {
-      if (!S.presupuesto) return { field: 'presupuesto', msg: 'Mové la barra o elegí “Prefiero charlarlo”.' };
-      if (!S.plazo) return { field: 'plazo', msg: '¿Para cuándo lo necesitás?' };
+      if (!S.presupuesto) return { field: 'presupuesto', msg: L('Mové la barra o elegí “Prefiero charlarlo”.', 'Move the slider or pick “I’d rather talk it over”.') };
+      if (!S.plazo) return { field: 'plazo', msg: L('¿Para cuándo lo necesitás?', 'When do you need it?') };
     }
     if (i === 4) {
-      if (S.nombre.trim().length < 2) return { field: 'nombre', msg: '¿Cómo te llamás?' };
-      if (S.preferencia === 'email' && !validEmail(S.email)) return { field: 'email', msg: S.email.trim() ? 'Ese email no parece válido.' : 'Dejanos tu email para escribirte.' };
-      if (S.preferencia !== 'email' && !validPhone(S.telefono)) return { field: 'telefono', msg: S.telefono.trim() ? 'Revisá el número.' : 'Dejanos tu número para escribirte.' };
-      if (S.email.trim() && !validEmail(S.email)) return { field: 'email', msg: 'Ese email no parece válido.' };
+      if (S.nombre.trim().length < 2) return { field: 'nombre', msg: L('¿Cómo te llamás?', 'What’s your name?') };
+      if (S.preferencia === 'email' && !validEmail(S.email)) return { field: 'email', msg: S.email.trim() ? L('Ese email no parece válido.', 'That email doesn’t look right.') : L('Dejanos tu email para escribirte.', 'Leave us your email so we can write to you.') };
+      if (S.preferencia !== 'email' && !validPhone(S.telefono)) return { field: 'telefono', msg: S.telefono.trim() ? L('Revisá el número.', 'Check the number.') : L('Dejanos tu número para escribirte.', 'Leave us your number so we can reach you.') };
+      if (S.email.trim() && !validEmail(S.email)) return { field: 'email', msg: L('Ese email no parece válido.', 'That email doesn’t look right.') };
     }
     return null;
   }
@@ -209,7 +220,7 @@
   /* ---------- markup ---------- */
   const words = (t) => t.split(' ').map((w) => `<span class="hb-w"><span>${w}</span></span>`).join(' ');
   const head = (i, title, sub) => `<div class="hb-head">
-      <p class="hb-eyebrow mono">${i < REVIEW ? `Paso ${i + 1} de ${STEPS.length} · ${STEPS[i]}` : 'Último paso · Resumen'}</p>
+      <p class="hb-eyebrow mono">${i < REVIEW ? `${L('Paso', 'Step')} ${i + 1} ${L('de', 'of')} ${STEPS.length} · ${STEPS[i]}` : L('Último paso · Resumen', 'Last step · Summary')}</p>
       <h2 class="hb-title d" id="hb-title">${words(title)}</h2>
       <p class="hb-sub" data-a>${sub}</p>
     </div>`;
@@ -227,17 +238,17 @@
       <span class="hb-label">${lbl}</span>${extra || ''}${err(name)}</label>`;
 
   function viewProyecto() {
-    return `${head(0, '¿Qué tenés en mente?', 'Elegí lo que más se parezca. Si no estás seguro, también vale.')}
-      <div class="hb-tiles" role="radiogroup" aria-label="Tipo de proyecto" data-req="proyecto">${PROYECTOS.map((p, i) => tile('proyecto', p, i, ICON[p.v])).join('')}</div>${err('proyecto')}`;
+    return `${head(0, L('¿Qué tenés en mente?', 'What do you have in mind?'), L('Elegí lo que más se parezca. Si no estás seguro, también vale.', 'Pick the closest one. Not sure is fine too.'))}
+      <div class="hb-tiles" role="radiogroup" aria-label="${L('Tipo de proyecto', 'Project type')}" data-req="proyecto">${PROYECTOS.map((p, i) => tile('proyecto', p, i, ICON[p.v])).join('')}</div>${err('proyecto')}`;
   }
 
   function rubroBox() {
     if (S.rubro.clave || S.rubro.texto) {
-      return `<div class="hb-picked"><span class="hb-picked-dot"></span><span>${esc(rubroName())}</span><button type="button" class="hb-picked-x" data-rubro-clear aria-label="Cambiar el rubro">${ICON.close}</button></div>`;
+      return `<div class="hb-picked"><span class="hb-picked-dot"></span><span>${esc(rubroName())}</span><button type="button" class="hb-picked-x" data-rubro-clear aria-label="${L('Cambiar el rubro', 'Change the industry')}">${ICON.close}</button></div>`;
     }
     return `<div class="hb-search"><span class="hb-search-ico">${ICON.search}</span>
-        <input class="hb-input" data-rubro-input value="${esc(rubroQuery)}" placeholder=" " autocomplete="off" aria-label="Buscá tu rubro" aria-controls="hb-sugs">
-        <span class="hb-label">Rubro</span></div>
+        <input class="hb-input" data-rubro-input value="${esc(rubroQuery)}" placeholder=" " autocomplete="off" aria-label="${L('Buscá tu rubro', 'Search for your industry')}" aria-controls="hb-sugs">
+        <span class="hb-label">${L('Rubro', 'Industry')}</span></div>
       <div class="hb-chips hb-sugs" id="hb-sugs" data-sugs>${suggestions()}</div>`;
   }
   function suggestions() {
@@ -251,42 +262,42 @@
       list = RUBROS.filter((r) => terms.every((t) => r.hay.includes(t))).slice(0, 8);
     }
     const free = rubroQuery.trim().length >= 3 && !list.some((r) => norm(r.nombre) === q)
-      ? `<button type="button" class="hb-chip is-free" data-rubro-free><span class="hb-pm">${ICON.pm}</span>Usar “${esc(rubroQuery.trim())}”</button>` : '';
+      ? `<button type="button" class="hb-chip is-free" data-rubro-free><span class="hb-pm">${ICON.pm}</span>${L('Usar', 'Use')} “${esc(rubroQuery.trim())}”</button>` : '';
     return list.map((r) => `<button type="button" class="hb-chip" data-rubro="${r.clave}"><span class="hb-pm">${ICON.pm}</span>${esc(r.nombre)}</button>`).join('') + free
-      + (!list.length && !free ? '<span class="hb-none">Escribí un poco más…</span>' : '');
+      + (!list.length && !free ? `<span class="hb-none">${L('Escribí un poco más…', 'Type a little more…')}</span>` : '');
   }
 
   function viewNegocio() {
     const redesign = S.proyecto === 'rediseno';
     const webInput = `<label class="hb-field" data-req="web">
         <input class="hb-input" data-field="web" value="${esc(S.web)}" placeholder=" " inputmode="url" autocomplete="url" maxlength="300">
-        <span class="hb-label">${redesign ? 'La dirección de tu web actual' : 'Dirección de tu web'}</span>${err('web')}</label>`;
-    return `${head(1, 'Contanos de tu negocio', 'Así llegamos a la primera charla con ideas, no con preguntas.')}
+        <span class="hb-label">${redesign ? L('La dirección de tu web actual', 'Your current website’s address') : L('Dirección de tu web', 'Your website’s address')}</span>${err('web')}</label>`;
+    return `${head(1, L('Contanos de tu negocio', 'Tell us about your business'), L('Así llegamos a la primera charla con ideas, no con preguntas.', 'So we come to the first call with ideas, not questions.'))}
       <div class="hb-grid two">
-        ${field('empresa', 'Nombre de tu empresa o marca', 'autocomplete="organization" maxlength="120"', '<span class="hb-hint">Si todavía no tiene nombre, dejalo vacío.</span>')}
+        ${field('empresa', L('Nombre de tu empresa o marca', 'Your company or brand name'), 'autocomplete="organization" maxlength="120"', `<span class="hb-hint">${L('Si todavía no tiene nombre, dejalo vacío.', 'If it doesn’t have a name yet, leave it blank.')}</span>`)}
         <div class="hb-field hb-rubro" data-req="rubro" data-a>${rubroBox()}${err('rubro')}</div>
       </div>
       <div class="hb-block" data-a>
-        <p class="hb-q">¿Dónde está?</p>
-        <div class="hb-chips" role="radiogroup" aria-label="País">${PAISES.map(([v, t]) => chip('pais', [v, t])).join('')}</div>
+        <p class="hb-q">${L('¿Dónde está?', 'Where is it?')}</p>
+        <div class="hb-chips" role="radiogroup" aria-label="${L('País', 'Country')}">${PAISES.map(([v, t]) => chip('pais', [v, t])).join('')}</div>
         <div class="hb-grid two hb-gap">
-          <label class="hb-field"><input class="hb-input" data-field="ciudad" value="${esc(S.ciudad)}" placeholder=" " autocomplete="address-level2" maxlength="120"><span class="hb-label">Ciudad <span class="hb-opt">opcional</span></span></label>
-          <label class="hb-field" data-reveal="otro"${S.pais === 'otro' ? '' : ' hidden'}><input class="hb-input" data-field="pais_otro" value="${esc(S.pais_otro)}" placeholder=" " autocomplete="country-name" maxlength="60"><span class="hb-label">¿Qué país?</span></label>
+          <label class="hb-field"><input class="hb-input" data-field="ciudad" value="${esc(S.ciudad)}" placeholder=" " autocomplete="address-level2" maxlength="120"><span class="hb-label">${L('Ciudad', 'City')} <span class="hb-opt">${L('opcional', 'optional')}</span></span></label>
+          <label class="hb-field" data-reveal="otro"${S.pais === 'otro' ? '' : ' hidden'}><input class="hb-input" data-field="pais_otro" value="${esc(S.pais_otro)}" placeholder=" " autocomplete="country-name" maxlength="60"><span class="hb-label">${L('¿Qué país?', 'Which country?')}</span></label>
         </div>
       </div>
       <div class="hb-block" data-a>
-        ${redesign ? webInput : `<p class="hb-q">¿Ya tenés web?</p>
-        ${seg('tiene_web', [['si', 'Sí, tengo'], ['no', 'Todavía no']])}
+        ${redesign ? webInput : `<p class="hb-q">${L('¿Ya tenés web?', 'Do you already have a website?')}</p>
+        ${seg('tiene_web', [['si', L('Sí, tengo', 'Yes, I do')], ['no', L('Todavía no', 'Not yet')]])}
         <div class="hb-reveal" data-reveal="web"${S.tiene_web === true ? '' : ' hidden'}>${webInput}</div>`}
       </div>`;
   }
 
   function viewObjetivos() {
-    return `${head(2, '¿Qué tiene que lograr tu web?', 'Elegí lo más importante y sumá lo que te gustaría que tenga.')}
-      <p class="hb-q" data-a>Lo más importante</p>
-      <div class="hb-tiles is-five" role="radiogroup" aria-label="Objetivo principal" data-req="objetivo">${OBJETIVOS.map((o, i) => tile('objetivo', o, i, ICON[o.v], true)).join('')}</div>${err('objetivo')}
+    return `${head(2, L('¿Qué tiene que lograr tu web?', 'What should your website achieve?'), L('Elegí lo más importante y sumá lo que te gustaría que tenga.', 'Pick what matters most and add what you’d like it to have.'))}
+      <p class="hb-q" data-a>${L('Lo más importante', 'What matters most')}</p>
+      <div class="hb-tiles is-five" role="radiogroup" aria-label="${L('Objetivo principal', 'Main goal')}" data-req="objetivo">${OBJETIVOS.map((o, i) => tile('objetivo', o, i, ICON[o.v], true)).join('')}</div>${err('objetivo')}
       <div class="hb-block" data-a>
-        <p class="hb-q">Lo que te gustaría que tenga <span class="hb-opt">opcional</span></p>
+        <p class="hb-q">${L('Lo que te gustaría que tenga', 'What you’d like it to have')} <span class="hb-opt">${L('opcional', 'optional')}</span></p>
         <div class="hb-chips">${FUNCIONES.map((f) => chip('funciones', f, true)).join('')}</div>
       </div>`;
   }
@@ -295,36 +306,36 @@
   function viewAlcance() {
     const i = budgetIndex();
     const at = i < 0 ? 2 : i;
-    return `${head(3, 'Presupuesto y tiempos', 'Un rango orientativo alcanza: nos ayuda a proponerte algo que tenga sentido.')}
+    return `${head(3, L('Presupuesto y tiempos', 'Budget and timing'), L('Un rango orientativo alcanza: nos ayuda a proponerte algo que tenga sentido.', 'A rough range is enough: it helps us suggest something that makes sense.'))}
       <div class="hb-block hb-budget" data-req="presupuesto" data-a>
-        <div class="hb-q-row"><p class="hb-q">Presupuesto orientativo</p>${chip('presupuesto', ['charlar', 'Prefiero charlarlo'])}</div>
+        <div class="hb-q-row"><p class="hb-q">${L('Presupuesto orientativo', 'Rough budget')}</p>${chip('presupuesto', ['charlar', L('Prefiero charlarlo', 'I’d rather talk it over')])}</div>
         <div class="hb-range${i < 0 ? ' is-untouched' : ''}${S.presupuesto === 'charlar' ? ' is-off' : ''}" style="--f:${at / 4}">
           <div class="hb-range-track"><span class="hb-range-fill"></span>${PRESUPUESTOS.map((p, k) => `<i class="hb-range-stop${k <= at && i >= 0 ? ' on' : ''}" style="left:${k * 25}%"></i>`).join('')}</div>
-          <input type="range" min="0" max="4" step="1" value="${at}" data-budget aria-label="Presupuesto orientativo" aria-valuetext="${esc(i < 0 ? 'Sin elegir' : PRESUPUESTOS[i].t)}">
+          <input type="range" min="0" max="4" step="1" value="${at}" data-budget aria-label="${L('Presupuesto orientativo', 'Rough budget')}" aria-valuetext="${esc(i < 0 ? L('Sin elegir', 'Not chosen') : PRESUPUESTOS[i].t)}">
           <span class="hb-range-knob" aria-hidden="true"></span>
-          <output class="hb-range-bubble mono" data-bubble>${i < 0 ? 'Mové la barra' : PRESUPUESTOS[i].t}</output>
+          <output class="hb-range-bubble mono" data-bubble>${i < 0 ? L('Mové la barra', 'Move the slider') : PRESUPUESTOS[i].t}</output>
         </div>
         <div class="hb-range-scale mono" aria-hidden="true">${PRESUPUESTOS.map((p, k) => `<span style="--k:${k / 4}"${k === at && i >= 0 ? ' class="on"' : ''}>${p.s}</span>`).join('')}</div>
-        <p class="hb-range-desc" data-budget-desc>${i < 0 ? 'Elegí un rango o dejalo para la charla.' : PRESUPUESTOS[i].d}</p>
+        <p class="hb-range-desc" data-budget-desc>${i < 0 ? L('Elegí un rango o dejalo para la charla.', 'Pick a range or leave it for the call.') : PRESUPUESTOS[i].d}</p>
         ${err('presupuesto')}
       </div>
       <div class="hb-block" data-req="plazo" data-a>
-        <p class="hb-q">¿Para cuándo?</p>
+        <p class="hb-q">${L('¿Para cuándo?', 'When?')}</p>
         ${seg('plazo', PLAZOS)}${err('plazo')}
       </div>
       <div class="hb-block" data-a>
-        <p class="hb-q">¿Qué ya tenés? <span class="hb-opt">opcional</span></p>
+        <p class="hb-q">${L('¿Qué ya tenés?', 'What do you already have?')} <span class="hb-opt">${L('opcional', 'optional')}</span></p>
         <div class="hb-chips">${CONTENIDOS.map((c) => chip('contenido', c, true)).join('')}</div>
       </div>`;
   }
 
   function viewContacto() {
     const mail = S.preferencia === 'email';
-    return `${head(4, '¿Cómo te encontramos?', 'Te escribimos nosotros, Santiago o Damián. Nada de bots ni de listas de correo.')}
+    return `${head(4, L('¿Cómo te encontramos?', 'How do we reach you?'), L('Te escribimos nosotros, Santiago o Damián. Nada de bots ni de listas de correo.', 'One of us, Santiago or Damián, will write to you. No bots, no mailing lists.'))}
       <div class="hb-grid two">
-        ${field('nombre', 'Tu nombre', 'autocomplete="name" maxlength="80"')}
+        ${field('nombre', L('Tu nombre', 'Your name'), 'autocomplete="name" maxlength="80"')}
         <div class="hb-field" data-a>
-          <p class="hb-q hb-q-in">¿Por dónde preferís?</p>
+          <p class="hb-q hb-q-in">${L('¿Por dónde preferís?', 'How do you prefer?')}</p>
           ${seg('preferencia', PREFERENCIAS, true)}
         </div>
       </div>
@@ -332,41 +343,43 @@
         <label class="hb-field hb-phone${mail ? '' : ' is-req'}" data-req="telefono" data-a>
           <span class="hb-prefix mono" data-prefix>${prefix()}</span>
           <input class="hb-input" type="tel" data-field="telefono" value="${esc(S.telefono)}" placeholder=" " autocomplete="tel-national" inputmode="tel" maxlength="40">
-          <span class="hb-label">WhatsApp o teléfono</span><span class="hb-hint" data-phone-hint>${PHONE_HINT[S.pais] || ''}</span>${err('telefono')}</label>
+          <span class="hb-label">${L('WhatsApp o teléfono', 'WhatsApp or phone')}</span><span class="hb-hint" data-phone-hint>${PHONE_HINT[S.pais] || ''}</span>${err('telefono')}</label>
         <label class="hb-field hb-mail${mail ? ' is-req' : ''}" data-req="email" data-a>
           <input class="hb-input" type="email" data-field="email" value="${esc(S.email)}" placeholder=" " autocomplete="email" inputmode="email" maxlength="120">
           <span class="hb-label">Email</span><span class="hb-ok${validEmail(S.email) ? ' on' : ''}" aria-hidden="true">${ICON.check}</span>${err('email')}</label>
       </div>
       <label class="hb-field hb-area" data-a>
         <textarea class="hb-input" data-field="mensaje" rows="3" maxlength="2000" placeholder=" ">${esc(S.mensaje)}</textarea>
-        <span class="hb-label">¿Algo más? Referencias, ideas, fechas… <span class="hb-opt">opcional</span></span>
+        <span class="hb-label">${L('¿Algo más? Referencias, ideas, fechas…', 'Anything else? References, ideas, dates…')} <span class="hb-opt">${L('opcional', 'optional')}</span></span>
         <span class="hb-count mono" data-count>${S.mensaje.length}/2000</span>
       </label>
-      <p class="hb-note" data-a>Usamos estos datos solo para responderte. <a href="/legal/privacidad/" target="_blank" rel="noopener">Cómo los cuidamos</a></p>
-      <label class="hb-hp" aria-hidden="true">No completar<input tabindex="-1" autocomplete="off" data-hp></label>`;
+      <p class="hb-note" data-a>${L('Usamos estos datos solo para responderte.', 'We only use this information to reply to you.')} <a href="/legal/privacidad/" target="_blank" rel="noopener">${L('Cómo los cuidamos', 'How we protect it (in Spanish)')}</a></p>
+      <label class="hb-hp" aria-hidden="true">${L('No completar', 'Leave empty')}<input tabindex="-1" autocomplete="off" data-hp></label>`;
   }
 
   function viewResumen() {
     const row = (k, v) => (v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '');
     const card = (i, rows) => `<section class="hb-card" data-a><h3 class="mono">${String(i + 1).padStart(2, '0')} · ${STEPS[i]}</h3>
-        <button type="button" class="hb-edit" data-goto="${i}">${ICON.edit}Editar</button><dl>${rows}</dl></section>`;
-    const web = S.proyecto === 'rediseno' || S.tiene_web === true ? hostOf(S.web) : S.tiene_web === false ? 'Todavía no tiene' : '';
-    return `${head(REVIEW, '¿Está todo bien?', 'Revisá tu consulta. Tocá Editar en lo que quieras cambiar.')}
+        <button type="button" class="hb-edit" data-goto="${i}">${ICON.edit}${L('Editar', 'Edit')}</button><dl>${rows}</dl></section>`;
+    const web = S.proyecto === 'rediseno' || S.tiene_web === true ? hostOf(S.web) : S.tiene_web === false ? L('Todavía no tiene', 'Doesn’t have one yet') : '';
+    return `${head(REVIEW, L('¿Está todo bien?', 'Does everything look right?'), L('Revisá tu consulta. Tocá Editar en lo que quieras cambiar.', 'Review your inquiry. Tap Edit on anything you want to change.'))}
       <div class="hb-review">
-        ${card(0, row('Proyecto', label(PROYECTOS, S.proyecto)))}
-        ${card(1, row('Empresa', S.empresa.trim()) + row('Rubro', rubroName()) + row('Dónde', [S.ciudad.trim(), paisName()].filter(Boolean).join(', ')) + row('Web', web))}
-        ${card(2, row('Objetivo', label(OBJETIVOS, S.objetivo)) + row('Que tenga', S.funciones.map((f) => label(FUNCIONES, f)).join(', ')))}
-        ${card(3, row('Presupuesto', S.presupuesto === 'charlar' ? 'Prefiero charlarlo' : label(PRESUPUESTOS, S.presupuesto)) + row('Plazo', label(PLAZOS, S.plazo)) + row('Ya tengo', S.contenido.map((c) => label(CONTENIDOS, c)).join(', ')))}
-        ${card(4, row('Nombre', S.nombre.trim()) + row('Preferís', label(PREFERENCIAS, S.preferencia)) + row('Teléfono', S.telefono.trim() ? `${S.telefono.trim().startsWith('+') ? '' : `${prefix()} `}${S.telefono.trim()}` : '') + row('Email', S.email.trim()) + row('Mensaje', S.mensaje.trim()))}
+        ${card(0, row(L('Proyecto', 'Project'), label(PROYECTOS, S.proyecto)))}
+        ${card(1, row(L('Empresa', 'Company'), S.empresa.trim()) + row(L('Rubro', 'Industry'), rubroName()) + row(L('Dónde', 'Where'), [S.ciudad.trim(), paisName()].filter(Boolean).join(', ')) + row(L('Web', 'Website'), web))}
+        ${card(2, row(L('Objetivo', 'Goal'), label(OBJETIVOS, S.objetivo)) + row(L('Que tenga', 'Features'), S.funciones.map((f) => label(FUNCIONES, f)).join(', ')))}
+        ${card(3, row(L('Presupuesto', 'Budget'), S.presupuesto === 'charlar' ? L('Prefiero charlarlo', 'I’d rather talk it over') : label(PRESUPUESTOS, S.presupuesto)) + row(L('Plazo', 'Timing'), label(PLAZOS, S.plazo)) + row(L('Ya tengo', 'I already have'), S.contenido.map((c) => label(CONTENIDOS, c)).join(', ')))}
+        ${card(4, row(L('Nombre', 'Name'), S.nombre.trim()) + row(L('Preferís', 'Preferred'), label(PREFERENCIAS, S.preferencia)) + row(L('Teléfono', 'Phone'), S.telefono.trim() ? `${S.telefono.trim().startsWith('+') ? '' : `${prefix()} `}${S.telefono.trim()}` : '') + row('Email', S.email.trim()) + row(L('Mensaje', 'Message'), S.mensaje.trim()))}
       </div>
-      <p class="hb-fine" data-a>Lo leemos Santiago y Damián, nadie más. Te respondemos en menos de 24 horas hábiles.</p>
+      <p class="hb-fine" data-a>${L('Lo leemos Santiago y Damián, nadie más. Te respondemos en menos de 24 horas hábiles.', 'Only Santiago and Damián read it. We reply within one business day.')}</p>
       <label class="hb-consent" data-req="acepta" data-a>
         <input type="checkbox" data-consent${acepta ? ' checked' : ''}>
         <span class="hb-box" aria-hidden="true">${ICON.check}</span>
-        <span>Leí la <a href="/legal/privacidad/" target="_blank" rel="noopener">Política de privacidad</a> y acepto que Maná use estos datos para responder mi consulta, incluido guardarlos en servidores de Brasil.</span>
+        <span>${EN ? 'I have read the <a href="/legal/privacidad/" target="_blank" rel="noopener" hreflang="es">Privacy policy</a> (in Spanish) and agree that Maná may use this information to answer my inquiry, including storing it on servers in Brazil.'
+          : 'Leí la <a href="/legal/privacidad/" target="_blank" rel="noopener">Política de privacidad</a> y acepto que Maná use estos datos para responder mi consulta, incluido guardarlos en servidores de Brasil.'}</span>
         ${err('acepta')}
       </label>
-      <p class="hb-legal" data-a>Responsable: [Nombre y apellido o razón social] (Maná), [Domicilio legal]. Lo marcado como opcional podés dejarlo vacío; el resto lo necesitamos para responderte. Podés pedirnos ver, corregir o borrar tus datos cuando quieras en [email de contacto]. El acceso es gratuito a intervalos no inferiores a seis meses (art. 14, inc. 3, Ley 25.326).</p>
+      <p class="hb-legal" data-a>${EN ? 'Data controller: [Nombre y apellido o razón social] (Maná), [Domicilio legal]. Anything marked optional can be left blank; we need the rest to reply to you. You can ask us to see, correct or delete your data at any time at [email de contacto]. Access is free of charge at intervals of no less than six months (art. 14, para. 3, Argentine Law 25,326).'
+        : 'Responsable: [Nombre y apellido o razón social] (Maná), [Domicilio legal]. Lo marcado como opcional podés dejarlo vacío; el resto lo necesitamos para responderte. Podés pedirnos ver, corregir o borrar tus datos cuando quieras en [email de contacto]. El acceso es gratuito a intervalos no inferiores a seis meses (art. 14, inc. 3, Ley 25.326).'}</p>
       <p class="hb-legal" data-a>LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
       <div class="hb-send-error" data-send-error role="alert" hidden></div>`;
   }
@@ -376,18 +389,20 @@
     const cat = catalogRubros();
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
     const designs = S.rubro.clave && cat.includes(S.rubro.clave)
-      ? { href: local ? `/rubros/rubro.html?r=${S.rubro.clave}` : `/rubros/${S.rubro.clave}`, t: `Mirá diseños de ${RUBRO.get(S.rubro.clave).nombre.toLowerCase()}` }
-      : { href: '/rubros/', t: 'Mirá diseños por rubro' };
+      ? { href: I18N.path(local ? `/rubros/rubro.html?r=${S.rubro.clave}` : `/rubros/${S.rubro.clave}`), t: L(`Mirá diseños de ${RUBRO.get(S.rubro.clave).nombre.toLowerCase()}`, `See designs for ${RUBRO.get(S.rubro.clave).nombre.toLowerCase()}`) }
+      : { href: I18N.path('/rubros/'), t: L('Mirá diseños por rubro', 'See designs by industry') };
     const here = location.pathname.replace(/\/+$/, '') === designs.href.split('?')[0].replace(/\/+$/, '');
     return `<div class="hb-done">
         <div class="hb-done-mark" aria-hidden="true">
           <svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="4"></circle><path d="M38 61l15 15 30-32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </div>
-        <h2 class="hb-title d" id="hb-title">${words(`¡Listo${firstName() ? `, ${esc(firstName())}` : ''}!`)}</h2>
-        <p class="hb-sub" data-a>Recibimos tu consulta. Te escribimos ${S.preferencia === 'email' ? 'por email' : S.preferencia === 'llamada' ? 'para coordinar la llamada' : S.preferencia === 'video' ? 'para coordinar la videollamada' : `por ${pref}`} en menos de 24 horas hábiles.</p>
+        <h2 class="hb-title d" id="hb-title">${words(EN ? `All set${firstName() ? `, ${esc(firstName())}` : ''}!` : `¡Listo${firstName() ? `, ${esc(firstName())}` : ''}!`)}</h2>
+        <p class="hb-sub" data-a>${EN
+          ? `We got your inquiry. We’ll ${S.preferencia === 'email' ? 'email you' : S.preferencia === 'llamada' ? 'reach out to set up the call' : S.preferencia === 'video' ? 'reach out to set up the video call' : `write to you on ${pref}`} within one business day.`
+          : `Recibimos tu consulta. Te escribimos ${S.preferencia === 'email' ? 'por email' : S.preferencia === 'llamada' ? 'para coordinar la llamada' : S.preferencia === 'video' ? 'para coordinar la videollamada' : `por ${pref}`} en menos de 24 horas hábiles.`}</p>
         <div class="hb-done-actions" data-a>
           ${here ? '' : `<a class="btn hb-next" href="${designs.href}"><span class="hb-next-t">${esc(designs.t)}</span><span class="bi">${ICON.next}</span></a>`}
-          <button type="button" class="hb-ghost" data-hb-close>Cerrar</button>
+          <button type="button" class="hb-ghost" data-hb-close>${L('Cerrar', 'Close')}</button>
         </div>
       </div>`;
   }
@@ -404,27 +419,27 @@
       <div class="hb-scrim" data-hb-close></div>
       <div class="hb-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hb-panel" role="dialog" aria-modal="true" aria-labelledby="hb-title">
-        <aside class="hb-side" aria-label="Tu consulta">
-          <div class="hb-side-top"><span class="d hb-logo">man<span class="acc-a">a<span class="acc"></span></span></span><span class="mono hb-tag">Hablemos</span></div>
+        <aside class="hb-side" aria-label="${L('Tu consulta', 'Your inquiry')}">
+          <div class="hb-side-top"><span class="d hb-logo">man<span class="acc-a">a<span class="acc"></span></span></span><span class="mono hb-tag">${L('Hablemos', 'Let’s talk')}</span></div>
           <div class="hb-side-body">
-            <p class="mono hb-side-lbl">Tu consulta</p>
+            <p class="mono hb-side-lbl">${L('Tu consulta', 'Your inquiry')}</p>
             <ol class="hb-rail" style="--rail:0"><span class="hb-rail-line" aria-hidden="true"></span>${STEPS.map((s, i) => `<li><button type="button" class="hb-rail-i" data-goto="${i}" disabled>
               <span class="hb-rail-n mono"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="c">${ICON.check}</span></span>
               <span class="hb-rail-t">${s}</span><span class="hb-rail-v" data-rail="${i}"></span></button></li>`).join('')}</ol>
           </div>
-          <div class="hb-side-foot"><span class="hb-avatars" aria-hidden="true"><i class="d">S</i><i class="d">D</i></span><p>Te responden Santiago o Damián, en menos de 24 horas hábiles.</p></div>
+          <div class="hb-side-foot"><span class="hb-avatars" aria-hidden="true"><i class="d">S</i><i class="d">D</i></span><p>${L('Te responden Santiago o Damián, en menos de 24 horas hábiles.', 'Santiago or Damián will reply within one business day.')}</p></div>
         </aside>
         <form class="hb-main" novalidate>
           <div class="hb-top">
             <span class="mono hb-counter" data-counter></span>
             <div class="hb-bar" style="--prog:0"><i></i></div>
-            <button type="button" class="hb-x" data-hb-close aria-label="Cerrar">${ICON.close}</button>
+            <button type="button" class="hb-x" data-hb-close aria-label="${L('Cerrar', 'Close')}">${ICON.close}</button>
           </div>
           <div class="hb-stage" data-stage></div>
           <div class="hb-foot">
-            <button type="button" class="hb-back" data-hb-back aria-label="Paso anterior">${ICON.prev}</button>
-            <span class="hb-enter mono" aria-hidden="true"><kbd>Enter ↵</kbd> <span data-enter>para seguir</span></span>
-            <button type="submit" class="btn hb-next" data-hb-next><span class="hb-next-t">Seguir</span><span class="bi">${ICON.next}</span></button>
+            <button type="button" class="hb-back" data-hb-back aria-label="${L('Paso anterior', 'Previous step')}">${ICON.prev}</button>
+            <span class="hb-enter mono" aria-hidden="true"><kbd>Enter ↵</kbd> <span data-enter>${L('para seguir', 'to continue')}</span></span>
+            <button type="submit" class="btn hb-next" data-hb-next><span class="hb-next-t">${L('Seguir', 'Continue')}</span><span class="bi">${ICON.next}</span></button>
           </div>
         </form>
       </div>`;
@@ -455,10 +470,10 @@
     const count = Math.min(step, STEPS.length);
     el.querySelector('.hb-rail').style.setProperty('--rail', sent ? 1 : Math.min(step, STEPS.length - 1) / (STEPS.length - 1));
     bar.style.setProperty('--prog', sent ? 1 : step >= REVIEW ? 1 : (count + (isDone(step) ? 0.6 : 0.15)) / STEPS.length);
-    counter.textContent = sent ? '¡Enviado!' : step >= REVIEW ? 'Resumen' : `${String(step + 1).padStart(2, '0')} / ${String(STEPS.length).padStart(2, '0')}`;
+    counter.textContent = sent ? L('¡Enviado!', 'Sent!') : step >= REVIEW ? L('Resumen', 'Summary') : `${String(step + 1).padStart(2, '0')} / ${String(STEPS.length).padStart(2, '0')}`;
     backBtn.classList.toggle('is-hidden', step === 0 || sent);
     el.querySelector('.hb-foot').hidden = sent;
-    const text = step === REVIEW ? 'Enviar consulta' : fromReview ? 'Volver al resumen' : step === STEPS.length - 1 ? 'Revisar' : 'Seguir';
+    const text = step === REVIEW ? L('Enviar consulta', 'Send inquiry') : fromReview ? L('Volver al resumen', 'Back to summary') : step === STEPS.length - 1 ? L('Revisar', 'Review') : L('Seguir', 'Continue');
     const t = nextBtn.querySelector('.hb-next-t');
     if (t.textContent !== text) {
       t.textContent = text;
@@ -466,7 +481,7 @@
       anim(t, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400 });
     }
     nextBtn.classList.toggle('is-ready', step === REVIEW ? acepta : isDone(step));
-    el.querySelector('[data-enter]').textContent = step === REVIEW ? 'para enviar' : 'para seguir';
+    el.querySelector('[data-enter]').textContent = step === REVIEW ? L('para enviar', 'to send') : L('para seguir', 'to continue');
   }
 
   // Segmented controls: the white pill slides (and stretches) to the chosen option.
@@ -571,14 +586,14 @@
       const e = check(i);
       if (e) { await go(i, { edit: true }); showError(e); return; }
     }
-    if (!acepta) return showError({ field: 'acepta', msg: 'Para enviarla, marcá que aceptás la política de privacidad.' });
+    if (!acepta) return showError({ field: 'acepta', msg: L('Para enviarla, marcá que aceptás la política de privacidad.', 'To send it, tick the box to accept the privacy policy.') });
     const hp = el.querySelector('[data-hp]');
     const errBox = stage.querySelector('[data-send-error]');
     if (errBox) errBox.hidden = true;
     busy = true;
     nextBtn.classList.add('is-sending');
     nextBtn.disabled = true;
-    nextBtn.querySelector('.hb-next-t').textContent = 'Enviando…';
+    nextBtn.querySelector('.hb-next-t').textContent = L('Enviando…', 'Sending…');
     const body = {
       ...S,
       tiene_web: S.proyecto === 'rediseno' ? true : S.tiene_web,
@@ -599,15 +614,15 @@
         method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined,
       });
       const data = await r.json().catch(() => ({}));
-      if (!r.ok || !data.ok) throw new Error(data.error || 'No pudimos enviar tu consulta. Probá de nuevo en un momento.');
+      if (!r.ok || !data.ok) throw new Error(EN ? 'We couldn’t send your inquiry. Please try again in a moment.' : data.error || 'No pudimos enviar tu consulta. Probá de nuevo en un momento.');
       sent = true;
       clearDraft();
       busy = false;
       await render(1);
     } catch (e) {
       busy = false;
-      const msg = e.name === 'AbortError' ? 'Está tardando demasiado. Probá de nuevo en un momento.'
-        : e instanceof TypeError ? 'No pudimos conectarnos. Revisá tu conexión y probá de nuevo: tu consulta sigue guardada acá.' : e.message;
+      const msg = e.name === 'AbortError' ? L('Está tardando demasiado. Probá de nuevo en un momento.', 'It’s taking too long. Please try again in a moment.')
+        : e instanceof TypeError ? L('No pudimos conectarnos. Revisá tu conexión y probá de nuevo: tu consulta sigue guardada acá.', 'We couldn’t connect. Check your connection and try again: your inquiry is still here.') : e.message;
       if (errBox) {
         errBox.textContent = msg;
         errBox.hidden = false;
@@ -714,7 +729,7 @@
     let list = S[f].slice();
     const on = !list.includes(v);
     list = on ? [...list, v] : list.filter((x) => x !== v);
-    // "Nada todavía" can't go with anything else.
+    // "Nada todavía" (nothing yet) can't go with anything else.
     if (f === 'contenido' && on) list = v === 'nada' ? ['nada'] : list.filter((x) => x !== 'nada');
     S[f] = list;
     btn.parentElement.querySelectorAll('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(list.includes(b.dataset.value))));
@@ -746,8 +761,8 @@
     stage.querySelectorAll('.hb-range-scale span').forEach((s, k) => s.classList.toggle('on', i >= 0 && k === at && S.presupuesto !== 'charlar'));
     const bubble = r.querySelector('[data-bubble]');
     const desc = stage.querySelector('[data-budget-desc]');
-    const t = S.presupuesto === 'charlar' ? 'Lo charlamos' : i < 0 ? 'Mové la barra' : PRESUPUESTOS[i].t;
-    const d = S.presupuesto === 'charlar' ? 'Perfecto: lo vemos en la primera charla, según lo que necesites.' : i < 0 ? 'Elegí un rango o dejalo para la charla.' : PRESUPUESTOS[i].d;
+    const t = S.presupuesto === 'charlar' ? L('Lo charlamos', 'We’ll talk it over') : i < 0 ? L('Mové la barra', 'Move the slider') : PRESUPUESTOS[i].t;
+    const d = S.presupuesto === 'charlar' ? L('Perfecto: lo vemos en la primera charla, según lo que necesites.', 'Great: we’ll figure it out on the first call, based on what you need.') : i < 0 ? L('Elegí un rango o dejalo para la charla.', 'Pick a range or leave it for the call.') : PRESUPUESTOS[i].d;
     input.setAttribute('aria-valuetext', t);
     if (bubble.textContent !== t) { bubble.textContent = t; anim(bubble, [{ transform: 'translateX(-50%) scale(.85)' }, { transform: 'translateX(-50%) scale(1)' }], { duration: 420, easing: POP }); }
     if (desc.textContent !== d) { desc.textContent = d; anim(desc, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 400 }); }
@@ -909,7 +924,7 @@
     el.hidden = false;
     lockPage(true);
     render(1, true);
-    if (d && (d.step || S.proyecto)) toast('Seguís donde lo dejaste.', 'Empezar de nuevo', restart);
+    if (d && (d.step || S.proyecto)) toast(L('Seguís donde lo dejaste.', 'Picking up where you left off.'), L('Empezar de nuevo', 'Start over'), restart);
 
     // The panel grows out of the button that opened it.
     const pr = panel.getBoundingClientRect();
@@ -969,10 +984,11 @@
   }
 
   /* ---------- triggers ---------- */
-  // Any link to the contact section (and [data-hablemos]) opens the popup instead of scrolling.
+  // Any link to the contact section (#contacto, /#contacto, /en/#contacto) and [data-hablemos] opens the popup instead
+  // of scrolling.
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const a = e.target.closest('[data-hablemos], a[href="#contacto"], a[href="/#contacto"], a[href="#hablemos"], a[href="/#hablemos"]');
+    const a = e.target.closest('[data-hablemos], a[href$="#contacto"], a[href$="#hablemos"]');
     if (!a) return;
     e.preventDefault();
     open(a, a.dataset.hablemos || '');

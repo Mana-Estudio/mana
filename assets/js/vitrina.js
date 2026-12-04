@@ -5,7 +5,7 @@
 // Performance: each preview is a whole site (GSAP, Three.js, its own loops), so they load one or two at a time, play
 // their intro and then freeze (no frames, no animations) until they're hovered. Small previews also run at half frame
 // rate and render 3D at 1x. While the viewer is open, everything behind it is frozen and not painted.
-import { RADAR, escapeHtml } from './catalogo.js';
+import { RADAR, escapeHtml, I18N, L } from './catalogo.js';
 
 const Mana = window.Mana || { reducedMotion: false };
 const ease = [0.16, 1, 0.3, 1];
@@ -29,20 +29,21 @@ const NAMES = {
   profesionales: 'Ríos & Asociados', industria: 'Metalúrgica Delta', hogar: 'Servicios Norte', gastronomia: 'Casa Olivo',
   eventos: 'Salón Magnolia', belleza: 'Studio Bruma', autos: 'Taller Ruta 8', educacion: 'Instituto Faro', comercios: 'Almacén Central',
 };
-export const sampleName = (rubro) => NAMES[rubro.clave] || NAMES[rubro.categoria] || 'Tu Negocio';
+export const sampleName = (rubro) => NAMES[rubro.clave] || NAMES[rubro.categoria] || L('Tu Negocio', 'Your Business');
 
-// ?para=Estudio%20Pérez&pais=ES&color=2a6f97 personalize a link for one client.
+// ?para=Estudio%20Pérez&pais=ES&color=2a6f97 personalize a link for one client. Without pais, the English site shows
+// the sample business in the US.
 export function personalization(search = location.search) {
   const q = new URLSearchParams(search);
   const para = (q.get('para') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   const pais = (q.get('pais') || '').toUpperCase();
   const color = (q.get('color') || '').replace(/^#/, '').toLowerCase();
-  return { para, pais: SAMPLES[pais] ? pais : 'AR', color: /^[0-9a-f]{6}$/.test(color) ? `#${color}` : '' };
+  return { para, pais: SAMPLES[pais] ? pais : I18N.en ? 'US' : 'AR', color: /^[0-9a-f]{6}$/.test(color) ? `#${color}` : '' };
 }
 
 function demoData(template, rubro, who) {
   const s = SAMPLES[who.pais];
-  const d = { n: who.para || sampleName(rubro), l: s.l, d: s.d, t: s.t, tt: s.tt, e: 'hola@tunegocio.com', pa: who.pais,
+  const d = { n: who.para || sampleName(rubro), l: s.l, d: s.d, t: s.t, tt: s.tt, e: L('hola@tunegocio.com', 'hello@yourbusiness.com'), pa: who.pais,
     lg: template.idioma, mk: 'Maná', c: {} };
   if (s.w) d.w = s.w;
   // Made-up reviews only for the made-up business: a real one sees its own on its real site.
@@ -247,7 +248,7 @@ export function createPreview({ template, rubro, who, host, size, settle = 2600 
   frame.setAttribute('sandbox', 'allow-scripts');
   frame.setAttribute('tabindex', '-1');
   frame.setAttribute('aria-hidden', 'true');
-  frame.title = `Vista previa de ${template.title}`;
+  frame.title = L(`Vista previa de ${template.title}`, `Preview of ${template.title}`);
   host.appendChild(frame);
 
   const fit = () => {
@@ -361,10 +362,11 @@ const ICON = {
 };
 
 const CONTACT = {
-  whatsapp: (t) => (t ? 'En tu web, este botón abre WhatsApp con la consulta ya escrita:' : 'En tu web, este botón abre un chat de WhatsApp con vos.'),
-  tel: () => 'En tu web, este botón llama directo a tu teléfono.',
-  sms: () => 'En tu web, este botón te manda un mensaje de texto.',
-  email: () => 'En tu web, este botón abre un email dirigido a vos.',
+  whatsapp: (t) => (t ? L('En tu web, este botón abre WhatsApp con la consulta ya escrita:', 'On your website, this button opens WhatsApp with the inquiry already written:')
+    : L('En tu web, este botón abre un chat de WhatsApp con vos.', 'On your website, this button opens a WhatsApp chat with you.')),
+  tel: () => L('En tu web, este botón llama directo a tu teléfono.', 'On your website, this button calls your phone directly.'),
+  sms: () => L('En tu web, este botón te manda un mensaje de texto.', 'On your website, this button sends you a text message.'),
+  email: () => L('En tu web, este botón abre un email dirigido a vos.', 'On your website, this button opens an email addressed to you.'),
 };
 
 export function createViewer({ rubro, who, templates, onClose, onChange, contactHref }) {
@@ -379,23 +381,23 @@ export function createViewer({ rubro, who, templates, onClose, onChange, contact
   el.dataset.device = 'desktop';
   el.innerHTML = `
     <div class="vw-bar">
-      <button type="button" class="vw-btn" data-vw="close" aria-label="Cerrar">${ICON.close}</button>
+      <button type="button" class="vw-btn" data-vw="close" aria-label="${L('Cerrar', 'Close')}">${ICON.close}</button>
       <div class="vw-title"><span class="mono" data-vw="count"></span><strong class="d" id="vw-name" data-vw="name"></strong></div>
-      <div class="vw-devices" role="group" aria-label="Ver como">
-        <button type="button" data-vw="desktop" aria-pressed="true">${ICON.desktop}<span>Computadora</span></button>
-        <button type="button" data-vw="mobile" aria-pressed="false">${ICON.mobile}<span>Celular</span></button>
+      <div class="vw-devices" role="group" aria-label="${L('Ver como', 'View as')}">
+        <button type="button" data-vw="desktop" aria-pressed="true">${ICON.desktop}<span>${L('Computadora', 'Desktop')}</span></button>
+        <button type="button" data-vw="mobile" aria-pressed="false">${ICON.mobile}<span>${L('Celular', 'Mobile')}</span></button>
       </div>
       <div class="vw-nav">
-        <button type="button" class="vw-btn" data-vw="prev" aria-label="Diseño anterior">${ICON.prev}</button>
-        <button type="button" class="vw-btn" data-vw="next" aria-label="Diseño siguiente">${ICON.next}</button>
+        <button type="button" class="vw-btn" data-vw="prev" aria-label="${L('Diseño anterior', 'Previous design')}">${ICON.prev}</button>
+        <button type="button" class="vw-btn" data-vw="next" aria-label="${L('Diseño siguiente', 'Next design')}">${ICON.next}</button>
       </div>
-      <a class="btn vw-cta" href="${escapeHtml(contactHref)}">Quiero esta<span class="bi">${ICON.next}</span></a>
+      <a class="btn vw-cta" href="${escapeHtml(contactHref)}">${L('Quiero esta', 'I want this one')}<span class="bi">${ICON.next}</span></a>
     </div>
     <div class="vw-stage">
       <div class="vw-device" data-vw="device">
         <iframe data-vw="frame" title="" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
-      <div class="vw-loading mono" data-vw="loading"><span class="vw-spin" aria-hidden="true"></span>Preparando el diseño…</div>
+      <div class="vw-loading mono" data-vw="loading"><span class="vw-spin" aria-hidden="true"></span>${L('Preparando el diseño…', 'Loading the design…')}</div>
     </div>
     <div class="vw-toast" role="status" aria-live="polite" data-vw="toast"></div>`;
   host.appendChild(el);
@@ -427,7 +429,7 @@ export function createViewer({ rubro, who, templates, onClose, onChange, contact
     const mine = ++token;
     $('count').textContent = `${String(i + 1).padStart(2, '0')} / ${String(templates.length).padStart(2, '0')}`;
     $('name').textContent = t.title;
-    frame.title = `Diseño ${t.title} para ${rubro.nombre}`;
+    frame.title = L(`Diseño ${t.title} para ${rubro.nombre}`, `${t.title} design for ${rubro.nombre}`);
     el.classList.remove('is-ready');
     loading.hidden = false;
     try {
@@ -441,7 +443,7 @@ export function createViewer({ rubro, who, templates, onClose, onChange, contact
       frame.srcdoc = html;
     } catch (e) {
       if (mine !== token) return;
-      loading.textContent = 'No pudimos cargar este diseño. Probá de nuevo en un rato.';
+      loading.textContent = L('No pudimos cargar este diseño. Probá de nuevo en un rato.', 'We couldn’t load this design. Please try again in a while.');
     }
   };
   frame.addEventListener('load', () => { if (frame.hasAttribute('srcdoc')) ready(); });

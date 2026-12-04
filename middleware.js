@@ -1,0 +1,25 @@
+// Picks the language by where the visitor connects from (Vercel Routing Middleware, runs before the static files).
+// Someone outside the Spanish-speaking countries who opens a Spanish page (/, /rubros/…) goes to the same page in
+// English (/en/…). It steps aside when:
+//   - the visitor already chose with the ES/EN switch (the mana_lang cookie, set by assets/js/i18n.js);
+//   - the link is a proposal for one client (?para=…): it was sent in the language it was written in;
+//   - it's a search engine or a link preview, so both languages get indexed and shared as they are;
+//   - the country is unknown (local, or Vercel doesn't say): Spanish, as always.
+// An /en/ address is never sent back to Spanish: whoever has it asked for English.
+export const config = { matcher: ['/', '/rubros', '/rubros/:path*'] };
+
+// Spanish-speaking countries (ISO 3166-1 alpha-2), as Vercel reports them in x-vercel-ip-country.
+const SPANISH = new Set(['AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'ES', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'UY', 'VE']);
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|embedly|lighthouse/i;
+
+export default function middleware(request) {
+  const url = new URL(request.url);
+  if (/(?:^|;\s*)mana_lang=(?:es|en)\b/.test(request.headers.get('cookie') || '')) return;
+  if (url.searchParams.has('para')) return;
+  if (BOT.test(request.headers.get('user-agent') || '')) return;
+  const country = (request.headers.get('x-vercel-ip-country') || '').toUpperCase();
+  if (!country || SPANISH.has(country)) return;
+  url.pathname = `/en${url.pathname === '/' ? '/' : url.pathname}`;
+  // 307: temporary, so neither browsers nor Google take it as the page's permanent address.
+  return new Response(null, { status: 307, headers: { location: url.toString(), 'cache-control': 'private, no-store', vary: 'cookie' } });
+}

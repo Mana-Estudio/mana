@@ -80,6 +80,25 @@ su ficha de `/proyectos/`. La skill `/proyectos` suma un rubro cuando entra la p
   diseños del rubro"; si no responde, la lista queda igual.
 - Para sumar una referencia: otro `<li>` en su `.rbx-refs`, con una captura de 1200×750 en `assets/img/proyectos/`.
 
+## Inglés
+
+El sitio está en español (`/`) y en inglés (`/en/`): `/en/`, `/en/rubros/` y `/en/rubros/<rubro>`. Las páginas legales
+quedan solo en español (las de inglés enlazan a esas).
+
+- **Las páginas en español son la fuente.** `en/` se genera: después de tocar `index.html`, `rubros/index.html` o
+  `rubros/rubro.html`, correr `node scripts/traducir.mjs`. Traduce con `i18n/en.json` (texto en español → inglés) y avisa
+  qué textos nuevos no tienen traducción (quedan en español hasta que se suman ahí). Nunca editar `en/` a mano.
+- **Los textos de los scripts** (Hablemos, el aviso de cookies, el visor de diseños, los rubros) están en cada archivo como
+  `L('español', 'English')`. `assets/js/i18n.js` dice en qué idioma está la página (por `<html lang>`), arma los links
+  (`path('/rubros/')` → `/en/rubros/`) y tiene los nombres de rubros y categorías de Radar en inglés: un rubro o una
+  categoría nueva en Radar sale en español hasta que se agrega ahí.
+- **Según desde dónde te conectes.** `middleware.js` (Vercel) manda a `/en/…` a quien entra a una página en español desde
+  fuera de los países de habla hispana (`x-vercel-ip-country`). No lo hace si ya eligió idioma con el botón ES/EN (cookie
+  `mana_lang`, un año), si el link es para un cliente (`?para=`), si es un buscador o una vista previa de link, o si no se
+  sabe el país. Una dirección `/en/` nunca vuelve a español.
+- En inglés, los diseños de ejemplo usan un negocio de EE. UU. (`pais=US`) si el link no dice otro país, y el formulario
+  arranca con EE. UU. como país. Los diseños de Radar en sí siguen en su idioma (en general, español).
+
 ## Rubros: los diseños de Radar, solos
 
 `/rubros/` y cada `/rubros/<rubro>` se arman con las plantillas que están cargadas y
@@ -150,7 +169,7 @@ Páginas en `/legal/`, enlazadas desde el pie de todas las páginas junto con la
 | --- | --- |
 | `/legal/aviso-legal/` | Titular, atención de consultas y reclamos (Disposición 954/2025, art. 6), uso del sitio, propiedad intelectual, consumidores, ley y jurisdicción |
 | `/legal/privacidad/` | Ley 25.326: responsable, datos, finalidad, consentimiento, proveedores, transferencia a Brasil/EE. UU., plazos, derechos |
-| `/legal/cookies/` | Lo que se guarda en el navegador (no hay cookies) y el panel para cambiar la elección |
+| `/legal/cookies/` | Lo que se guarda en el navegador (una sola cookie, la del idioma) y el panel para cambiar la elección |
 | `/legal/arrepentimiento/` | Botón de arrepentimiento y de baja (Disposición 954/2025): arma la solicitud con un código y la manda por email o WhatsApp |
 
 - **Aviso de cookies** (`legal.js`): sale una vez por navegador (y de nuevo al año). "Solo lo necesario" o "Aceptar";

@@ -60,7 +60,7 @@
     };
     step();
   }
-  const labels = all('section p.mono, section .lbl').filter((el) => /^\(\d+\)|^Archivo/.test(el.textContent.trim()) && !el.children.length);
+  const labels = all('section p.mono, section .lbl').filter((el) => /^\(\d+\)|^Archivo|^Archive/.test(el.textContent.trim()) && !el.children.length);
   labels.forEach((el) => {
     el.dataset.text = el.textContent;
     if (fine) el.parentElement.addEventListener('mouseenter', () => scramble(el));
@@ -197,11 +197,11 @@
   const blob = root.querySelector('[data-m="blob"]');
   const label = root.querySelector('[data-m="cursor-label"]');
   if (M && M.animate && blob && label) {
-    const trigger = (t) => t && t.closest && t.closest('[data-hablemos], a[href="#contacto"], a[href="/#contacto"]');
+    const trigger = (t) => t && t.closest && t.closest('[data-hablemos], a[href$="#contacto"]');
     root.addEventListener('mouseover', (e) => {
       const a = trigger(e.target);
       if (!a || a.contains(e.relatedTarget)) return;
-      label.textContent = '¡Hola!';
+      label.textContent = document.documentElement.lang === 'en' ? 'Hi!' : '¡Hola!';
       M.animate(blob, { scale: 0.62 }, { type: 'spring', stiffness: 320, damping: 20 });
       M.animate(label, { opacity: 1 }, { duration: 0.2, delay: 0.05 });
     });

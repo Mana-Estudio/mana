@@ -1,6 +1,6 @@
 // Rubros: the /rubros/ page ([data-rubros="index"]) is built from the catalog Radar publishes, so a rubro shows up there
 // as soon as it has an active template. The home section ([data-rubros="home"]) is the list of rubros we work in.
-import { loadCatalog, rubroUrl, plural, pad, escapeHtml } from './catalogo.js';
+import { loadCatalog, rubroUrl, plural, pad, escapeHtml, L } from './catalogo.js';
 import { mockupHtml } from './mockup.js';
 import { personalization, createPreview, prefetch } from './vitrina.js';
 
@@ -19,7 +19,7 @@ export function rowHtml(r, i) {
         <span class="rb-cat mono">${escapeHtml(r.categoriaNombre)}</span>
       </span>
       <span class="rb-dots" aria-hidden="true">${dots}</span>
-      <span class="rb-count mono">${plural(t.length, 'diseño', 'diseños')}</span>
+      <span class="rb-count mono">${plural(t.length, L('diseño', 'design'), L('diseños', 'designs'))}</span>
       <span class="arrow rb-arrow" data-m="arrow" aria-hidden="true">${ARROW}</span>
       <span class="rb-strip" aria-hidden="true">${t.slice(0, 4).map((x) => mockupHtml(x, 'rb-mini')).join('')}</span>
     </a>
@@ -31,7 +31,7 @@ export function revealRows(list) {
 }
 
 export function errorHtml(text) {
-  return `<div class="rb-error" role="alert"><p>${escapeHtml(text)}</p><button type="button" class="pill-btn" data-retry>Reintentar</button></div>`;
+  return `<div class="rb-error" role="alert"><p>${escapeHtml(text)}</p><button type="button" class="pill-btn" data-retry>${L('Reintentar', 'Try again')}</button></div>`;
 }
 
 // A fan of the rubro's designs, live, that follows the pointer over the list (desktop only). Each card is the real
@@ -181,7 +181,7 @@ async function initHome(section) {
     const rubro = item.dataset.rubroKeys.split(/\s+/).map((k) => catalog.rubro(k)).find(Boolean);
     if (!rubro || !rubro.templates.length) return;
     link.href = rubroUrl(rubro.clave);
-    link.textContent = `Ver ${plural(rubro.templates.length, 'diseño', 'diseños')} del rubro →`;
+    link.textContent = L(`Ver ${plural(rubro.templates.length, 'diseño', 'diseños')} del rubro →`, `See ${plural(rubro.templates.length, 'design', 'designs')} for this industry →`);
     link.hidden = false;
   });
   Mana.refresh();
@@ -193,22 +193,22 @@ async function initIndex(section) {
   try {
     catalog = await loadCatalog();
   } catch (e) {
-    groups.innerHTML = errorHtml('No pudimos cargar los rubros. Revisá la conexión y probá de nuevo.');
+    groups.innerHTML = errorHtml(L('No pudimos cargar los rubros. Revisá la conexión y probá de nuevo.', 'We couldn’t load the industries. Check your connection and try again.'));
     groups.querySelector('[data-retry]').addEventListener('click', () => initIndex(section));
     return;
   }
   countUp(section.querySelector('[data-rubros-count]'), catalog.total);
   const total = section.querySelector('[data-rubros-total]');
-  if (total) total.textContent = `${plural(catalog.rubros.length, 'rubro', 'rubros')} · ${plural(catalog.total, 'diseño', 'diseños')}`;
+  if (total) total.textContent = `${plural(catalog.rubros.length, L('rubro', 'industry'), L('rubros', 'industries'))} · ${plural(catalog.total, L('diseño', 'design'), L('diseños', 'designs'))}`;
   let i = 0;
   groups.innerHTML = catalog.categorias.map((c) => {
     const rubros = catalog.rubros.filter((r) => r.categoria === c.clave);
     const rows = rubros.map((r) => rowHtml(r, i++)).join('');
     return `<div class="rb-group">
-      <div class="rb-group-head mono"><span>${escapeHtml(c.nombre)}</span><span>${plural(rubros.length, 'rubro', 'rubros')}</span></div>
+      <div class="rb-group-head mono"><span>${escapeHtml(c.nombre)}</span><span>${plural(rubros.length, L('rubro', 'industry'), L('rubros', 'industries'))}</span></div>
       <ol class="rb-list">${rows}</ol>
     </div>`;
-  }).join('') || '<p class="rb-empty">Todavía no hay diseños publicados.</p>';
+  }).join('') || `<p class="rb-empty">${L('Todavía no hay diseños publicados.', 'No designs published yet.')}</p>`;
   groups.querySelectorAll('.rb-list').forEach(revealRows);
   floater((k) => catalog.rubro(k)).attach(groups);
   Mana.refresh();

@@ -5,6 +5,10 @@
       "destination": "/rubros/rubro.html"
     },
     {
+      "source": "/en/rubros/:rubro",
+      "destination": "/en/rubros/rubro.html"
+    },
+    {
       "source": "/nanarquitectura",
       "destination": "https://nan-arquitectos.vercel.app/nanarquitectura/index.html"
     },

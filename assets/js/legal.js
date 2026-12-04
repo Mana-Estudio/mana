@@ -13,6 +13,7 @@
   const root = document.querySelector('[data-mana-root]') || document.body;
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const EASE = 'cubic-bezier(.16,1,.3,1)';
+  const L = (window.ManaI18n && window.ManaI18n.L) || ((es) => es);
   const anim = (el, frames, opts) => (reduced || !el || !el.animate ? null : el.animate(frames, { easing: EASE, ...opts }));
 
   /* ---------- the choice ---------- */
@@ -49,14 +50,15 @@
     box.className = 'ck';
     box.hidden = true;
     box.setAttribute('role', 'region');
-    box.setAttribute('aria-label', 'Aviso de cookies');
+    box.setAttribute('aria-label', L('Aviso de cookies', 'Cookie notice'));
     box.innerHTML = `
-      <p class="ck-t d"><i aria-hidden="true"></i>Sin cookies de seguimiento</p>
-      <p class="ck-p">No usamos cookies de publicidad ni de analítica. Guardamos en tu navegador solo lo necesario para que el sitio funcione y, si aceptás, el borrador del formulario “Hablemos” para que no pierdas lo que escribiste. <a href="/legal/cookies/">Política de cookies</a></p>
+      <p class="ck-t d"><i aria-hidden="true"></i>${L('Sin cookies de seguimiento', 'No tracking cookies')}</p>
+      <p class="ck-p">${L('No usamos cookies de publicidad ni de analítica. Guardamos en tu navegador solo lo necesario para que el sitio funcione y, si aceptás, el borrador del formulario “Hablemos” para que no pierdas lo que escribiste.',
+    'We don’t use advertising or analytics cookies. We only keep what the site needs to work in your browser and, if you agree, a draft of the “Let’s talk” form so you don’t lose what you wrote.')} <a href="/legal/cookies/"${L('', ' hreflang="es"')}>${L('Política de cookies', 'Cookie policy (in Spanish)')}</a></p>
       <p class="ck-now mono" data-ck-now hidden></p>
       <div class="ck-a">
-        <button type="button" class="ck-no" data-ck="no">Solo lo necesario</button>
-        <button type="button" class="ck-yes" data-ck="si">Aceptar</button>
+        <button type="button" class="ck-no" data-ck="no">${L('Solo lo necesario', 'Only what’s needed')}</button>
+        <button type="button" class="ck-yes" data-ck="si">${L('Aceptar', 'Accept')}</button>
       </div>`;
     root.appendChild(box);
     box.addEventListener('click', (e) => {
@@ -74,7 +76,7 @@
     build();
     const now = box.querySelector('[data-ck-now]');
     now.hidden = !choice;
-    if (choice) now.textContent = choice.preferencias ? 'Ahora: aceptaste todo' : 'Ahora: solo lo necesario';
+    if (choice) now.textContent = choice.preferencias ? L('Ahora: aceptaste todo', 'Now: you accepted everything') : L('Ahora: solo lo necesario', 'Now: only what’s needed');
     if (asked) lastFocus = document.activeElement;
     const wasOpen = !box.hidden && !closing;
     clearTimeout(closing);
