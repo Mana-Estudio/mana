@@ -110,7 +110,7 @@
       if (active > -1) cards[active].classList.remove('is-active');
       active = nearest;
       cards[active].classList.add('is-active');
-      cards.forEach((c, i) => c.setAttribute('data-cursor', i === active ? 'Visitar' : 'Ver'));
+      cards.forEach((c, i) => c.setAttribute('data-cursor', document.documentElement.lang === 'en' ? (i === active ? 'Visit' : 'View') : (i === active ? 'Visitar' : 'Ver')));
     }
   };
 

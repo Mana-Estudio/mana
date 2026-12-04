@@ -82,12 +82,15 @@ su ficha de `/proyectos/`. La skill `/proyectos` suma un rubro cuando entra la p
 
 ## Inglés
 
-El sitio está en español (`/`) y en inglés (`/en/`): `/en/`, `/en/rubros/` y `/en/rubros/<rubro>`. Las páginas legales
-quedan solo en español (las de inglés enlazan a esas).
+El sitio está en español (`/`) y en inglés (`/en/`): `/en/`, `/en/rubros/`, `/en/rubros/<rubro>`, `/en/proyectos/` y cada
+ficha. Las páginas legales quedan solo en español (las de inglés enlazan a esas).
 
 - **Las páginas en español son la fuente.** `en/` se genera: después de tocar `index.html`, `rubros/index.html` o
   `rubros/rubro.html`, correr `node scripts/traducir.mjs`. Traduce con `i18n/en.json` (texto en español → inglés) y avisa
   qué textos nuevos no tienen traducción (quedan en español hasta que se suman ahí). Nunca editar `en/` a mano.
+- **Proyectos.** `generar.mjs` arma `/proyectos/` y `/en/proyectos/` en la misma pasada, y el carrusel de las dos homes
+  (`traducir.mjs` no lo toca). Los textos en inglés de cada ficha van en su bloque `"en"` de `proyectos.json` (ver
+  `.claude/skills/proyectos/references/ficha.md`); si falta, sale en español y `generar.mjs` lo avisa.
 - **Los textos de los scripts** (Hablemos, el aviso de cookies, el visor de diseños, los rubros) están en cada archivo como
   `L('español', 'English')`. `assets/js/i18n.js` dice en qué idioma está la página (por `<html lang>`), arma los links
   (`path('/rubros/')` → `/en/rubros/`) y tiene los nombres de rubros y categorías de Radar en inglés: un rubro o una

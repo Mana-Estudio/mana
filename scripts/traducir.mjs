@@ -85,6 +85,11 @@ function translate(html, file) {
   }).join('');
 }
 
+// The home's project carousel (between <!-- proyectos:arco --> marks) is written in both languages by
+// herramientas/proyectos/generar.mjs: here it's kept as it was in the English page, not translated.
+const ARCO = /(<!-- proyectos:arco -->)([\s\S]*?)(<!-- \/proyectos:arco -->)/;
+const ARCO_HOLD = '<!--arco-->';
+
 const NOTE = (src) => `<!-- Generado desde /${src} con scripts/traducir.mjs: no editar a mano. Cambiá la página en español o i18n/en.json y volvé a correrlo. -->`;
 const HOLD = '<!--lang-sw-->'; // where the language switch waits while the rest is translated
 
@@ -94,10 +99,18 @@ for (const src of PAGES) {
   const crlf = input.includes('\r\n');
   let html = flipSwitch(input.replace(/\r\n/g, '\n'));
   const box = (html.match(/<div class="lang-sw[\s\S]*?<\/div>/) || [''])[0];
+  const out = path.join(ROOT, 'en', src);
+  const arco = html.match(ARCO);
+  if (arco) {
+    const before = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').replace(/\r\n/g, '\n').match(ARCO) : null;
+    if (!before) console.warn(`  ${src}: el carrusel de proyectos queda en español hasta correr node herramientas/proyectos/generar.mjs`);
+    arco.keep = before ? before[2] : arco[2];
+    html = html.replace(ARCO, `$1${ARCO_HOLD}$3`);
+  }
   html = translate(box ? html.replace(box, HOLD) : html, src);
   if (box) html = html.replace(HOLD, box);
+  if (arco) html = html.replace(ARCO_HOLD, () => arco.keep);
   html = html.replace(/^<!DOCTYPE html>\n/i, (m) => `${m}${NOTE(src)}\n`);
-  const out = path.join(ROOT, 'en', src);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, crlf ? html.replace(/\n/g, '\r\n') : html);
   console.log(`en/${src}`);

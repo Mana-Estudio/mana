@@ -61,6 +61,35 @@
         "movil": [
           "/assets/img/proyectos/oyrsa/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Salamanca, Madrid and Tenerife",
+        "resumen": "Website for a turnkey construction company with offices in Salamanca, Madrid and Tenerife: projects with their own page and filters, one page per sector and a quote based on the type of build.",
+        "cliente": "Construction and development company with offices in Salamanca, Madrid and Tenerife. It builds hospitals, care homes, schools, hotels, offices, residential buildings and renovations, turnkey, with in-house architecture, interior design and permits.",
+        "antes": "A WordPress site on the Enfold theme, rebuilt in 2026: a city video in the background and about 12 unnamed thumbnails per sector.",
+        "problemas": [
+          "Over 1,100 projects and not one with a name: each sector showed 300×220 thumbnails with no project page, so nobody could find a build like theirs.",
+          "The sticky bar on mobile called a number that wasn’t the company’s: the most direct channel never reached them.",
+          "The first screen didn’t say what they do or where: a generic line over a city video.",
+          "Nearly a hundred top-tier clients, such as Quirónsalud, AENA or Mahou, showed up as unnamed logos in a carousel.",
+          "The quote was the same generic form on every page, with no difference between a hospital and a residential building."
+        ],
+        "soluciones": [
+          "Projects with their own page and sector filters, with ongoing builds in plain sight.",
+          "The right phone number in a sticky mobile bar, with call and WhatsApp.",
+          "A first screen with a real full-bleed project that says what they do and in which cities.",
+          "Clients named, as proof of solvency.",
+          "A step-by-step quote by sector, and one page per sector that keeps its existing addresses."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Page per sector",
+          "Step-by-step quote",
+          "How we work"
+        ]
       }
     },
     {
@@ -112,6 +141,35 @@
         "movil": [
           "/assets/img/proyectos/geneo/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Madrid",
+        "resumen": "Website for a Madrid construction company that works at a fixed price: new builds, refurbishment and public works, with its institutional projects up front.",
+        "cliente": "General contractor in Madrid with over 25 years of building: multi-family and single-family homes, full building refurbishments and public works, such as the Casa de Velázquez or the Military Veterinary Center.",
+        "antes": "A template website on Umbraco, with the projects in a paginated list and a 2021 copyright in the footer.",
+        "problemas": [
+          "The design didn’t live up to the work: a developer comparing contractors saw a template website.",
+          "The institutional projects, their best proof of solvency, were lost in a paginated list with no filters.",
+          "No project page had a button to request a quote: you had to go back to the menu and fill in a form.",
+          "Uneven, heavy site photos, some sent over WhatsApp, and a 3.6 MB cover.",
+          "The page declared itself in English, had five H1s on the home page and no image had alt text."
+        ],
+        "soluciones": [
+          "A home page with a finished build front and center and the promise of building at a fixed price in Madrid.",
+          "Projects filtered by type and status, and a page per project with its quote button.",
+          "A section for public works and institutional clients.",
+          "A step-by-step quote with a path for each type of build.",
+          "Solid SEO basics: language, one H1 per page, alt text and no duplicate pages."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Step-by-step quote",
+          "Public works",
+          "How we work"
+        ]
       }
     },
     {
@@ -161,6 +219,35 @@
         "completa": "/assets/img/proyectos/edhinor/completa.webp",
         "movil": [
           "/assets/img/proyectos/edhinor/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Madrid",
+        "resumen": "Website for a Madrid construction company specialized in heritage and public works, whose fifty-plus projects finally have a listing of their own.",
+        "cliente": "Construction company founded in 1981, specialized in landmark refurbishment and heritage restoration, as well as building, civil and industrial works. Projects like the Cineteca at Matadero, Casa Pinillos or the roof of Las Ventas.",
+        "antes": "A WordPress site built with Divi: the projects scattered across grids inside each service and mixed with news.",
+        "problemas": [
+          "The projects had no home: over fifty project pages scattered inside each service, with no listing or filters.",
+          "Google wasn’t getting the projects: the projects sitemap returned an error and robots.txt pointed to a sample domain.",
+          "The first screen didn’t say what they do: a dark photo with no text on desktop and a blank gap on mobile.",
+          "Project pages full of great data but with no year, timeline or quote button.",
+          "About 4.8 MB on the home page, with ten embedded YouTube videos."
+        ],
+        "soluciones": [
+          "A projects section with filters and a full page per project, with its related news linked.",
+          "A home page that says what they do: heritage, public works and building in Madrid, with figures and awards.",
+          "One page per service and a section for public administrations.",
+          "A step-by-step quote and direct contact from every project.",
+          "Technical SEO fixed so Google can read every project."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "For public administrations",
+          "Awards",
+          "Step-by-step quote"
         ]
       }
     },
@@ -213,6 +300,34 @@
         "movil": [
           "/assets/img/proyectos/industrias-marquino/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Coslada, Madrid",
+        "resumen": "Website for a family-run metalwork business since 1960: penthouse and terrace enclosures and aluminum windows, with its reviews on show and one page per service.",
+        "cliente": "Family-run metalwork business in Coslada (Madrid) since 1960, with its own factory and showroom. It builds penthouse and terrace enclosures, aluminum and PVC windows, and ironwork.",
+        "antes": "A single page made in 2015, with the services hidden in expandable blocks and a 530 px photo stretched as the cover.",
+        "problemas": [
+          "The whole company at a single address: Google could only rank the home page and no service.",
+          "137 Google reviews averaging 4.9 that the website didn’t show.",
+          "Getting in touch was hard: no menu or quote button, and on mobile the phone number appeared about four screens down.",
+          "The home page weighed 18.6 MB because all 130 photos loaded at once.",
+          "The jobs were 75 px thumbnails with no location or year."
+        ],
+        "soluciones": [
+          "One page per service, with penthouse enclosures as the star and their FAQs.",
+          "Google reviews built in, with the real total.",
+          "A step-by-step quote, and calling or messaging in one tap on mobile.",
+          "Jobs with their own page, location and year.",
+          "A lightweight website with optimized photos."
+        ],
+        "funcionalidades": [
+          "Page per service",
+          "Google reviews",
+          "Step-by-step quote",
+          "Jobs with their own page"
+        ]
       }
     },
     {
@@ -258,6 +373,34 @@
         "completa": "/assets/img/proyectos/luxor-espacios/completa.webp",
         "movil": [
           "/assets/img/proyectos/luxor-espacios/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Madrid",
+        "resumen": "Website for a building refurbishment company in Madrid: ETICS insulation, façades and roofs for homeowners’ associations, with its projects and the available grants up front.",
+        "cliente": "Building refurbishment company in Madrid since 2008 and accredited refurbishment agent: ETICS insulation, façades, roofs and historic buildings, mostly for homeowners’ associations.",
+        "antes": "A WordPress site built with Elementor that talked about new builds and “your dream home”, with the projects hidden in a gallery.",
+        "problemas": [
+          "The home page didn’t sell their specialty: it talked about new builds when their work is refurbishment for homeowners’ associations.",
+          "A spam review was still published in the testimonials carousel.",
+          "Their best projects lived in a “gallery” split in three, with no filters or access from the home page.",
+          "On mobile the logo took up almost 300 px of height and the contact button sat on top of the text.",
+          "It took about 5.4 seconds to load."
+        ],
+        "soluciones": [
+          "A home page that says within seconds that they refurbish buildings for homeowners’ associations.",
+          "Projects with filters and a page per project.",
+          "A grants section with an estimator and FAQs.",
+          "A step-by-step assessment to request a quote.",
+          "The existing addresses kept and a fast load."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Grant estimator",
+          "Step-by-step quote"
         ]
       }
     },
@@ -309,6 +452,34 @@
         "movil": [
           "/assets/img/proyectos/aroca-arquitectos/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Madrid",
+        "resumen": "Website for an architecture and structural engineering studio in Madrid since 1965: refurbishment, building pathology and homeowners’ associations, with projects that finally explain what they did.",
+        "cliente": "Architecture and structural engineering studio in Chamberí, Madrid, since 1965, led by a professor of Structures. Refurbishment, building pathology, homeowners’ associations and structural calculations.",
+        "antes": "A 2018 WordPress site, with the blog frozen that year and a WooCommerce notice at the bottom of every page.",
+        "problemas": [
+          "Google didn’t know what they do or where: no page had an H1 and the titles came out with bits of template.",
+          "You couldn’t contact them in one tap on mobile: phone and email as plain text, no WhatsApp.",
+          "Signs of neglect: the “WooCommerce not Activated!” notice, © 2018 and a blog with a single post.",
+          "The projects had two to four lines, with no year, floor area or contact button.",
+          "Details that didn’t add up: two postal codes and three different founding years."
+        ],
+        "soluciones": [
+          "Projects with filters and a page with the facts of each project.",
+          "One page per service: refurbishment, structures and pathology, homeowners’ associations and calculations.",
+          "Direct contact on mobile and a dedicated path for homeowners’ associations.",
+          "A technical design, with annotations that explain the structural decisions.",
+          "SEO by service and area, with one H1 per page."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Page per service",
+          "Homeowners’ associations"
+        ]
       }
     },
     {
@@ -359,6 +530,34 @@
         "movil": [
           "/assets/img/proyectos/bab-arquitectos/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Madrid",
+        "resumen": "Website for a Madrid architecture studio since 1975: multi-family housing, heritage restoration and public facilities, with a technical sheet per project and a step-by-step proposal request.",
+        "cliente": "Architecture studio in Madrid’s Salamanca district since 1975: multi-family housing and cooperatives (over 2,000 homes), heritage restoration (2014 National Restoration Award) and public facilities.",
+        "antes": "A 2021 WordPress site that was never updated, with Slider Revolution.",
+        "problemas": [
+          "Spam posts published on the home page and in the sitemap, a sign of a hacked WordPress.",
+          "WordPress and Slider Revolution not updated since 2021, with known vulnerabilities.",
+          "No way to request a proposal beyond a generic form, and the phone number wasn’t tappable.",
+          "Google didn’t know what they do or where: titles like “Home - bab / arquitectos”.",
+          "Project data entered wrong, with budgets written in square meters."
+        ],
+        "soluciones": [
+          "A static site, with no WordPress or plugins to exploit.",
+          "Projects with filters and a technical sheet per project, with the data reviewed.",
+          "One page per service: housing for developers, refurbishment and restoration, public facilities.",
+          "A step-by-step proposal request and direct contact.",
+          "The awards on show and the “/” from their logo as a graphic device."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Technical sheet",
+          "Step-by-step proposal",
+          "Awards"
+        ]
       }
     },
     {
@@ -404,6 +603,34 @@
         "completa": "/assets/img/proyectos/agc-arquitectos/completa.webp",
         "movil": [
           "/assets/img/proyectos/agc-arquitectos/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Madrid and Ávila",
+        "resumen": "Website for an architecture studio with its own construction company in Madrid and Ávila: housing, renovations, permits and building inspections, with a step-by-step quote and complete project pages.",
+        "cliente": "Architecture studio in Retiro (Madrid) with its own construction company: housing, renovations, business permits, building inspections (ITE) and homeowners’ associations. It works in Madrid and in the Tiétar valley (Ávila).",
+        "antes": "A website with 158 projects uploaded with almost no text and an empty blog in the menu.",
+        "problemas": [
+          "The phone number on the contact page was wrong: right where people look for who to call.",
+          "The project pages were empty: one photo, three words and no description.",
+          "Requesting a quote meant a generic form, with no buttons from the projects or services.",
+          "The blog in the menu had no posts.",
+          "On mobile you couldn’t zoom and there was no sticky bar to call."
+        ],
+        "soluciones": [
+          "Projects with filters and a complete page per project.",
+          "One page per service: housing, renovations, permits, change of use, building inspections and site management.",
+          "A step-by-step quote, with a button from every project.",
+          "A sticky mobile bar with the right phone number and WhatsApp.",
+          "Google reviews built in."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Step-by-step quote",
+          "Page per service"
         ]
       }
     },
@@ -455,6 +682,34 @@
         "movil": [
           "/assets/img/proyectos/gorka-villanueva/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Madrid",
+        "resumen": "Website for a Madrid architect specialized in business permits: someone about to open a shop understands the process, sees real projects and asks in one tap.",
+        "cliente": "Madrid architect specialized in business permits, responsible declarations and health-authority paperwork. He also designs the premises or the renovation, and does new builds and site management.",
+        "antes": "A WordPress site shaped like a paperwork blog, with Google AdSense ads.",
+        "problemas": [
+          "Not a single project on show: anyone wanting to hire him had no proof of his work.",
+          "It looked like a paperwork blog, not an architecture studio.",
+          "It loaded Google AdSense ads on a professional service’s website.",
+          "No WhatsApp or sticky button to ask a question on mobile.",
+          "The home page had no H1 or description, and the title had spelling mistakes."
+        ],
+        "soluciones": [
+          "Real projects with their own page, as proof of quality.",
+          "One page per procedure that explains how to get the permit, step by step.",
+          "No ads: the website works only for the studio.",
+          "Direct contact and WhatsApp one tap away on mobile.",
+          "Solid SEO basics."
+        ],
+        "funcionalidades": [
+          "Business permits",
+          "Projects with their own page",
+          "WhatsApp",
+          "Page per procedure"
+        ]
       }
     },
     {
@@ -501,6 +756,34 @@
         "completa": "/assets/img/proyectos/lafuente-silva/completa.webp",
         "movil": [
           "/assets/img/proyectos/lafuente-silva/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Madrid, Plasencia and Vitoria-Gasteiz",
+        "resumen": "Website for a contemporary architecture studio with three offices: homes shaped by their site and light, competitions won and an in-house rendering studio, in a warm, editorial tone.",
+        "cliente": "Contemporary architecture studio with offices in Madrid, Plasencia and Vitoria-Gasteiz: single-family homes, public facilities and interior design, with public competitions won and its own rendering studio.",
+        "antes": "A Wix website with no studio page and template content left published.",
+        "problemas": [
+          "Template content published: the table of past projects listed dessert recipes.",
+          "There was no studio page: nobody could tell who they are, their track record or their services.",
+          "Broken or empty project pages, with titles and locations mixed up.",
+          "No quick way to get in touch: no form, no WhatsApp, no buttons.",
+          "Almost no SEO: the home page had no H1 and no text."
+        ],
+        "soluciones": [
+          "Projects filtered by type, location and status, and a page with facts and a gallery.",
+          "A studio page with the team, the three offices, press and awards.",
+          "Their rendering studio in a section of its own.",
+          "A short form and WhatsApp.",
+          "A warm, editorial tone, with plenty of white space and full-bleed photos."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Studio and awards",
+          "Three offices"
         ]
       }
     },
@@ -553,6 +836,34 @@
         "movil": [
           "/assets/img/proyectos/aurianova/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Madrid and Guadalajara",
+        "resumen": "Website for an architecture studio in Madrid and Guadalajara that works for developers, funds and city councils: multi-family housing, refurbishment and urban planning, with the facts of every project.",
+        "cliente": "Architecture studio with offices in Madrid and Guadalajara: multi-family housing, building refurbishment, commercial and urban planning, mostly for developers, funds and city councils.",
+        "antes": "A WordPress site whose home page only said the studio’s name, with three figures and association logos.",
+        "problemas": [
+          "The home page didn’t say what they do or offer any way to contact them.",
+          "Their best clients, like Merlin Properties or Neinor Homes, only showed up at the bottom of the projects page.",
+          "Project pages with photos only: no number of homes, floor area, year or what the studio did.",
+          "A team page without a single person.",
+          "On mobile the phone numbers weren’t tappable and zoom was blocked."
+        ],
+        "soluciones": [
+          "A home page that says what they do and for whom, with clients and reviews on show.",
+          "Projects with filters and a page with the facts of each project.",
+          "A dedicated path for developers and investors.",
+          "A studio page with the team and offices.",
+          "Direct contact on mobile."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page with project facts",
+          "For developers",
+          "Google reviews"
+        ]
       }
     },
     {
@@ -604,6 +915,34 @@
         "movil": [
           "/assets/img/proyectos/perfecta-energia/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Website + calculator",
+        "rubro": "Solar energy",
+        "lugar": "Spain",
+        "resumen": "Website for a solar panel installer across Spain, with an estimator that returns a real savings figure and the actual installations on show.",
+        "cliente": "Installer of solar panels, batteries, heat pumps and EV chargers across Spain, with in-house financing of up to 25 years.",
+        "antes": "A WordPress site built with Elementor, with a chat and a cookie notice covering half the screen.",
+        "problemas": [
+          "The savings calculator was broken: it showed code instead of the calculator.",
+          "No “calculate your savings” returned a figure: they all ended in “leave us your phone number”.",
+          "The chat and the cookie notice opened on their own and covered more than half the screen.",
+          "With over 6,000 installations, it showed none: only stock photos.",
+          "Messy SEO, with test pages indexed and repeated descriptions."
+        ],
+        "soluciones": [
+          "An estimator that returns a savings figure before asking for any details.",
+          "Installations with their own page and filters.",
+          "Real reviews and a sticky mobile bar.",
+          "A chat that doesn’t get in the way.",
+          "One page per solution, keeping their addresses."
+        ],
+        "funcionalidades": [
+          "Savings estimator",
+          "Installations with their own page",
+          "Page per solution",
+          "Reviews"
+        ]
       }
     },
     {
@@ -652,6 +991,33 @@
         "movil": [
           "/assets/img/proyectos/madrid-solar-kwp/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Website + calculator",
+        "rubro": "Solar energy",
+        "lugar": "Madrid",
+        "resumen": "Website for a solar panel installer in the Madrid region, with the savings estimator as the centerpiece and real installations in the spotlight.",
+        "cliente": "Installer of solar panels, batteries and heat pumps in the Madrid region, with a small team that its customers mention by name in their reviews.",
+        "antes": "A WordPress site built with Elementor with the sample “Hello world!” post still published.",
+        "problemas": [
+          "No installation had its own page: anyone comparing quotes saw no jobs in their area.",
+          "The reviews, their best asset, sat in a third-party widget with an outdated total.",
+          "The form returned no figure and asked for your “level of knowledge”.",
+          "No H1, and two heat-pump pages competing with each other.",
+          "The server took 3.4 seconds to respond."
+        ],
+        "soluciones": [
+          "A savings estimator as the centerpiece.",
+          "Installations with their own page.",
+          "One page for solar panels, batteries and heat pumps, and another for grants and paperwork.",
+          "The reviews next to the contact button.",
+          "A clear, lightweight website, with real installations in the spotlight."
+        ],
+        "funcionalidades": [
+          "Savings estimator",
+          "Installations with their own page",
+          "Grants and paperwork"
+        ]
       }
     },
     {
@@ -697,6 +1063,34 @@
         "completa": "/assets/img/proyectos/odf-energia/completa.webp",
         "movil": [
           "/assets/img/proyectos/odf-energia/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Energy",
+        "lugar": "Seville and Madrid",
+        "resumen": "Website for an electricity and gas supplier for businesses: a path for each type of client, case studies with their own page and a bill review.",
+        "cliente": "Electricity and gas supplier for businesses since 2004, in Spain and Portugal, headquartered in Seville with an office in Madrid.",
+        "antes": "A WordPress site built with Elementor with a stock photo on the cover.",
+        "problemas": [
+          "148 Google reviews averaging 4.8 that the website didn’t show.",
+          "Misspelled email addresses right where people write, and inquiries that got lost.",
+          "No page had an H1.",
+          "The first screen didn’t say what they sell or to whom.",
+          "The latest case study was from 2018."
+        ],
+        "soluciones": [
+          "A path for each type of client: large corporations, SMEs and industry.",
+          "Case studies with their own page, at their existing addresses.",
+          "A bill review to request contact.",
+          "The reviews on show.",
+          "Phone and WhatsApp one tap away on mobile."
+        ],
+        "funcionalidades": [
+          "Paths by type of client",
+          "Case studies",
+          "Bill review",
+          "Reviews"
         ]
       }
     },
@@ -750,6 +1144,35 @@
         "movil": [
           "/assets/img/proyectos/skoda-motor-pacifico/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Website + inventory",
+        "rubro": "Automotive",
+        "lugar": "Madrid and 12 locations",
+        "resumen": "Website for an official Škoda dealer with twelve locations: the used-car inventory with a page that sells, a trade-in valuation and thousands of reviews on show.",
+        "cliente": "Official Škoda dealer with 12 locations in Madrid, Castilla-La Mancha, Castilla y León and Valencia, and about 260 used cars in stock.",
+        "antes": "A website with the used-car inventory in a listing whose car pages Google couldn’t read.",
+        "problemas": [
+          "The car pages didn’t exist for Google: they all had the same canonical address and the same title.",
+          "About 4,200 Google reviews, and the website showed three undated testimonials.",
+          "Almost half of the inventory’s main photos didn’t load.",
+          "The car page didn’t show mileage, date or fuel type, and the call button was broken.",
+          "There was no way to get a valuation for your current car."
+        ],
+        "soluciones": [
+          "Used cars with a listing, filters and a page per car that Google can read.",
+          "A trade-in valuation for your current car.",
+          "Google reviews and awards on show.",
+          "WhatsApp contact with the car’s reference number.",
+          "Pages for the model range, offers, businesses, the workshop and service appointments."
+        ],
+        "funcionalidades": [
+          "Inventory with filters",
+          "Page per car",
+          "Trade-in valuation",
+          "Service appointments",
+          "Reviews"
+        ]
       }
     },
     {
@@ -799,6 +1222,34 @@
         "completa": "/assets/img/proyectos/fanz/completa.webp",
         "movil": [
           "/assets/img/proyectos/fanz/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Product website",
+        "rubro": "Software",
+        "lugar": "Argentina",
+        "resumen": "Website for a white-label ticketing platform for theaters, festivals and promoters: figures that match everywhere, solid technical SEO and the company behind it on show.",
+        "cliente": "White-label ticketing platform for theaters, cultural centers, festivals and promoters, operating from Argentina in several countries.",
+        "antes": "A Next.js site with many pages, figures that changed depending on where you read them and counters that arrived at zero.",
+        "problemas": [
+          "The figures didn’t match: the link preview said one thing and the website another.",
+          "The counters reached Google and link previews at zero.",
+          "Their calculator couldn’t rank because it pointed to the home page.",
+          "Dozens of alternatives and comparison pages competing for the same search.",
+          "You couldn’t see who was behind it: no team, year or city."
+        ],
+        "soluciones": [
+          "One true set of figures everywhere.",
+          "Technical SEO fixed, with the calculator on its own page.",
+          "Alternatives and comparisons merged, one per competitor.",
+          "An about page with the team and history, and third-party reviews.",
+          "Their usual midnight blue and typeface, cleaned up."
+        ],
+        "funcionalidades": [
+          "Cost calculator",
+          "Comparisons",
+          "Case studies",
+          "Pricing"
         ]
       }
     },
@@ -850,6 +1301,34 @@
         "completa": "/assets/img/proyectos/clinica-puerta-de-toledo/completa.webp",
         "movil": [
           "/assets/img/proyectos/clinica-puerta-de-toledo/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website + bookings",
+        "rubro": "Dentistry",
+        "lugar": "Madrid",
+        "resumen": "Website for a dental clinic in central Madrid with 660 five-star reviews: the reviews up front, one page per treatment and step-by-step booking.",
+        "cliente": "Dental clinic in central Madrid, with thirteen professionals and a 5.0 rating on Google from about 660 reviews.",
+        "antes": "A WordPress site with a template medical theme and a 13 MB home page.",
+        "problemas": [
+          "5.0 on Google from 660 reviews, and the website showed four testimonials with first names only.",
+          "The home page weighed 13 MB and took several seconds to load on 4G.",
+          "You couldn’t book without calling or emailing, and the form didn’t ask for a phone number.",
+          "The free first visit, their best hook, was hidden under “Financing”.",
+          "On mobile you couldn’t zoom and the hero text overlapped the photo."
+        ],
+        "soluciones": [
+          "Google reviews up front.",
+          "Step-by-step booking and WhatsApp, also outside opening hours.",
+          "One page per treatment, keeping their addresses.",
+          "The free first visit on show.",
+          "A light, bright website."
+        ],
+        "funcionalidades": [
+          "Google reviews",
+          "Step-by-step booking",
+          "Page per treatment",
+          "Team"
         ]
       }
     },
@@ -906,6 +1385,37 @@
         "movil": [
           "/assets/img/proyectos/nan-arquitectos/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Architecture",
+        "lugar": "Pontevedra",
+        "resumen": "New website for an architecture and interior design studio in Pontevedra: the work full screen, editorial project pages and a site with nothing to hack.",
+        "cliente": "Architecture and interior design studio in Pontevedra (Galicia). It designs clinics, hospitality venues, shops, offices and homes.",
+        "antes": "A WordPress site on the 2018 Total theme. This is how it looked in May 2025 (Internet Archive copy).",
+        "problemas": [
+          "The home page had casino spam injected: dozens of links in other languages inside the content, typical of a hacked or outdated WordPress.",
+          "It opened straight onto a grid of thumbnails, with no hero photo or message, and the cookie notice covered half the screen.",
+          "500×350 thumbnails and photos that looked soft on retina screens.",
+          "On each project the photos were stacked, with no rhythm or way to see them large, and the text got lost.",
+          "Six menu items with submenus, and the category filter led to another page.",
+          "No H1, most images without alt text and addresses over 150 characters long."
+        ],
+        "soluciones": [
+          "A static site built with Astro: no database, no plugins and no admin panel to hack.",
+          "Their best work full screen on opening, with the studio’s name and a single line.",
+          "The original photos in high resolution, in AVIF and WebP, at the right size for each screen.",
+          "An editorial page per project: technical sheet, a gallery with rhythm and full-screen photos.",
+          "Four menu items and the category filter on the same listing.",
+          "One H1 per page, alt text, short addresses, structured data and a sitemap."
+        ],
+        "funcionalidades": [
+          "Full-screen work",
+          "Category filter",
+          "Page per project",
+          "Full-screen gallery",
+          "Mobile-first"
+        ]
       }
     },
     {
@@ -943,6 +1453,22 @@
         "movil": [
           "/assets/img/proyectos/inizio/movil.webp"
         ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Architecture",
+        "lugar": "Pozuelo de Alarcón, Madrid",
+        "resumen": "New website for an architecture studio that designs custom single-family homes in west Madrid, with a project listing that opens into each project page seamlessly.",
+        "cliente": "Architecture studio in Pozuelo de Alarcón: custom single-family homes, design and site management in Madrid, Majadahonda, Las Rozas and the surrounding area. It also works with developers.",
+        "antes": "Their current website, at inizio.es. The new one reorganizes everything around their homes: featured projects, how they work from the plot to the keys and a section for developers.",
+        "funcionalidades": [
+          "Featured projects",
+          "Page per home",
+          "How we work, from plot to keys",
+          "Section for developers",
+          "Journal",
+          "Form to tell us about your plot"
+        ]
       }
     },
     {
@@ -974,6 +1500,22 @@
         "completa": "/assets/img/proyectos/2m-arquitectos/completa.webp",
         "movil": [
           "/assets/img/proyectos/2m-arquitectos/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Boadilla del Monte, Madrid",
+        "resumen": "Website for a studio of architects, building engineers and engineers that designs and manages single-family homes, developments and buildings, with a quote calculated in a minute.",
+        "cliente": "Architecture studio in Boadilla del Monte, Madrid: a single team of architects, building engineers and engineers, from the first idea to handing over the keys.",
+        "funcionalidades": [
+          "Featured projects",
+          "Quote calculator",
+          "How we work",
+          "Reviews",
+          "FAQ",
+          "Blog",
+          "WhatsApp and call"
         ]
       }
     },
@@ -1030,6 +1572,34 @@
       "portada": {
         "video": "/assets/video/Ribbly-portada.webm",
         "videoMovil": "/assets/video/Ribbly-portada-movil.webm"
+      },
+      "en": {
+        "tipo": "Platform + Ecommerce",
+        "rubro": "Digital gifts",
+        "lugar": "Argentina",
+        "resumen": "Interactive digital gifts: the giver builds a Ribbly with photos, their song, a message and games, and the recipient opens it on their phone from a link.",
+        "cliente": "Our own product: digital gifts put together in five minutes that arrive instantly over WhatsApp.",
+        "antes": "There was a prototype, Boxie, that worked as a demo but not as a product to sell.",
+        "problemas": [
+          "The prototype wasn’t built to take payments, grow or be managed.",
+          "It needed a short path from the idea to the gift sent, with no apps or accounts for the recipient."
+        ],
+        "soluciones": [
+          "A full rewrite on Next.js and Supabase, following an architecture document and a roadmap, with the decisions written down.",
+          "An editor to build the gift and see it live, payments with Mercado Pago and delivery by link.",
+          "Customer portal and admin panel."
+        ],
+        "funcionalidades": [
+          "Gift editor",
+          "Mercado Pago",
+          "Delivery by link and WhatsApp",
+          "Customer portal",
+          "Admin panel"
+        ],
+        "movil": [
+          null,
+          "Games inside the gift"
+        ]
       }
     },
     {
@@ -1090,6 +1660,37 @@
       "portada": {
         "video": "/assets/video/Bramanti-portada.webm",
         "poster": "/assets/img/proyectos/bramanti-poster.webp"
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Madrid",
+        "resumen": "The new website for a renovation and new-build studio in Madrid: all of their WordPress content migrated, with the same addresses, a custom form with WhatsApp and an English version.",
+        "cliente": "Architecture, interior design and construction studio in Madrid: full renovations, interior design and new builds, as well as their own homes for sale.",
+        "antes": "A WordPress site with 10 projects, developments for sale and 40 blog posts that couldn’t be lost in the move.",
+        "problemas": [
+          "Changing websites without losing the addresses they already ranked for or the 40 blog posts.",
+          "Many images had no alt text.",
+          "The favicon and some videos still carried the old brand."
+        ],
+        "soluciones": [
+          "A static site built with Astro on Cloudflare, with all the content migrated from WordPress.",
+          "The same addresses as always, and 301 redirects for the old ones.",
+          "A custom form that also arrives over WhatsApp, and a step-by-step quote tool.",
+          "Project pages with before and after, videos, Google reviews and an English version."
+        ],
+        "funcionalidades": [
+          "Project pages",
+          "Before and after",
+          "Step-by-step quote",
+          "Developments for sale",
+          "Journal",
+          "English version"
+        ],
+        "movil": [
+          null,
+          "Projects on video"
+        ]
       }
     },
     {
@@ -1129,6 +1730,23 @@
       "portada": {
         "video": "/assets/video/FlorPassini-portada.webm",
         "videoMovil": "/assets/video/FlorPassini-portada-movil.webm"
+      },
+      "en": {
+        "tipo": "Portfolio",
+        "rubro": "Art",
+        "lugar": "Adrogué, Buenos Aires",
+        "resumen": "A painter’s portfolio: the paintings up front, each with its own page, and inquiries about an available work or a commission going straight to WhatsApp.",
+        "cliente": "Painter from Adrogué, Buenos Aires: abstract and nature paintings in oil, available works, custom commissions and shipping.",
+        "funcionalidades": [
+          "Page per painting",
+          "Available works",
+          "Commissions",
+          "WhatsApp"
+        ],
+        "movil": [
+          null,
+          "The artist"
+        ]
       }
     },
     {
@@ -1165,6 +1783,20 @@
       },
       "portada": {
         "mockupMovil": "polackio-arco"
+      },
+      "en": {
+        "tipo": "Portfolio",
+        "rubro": "3D printing",
+        "resumen": "Portfolio and lead generation for collectible figures printed in resin and hand-painted: the figures paint themselves as you hover, and the quote tool gives the price live.",
+        "cliente": "Polackio 3D prints, by Fede Kolarik: collectible figures printed in resin and hand-painted, at whatever scale you ask for.",
+        "funcionalidades": [
+          "Figures that paint on hover",
+          "3D process on scroll",
+          "Gallery by franchise",
+          "Live-price quote tool",
+          "Self-updating Instagram feed",
+          "Admin panel"
+        ]
       }
     },
     {
@@ -1192,7 +1824,21 @@
           "/assets/img/proyectos/madehome/movil.webp"
         ]
       },
-      "repo": "Mana-Estudio/madehome"
+      "repo": "Mana-Estudio/madehome",
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Madrid",
+        "resumen": "Website for a studio that builds modular and traditional homes, turnkey and at a fixed price, with a quote calculated in two minutes.",
+        "cliente": "Architecture studio in Madrid: modular and traditionally built homes, one and two stories, turnkey and at a fixed price.",
+        "funcionalidades": [
+          "Home catalog",
+          "Quote calculator",
+          "Renders before signing",
+          "Google reviews",
+          "WhatsApp and call"
+        ]
+      }
     },
     {
       "slug": "aldara",
@@ -1218,7 +1864,20 @@
           "/assets/img/proyectos/aldara/movil.webp"
         ]
       },
-      "repo": "Mana-Estudio/aldara"
+      "repo": "Mana-Estudio/aldara",
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Madrid",
+        "resumen": "Website for a building contractor: projects by sector, completed builds, their working method and a project quote.",
+        "cliente": "Construction company in Madrid that builds hotels, care homes, housing and industrial units for developers, funds, companies and city councils.",
+        "funcionalidades": [
+          "Projects by sector",
+          "Completed builds",
+          "How we run a build",
+          "Project quote"
+        ]
+      }
     },
     {
       "slug": "clinica-odontal",
@@ -1244,6 +1903,21 @@
         "completa": "/assets/img/proyectos/clinica-odontal/completa.webp",
         "movil": [
           "/assets/img/proyectos/clinica-odontal/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Dentistry",
+        "lugar": "Madrid",
+        "resumen": "Website for a long-standing dental clinic in central Madrid: treatments, the first visit step by step and what to do in an emergency.",
+        "cliente": "Dental clinic next to Sol, in central Madrid, since 1982: implants, clear aligners, cosmetic dentistry, podiatry and physiotherapy.",
+        "funcionalidades": [
+          "Treatments",
+          "First visit step by step",
+          "Emergencies",
+          "Team",
+          "Reviews",
+          "We’ll call you"
         ]
       }
     },
@@ -1272,7 +1946,21 @@
           "/assets/img/proyectos/solaro/movil.webp"
         ]
       },
-      "repo": "Mana-Estudio/Solaro"
+      "repo": "Mana-Estudio/Solaro",
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Solar energy",
+        "lugar": "Madrid",
+        "resumen": "Website for a solar panel and heat pump installer, with a calculator of how much you save with panels on your roof.",
+        "cliente": "Electrical engineers and licensed installers in the Madrid region: solar panels, heat pumps, batteries and EV chargers, from the roof survey to maintenance.",
+        "funcionalidades": [
+          "Savings calculator",
+          "A path for every roof",
+          "Installations in progress",
+          "Homeowners’ associations",
+          "Reviews"
+        ]
+      }
     },
     {
       "slug": "inmobiliarias-encuentro",
@@ -1299,7 +1987,21 @@
           "/assets/img/proyectos/inmobiliarias-encuentro/movil.webp"
         ]
       },
-      "repo": "Mana-Estudio/iencuentro"
+      "repo": "Mana-Estudio/iencuentro",
+      "en": {
+        "tipo": "Website + property search",
+        "rubro": "Real estate",
+        "lugar": "Madrid and Seville",
+        "resumen": "Website for a network of neighborhood real estate agencies: search for apartments for sale and for rent, the network’s offices and a free valuation.",
+        "cliente": "Network of real estate offices in Madrid and Seville: buying, selling and renting apartments with your local neighborhood office.",
+        "funcionalidades": [
+          "Apartment search",
+          "Sale and rental",
+          "Office map",
+          "Free valuation",
+          "Reviews"
+        ]
+      }
     },
     {
       "slug": "jarmauto",
@@ -1326,7 +2028,21 @@
           "/assets/img/proyectos/jarmauto/movil.webp"
         ]
       },
-      "repo": "Mana-Estudio/jarmauto"
+      "repo": "Mana-Estudio/jarmauto",
+      "en": {
+        "tipo": "Website + inventory",
+        "rubro": "Automotive",
+        "lugar": "Madrid",
+        "resumen": "Website for an official car dealer: new and used inventory, a trade-in valuation for your car and buying in four steps.",
+        "cliente": "Official Audi, Volkswagen and Volkswagen Commercial Vehicles dealer in Madrid since 1989: new and used cars, leasing and an official workshop.",
+        "funcionalidades": [
+          "Car inventory",
+          "Trade-in valuation",
+          "From the website to the keys in four steps",
+          "Locations",
+          "WhatsApp and call"
+        ]
+      }
     },
     {
       "slug": "ac-logistica",
@@ -1353,7 +2069,21 @@
           "/assets/img/proyectos/ac-logistica/movil.webp"
         ]
       },
-      "repo": "Mana-Estudio/aclogistica"
+      "repo": "Mana-Estudio/aclogistica",
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Logistics",
+        "lugar": "Valencia and Madrid",
+        "resumen": "Website for a freight forwarder: services by type of cargo, the certifications behind every shipment and free tools for importing and exporting.",
+        "cliente": "Freight forwarder and customs representative in Valencia and Madrid: sea, air and road freight, customs clearance and warehousing.",
+        "funcionalidades": [
+          "Services by type of cargo",
+          "Certifications and insurance",
+          "Import and export tools",
+          "Client area",
+          "Request a quote"
+        ]
+      }
     },
     {
       "slug": "los-33",
@@ -1381,7 +2111,22 @@
           "/assets/img/proyectos/los-33/movil.webp"
         ]
       },
-      "repo": "Mana-Estudio/los33"
+      "repo": "Mana-Estudio/los33",
+      "en": {
+        "tipo": "Website + bookings",
+        "rubro": "Restaurants",
+        "lugar": "Madrid",
+        "resumen": "Website for a Uruguayan grill restaurant: the menu, the most talked-about dishes and a notice of when bookings open for each date.",
+        "cliente": "Wood-fired Uruguayan grill on Plaza de las Salesas, Madrid.",
+        "funcionalidades": [
+          "Menu",
+          "Bookings",
+          "Countdown to book",
+          "Groups",
+          "Gift card",
+          "Getting here"
+        ]
+      }
     },
     {
       "slug": "fitcore",
@@ -1406,6 +2151,19 @@
       ],
       "portada": {
         "mockup": "fitcore"
+      },
+      "en": {
+        "tipo": "Platform",
+        "rubro": "Gym management",
+        "resumen": "System for weight-training gyms: members, memberships, billing, attendance and a portal where every client manages their own account.",
+        "cliente": "Traditional weight-training gyms that today track members, fees and attendance by hand or in spreadsheets.",
+        "funcionalidades": [
+          "Members and memberships",
+          "Billing with Mercado Pago, card and bank transfer",
+          "Attendance tracking",
+          "Account statements",
+          "Customer portal"
+        ]
       }
     },
     {
@@ -1432,6 +2190,19 @@
       ],
       "portada": {
         "mockup": "mesa-autonoma"
+      },
+      "en": {
+        "tipo": "POS & KDS system",
+        "rubro": "Restaurants",
+        "resumen": "Point of sale and kitchen display for restaurants with self-ordering tables: orders from the table, the kitchen in real time and it keeps working without internet.",
+        "cliente": "Restaurants that want tables to order on their own, and the kitchen and the till to know instantly.",
+        "funcionalidades": [
+          "Ordering from the table",
+          "Kitchen display (KDS)",
+          "Till and dashboard",
+          "Works without internet",
+          "Real time"
+        ]
       }
     }
   ]

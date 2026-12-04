@@ -31,7 +31,36 @@ grilla, la ficha y (si va en la home) las tarjetas del carrusel. Los ejemplos m�
 | `capturas` | `{ home, completa, movil: [...] }`. `movil` acepta `{ src, texto }` para que la tarjeta del carrusel diga otra cosa que el rubro | |
 | `portada` | Opcional: `video` y `videoMovil` (webm, se reproducen al verse), `poster`, o `mockup` (un dibujo de `herramientas/proyectos/mockups/<nombre>.html` cuando no hay web) | |
 
+| `en` | Los mismos textos en inglés, para `/en/proyectos/` (abajo, "En inglés") | |
+
 Los campos vacíos se omiten: la ficha muestra solo los bloques que tienen contenido.
+
+## En inglés
+
+Cada proyecto lleva un bloque `"en"` con la traducción de sus textos: `tipo`, `rubro`, `lugar`, `resumen`,
+`cliente`, `antes` (solo el texto, como string), `problemas`, `soluciones`, `funcionalidades` y, si alguna captura
+de `movil` tiene `texto`, `movil` (una lista alineada con `capturas.movil`, con `null` donde no hay texto). Lo que
+no esté sale en español en la ficha en inglés y `generar.mjs` lo avisa.
+
+- Las listas van con la misma cantidad y el mismo orden que en español.
+- `rubro` y `tipo` usan los nombres en inglés que ya tienen los demás proyectos (`Architecture`, `Construction`,
+  `Company website`, `Website redesign`…): son el filtro de `/en/proyectos/`.
+- Inglés claro y neutro (de EE. UU.), con el mismo criterio que en español: concreto, del lado del cliente y sin
+  inventar. Los nombres propios, marcas y lugares quedan como están ("Madrid y Sevilla" → "Madrid and Seville").
+
+```json
+"en": {
+  "tipo": "Website redesign",
+  "rubro": "Architecture",
+  "lugar": "Pontevedra",
+  "resumen": "New website for an architecture and interior design studio in Pontevedra: the work full screen, editorial project pages and a site with nothing to hack.",
+  "cliente": "Architecture and interior design studio in Pontevedra (Galicia). It designs clinics, hospitality venues, shops, offices and homes.",
+  "antes": "A WordPress site on the 2018 Total theme. This is how it looked in May 2025 (Internet Archive copy).",
+  "problemas": ["…"],
+  "soluciones": ["…"],
+  "funcionalidades": ["Full-screen work", "Category filter"]
+}
+```
 
 ## Cómo escribir
 

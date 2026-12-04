@@ -121,13 +121,19 @@ Lo esencial:
 - Una web con `noindex` se publica igual (todas las nuestras lo tienen mientras están en revisión), pero si el cerebro
   dice que no se muestre, o que el cliente pidió reserva, va con `"visible": false`.
 
+**En inglés también.** El sitio tiene versión en inglés (`/en/proyectos/`): cada proyecto nuevo lleva su bloque `"en"`
+con los mismos textos traducidos (ver "En inglés" en [references/ficha.md](references/ficha.md)). Si falta, la ficha en
+inglés sale en español y `generar.mjs` lo avisa al final: no lo dejes así.
+
 Al terminar, `actualizado` (arriba del archivo) va con la fecha de hoy.
 
 **Rubros de la home.** La sección Rubros de `index.html` lista, a mano, los rubros que trabajamos, con hasta dos
 referencias cada uno (un `.rbx-item`, como los que ya están). Si la web nueva es de un rubro que todavía no está,
 sumalo: el nombre del cerebro, una frase de qué necesita la web y cuatro etiquetas sacadas de su `01 Funcionalidades`,
 un color (`--rb-c`) distinto de los demás y la referencia con la captura `home.webp`. Si el rubro ya está y tiene una
-sola referencia, o la nueva es claramente mejor, sumala o cambiala. Subí el número de `data-rubros-count`.
+sola referencia, o la nueva es claramente mejor, sumala o cambiala. Subí el número de `data-rubros-count`. Si tocaste
+`index.html`, corré `node scripts/traducir.mjs` y sumá a `i18n/en.json` los textos nuevos que liste (la home en
+inglés se arma de ahí).
 
 ## 5. Generar y revisar
 
@@ -135,8 +141,9 @@ sola referencia, o la nueva es claramente mejor, sumala o cambiala. Subí el nú
 node herramientas/proyectos/generar.mjs
 ```
 
-Arma `/proyectos/`, las fichas `/proyectos/<slug>/` y las tarjetas del carrusel de la home, y borra las fichas de
-proyectos que ya no están. Si el JSON tiene un error, lo dice y no toca nada.
+Arma `/proyectos/`, las fichas `/proyectos/<slug>/` y las tarjetas del carrusel de la home, en español y en inglés
+(`/en/proyectos/` y `en/index.html`), y borra las fichas de proyectos que ya no están. Si el JSON tiene un error, lo
+dice y no toca nada. Si al final lista proyectos "Sin inglés", completá su bloque `"en"` y volvé a correrlo.
 
 Después mirá el resultado de verdad: `python -m http.server 5173` (o el preview del entorno) y revisá `/proyectos/`
 y cada ficha nueva, en computadora y en celular. Fijate en que las capturas carguen, que los textos no tengan errores
@@ -144,7 +151,7 @@ y que la tarjeta ancha no deje huecos raros en la grilla.
 
 ## 6. Subir
 
-1. `git add proyectos/ assets/img/proyectos/ index.html`. Nada de
+1. `git add proyectos/ en/ assets/img/proyectos/ index.html i18n/`. Nada de
    `herramientas/proyectos/.cache` ni `node_modules`, que están ignorados.
 2. Commit: `Proyectos: suma N webs de la semana (A, B, C)`, con la línea de coautoría que pida el entorno.
 3. `git push -u origin proyectos/AAAA-MM-DD` y abrí un PR contra `main` con el mismo resumen del paso 7 y el link a
