@@ -29,7 +29,8 @@ cd .claude/worktrees/publicar
 ```
 
 - Si `.claude/worktrees/publicar` ya existe, entrá y mirá `git status`. Limpia: `git checkout --detach "$R/main"`. Con
-  cambios: es una corrida que se cortó; terminala desde ahí antes de empezar otra.
+  cambios: es una corrida que se cortó; terminala desde ahí antes de empezar otra. Si `git status` lista archivos pero
+  `git diff --stat` no muestra nada, son solo finales de línea: `git checkout -- .` y está limpia.
 - Si no existe `herramientas/proyectos/node_modules`, `npm install --prefix herramientas/proyectos`
   (solo `playwright-core`: usa el Chrome o el Edge instalados, no baja navegadores).
 - Si te piden un cambio puntual en una sesión normal, podés trabajar en la carpeta principal, sobre `main` al día.
@@ -211,8 +212,9 @@ Para revisar: lo que no se pudo confirmar, capturas descartadas, descartados que
 
 ## Correrla sola todos los días
 
-Está programada en la app de Claude de Damsh como **«Publicar clientes terminados en la web de Maná»**, todos los días a
-la tarde. Es una tarea local porque necesita el Chrome instalado, el cerebro y las credenciales de git. Corre con la app
+Está pensada para una tarea diaria en la app de Claude, **«Publicar clientes terminados en la web de Maná»**. Si no
+aparece entre las tareas programadas, todavía no se creó: hasta entonces se corre a mano con `/proyectos`. Tiene que ser
+una tarea local porque necesita el Chrome instalado, el cerebro y las credenciales de git. Corre con la app
 abierta; si la PC estaba apagada, corre al abrirla. Nunca se pierde un cliente: compara contra el archivo, no contra una
 fecha. Ve los clientes de los dos socios, porque primero actualiza el cerebro.
 

@@ -108,7 +108,7 @@ node herramientas/proyectos/generar.mjs
   web: su nombre en `ignorar`.
 - **La skill `/proyectos`** (en Claude Code, desde este repo) hace todo: busca los clientes terminados (repo en la org,
   demo publicada y sin descartar en el cerebro), saca las capturas, escribe la ficha y la nota de blog sin inventar nada,
-  regenera y publica directo en `main`. Corre sola todos los días, con dos clientes por día como mucho.
+  regenera y publica directo en `main`. Publica dos clientes por corrida como mucho.
 - **`notasDesde`** en `proyectos.json`: desde qué fecha los proyectos llevan nota. Los anteriores no la necesitan.
 
 ## Rubros de la home: los que trabajamos
