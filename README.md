@@ -7,7 +7,7 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 - `rubros/rubro.html` — un rubro (`/rubros/<rubro>`, por la regla de `vercel.json`)
 - `proyectos/` — el archivo de proyectos (`/proyectos/`) y una ficha por proyecto, generados desde
   `proyectos/proyectos.json` por `herramientas/proyectos/` (abajo); `assets/js/proyectos.js` — su filtro por rubro (también con `?rubro=` en la dirección) y su recorrido
-- `.claude/skills/proyectos/` — la skill `/proyectos`, que sube las webs nuevas de la semana (abajo)
+- `.claude/skills/proyectos/` — la skill `/proyectos`, que publica cada cliente terminado con su ficha y su nota (abajo)
 - `assets/css/styles.css` — estilos
 - `assets/js/main.js` — animaciones (GSAP + Motion)
 - `assets/js/hero.js` — el hero y el carrusel en arco de "Qué hacemos" (abajo)
@@ -36,6 +36,8 @@ después de tocar una página en español, un texto, un CSS o un JS (los assets 
 | `datos.mjs` | Dirección del sitio, WhatsApp, email, Instagram, los cinco servicios, las preguntas de la home y los posteos que se muestran |
 | `servicios.mjs` | El contenido de cada página de `/servicios/<slug>/` |
 | `blog/<slug>.html` | Una nota: arriba, un comentario con sus datos en JSON; abajo, el HTML |
+| `notas.mjs` | Lee las notas y revisa las de caso (abajo): si una no pasa, no se genera nada |
+| `busquedas.mjs <rubro>` | Qué completa Google para la web de un rubro, para elegir la búsqueda de una nota |
 | `marco.mjs` | Lo que se repite en todas las páginas: menú, pie, tarjeta para compartir y datos de schema.org |
 | `generar.mjs` | Arma `/servicios/`, `/blog/`, `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` y el RSS, y pone al día las páginas a mano |
 | `imagenes.mjs` | La imagen para compartir, el logo, los íconos y los posteos de la home (`assets/img/marca/`) |
@@ -43,6 +45,10 @@ después de tocar una página en español, un texto, un CSS o un JS (los assets 
 - **Una nota nueva:** copiar `blog/cuanto-cuesta-una-pagina-web-en-argentina.html` con otro nombre (es la dirección),
   cambiar los datos y el texto y regenerar. El índice sale de los `<h2 id="…">`. Con `"borrador": true` no se publica. Si
   se actualiza una nota, cambiar también `actualizado`.
+- **Notas de caso:** con `"proyecto": "<slug>"` la nota cuenta la web de un cliente. Se enlaza sola con su ficha, usa sus
+  capturas (`{{home|…}}`, `{{celular|…}}`, `{{antes-despues|…}}`) y sale en el blog en «Webs por rubro, explicadas». Si no
+  tiene `"contratado": true`, aclara arriba que es una propuesta y no el sitio oficial. Cómo se escriben:
+  `.claude/skills/proyectos/references/nota.md`.
 - **En las páginas a mano** (`index.html`, `rubros/`, `legal/`), lo que está entre `<!-- marco:x -->` y `<!-- /marco:x -->`
   lo escribe el generador. Lo que está entre `<!-- solo-es -->` no pasa a inglés.
 - Servicios y blog están solo en español: ahí el botón EN lleva a `/en/`.
@@ -89,7 +95,7 @@ node herramientas/proyectos/generar.mjs
 
 | Script | Qué hace |
 | --- | --- |
-| `nuevos.mjs [--json] [--dias N]` | Lista los repos de la org que todavía no están en el archivo (ni en `ignorar`, ni son plantillas), con su web y su carpeta del cerebro |
+| `nuevos.mjs [--json]` | Lista los clientes terminados que faltan en el archivo, los proyectos sin nota de blog y los que están a un paso. Sale del cerebro (se busca solo, o en la variable `MANA_CEREBRO`) y de GitHub |
 | `capturar.mjs <slug> <url> [--antes <url>]` | Saca la home, la página entera y el celular (y la web vieja, con `--antes`) a `assets/img/proyectos/<slug>/`, en WebP. Usa el Chrome instalado; la primera vez, `npm install --prefix herramientas/proyectos` |
 | `generar.mjs` | Arma `/proyectos/`, las fichas y el carrusel de la home; borra las fichas de proyectos que ya no están |
 | `capturar.mjs <slug> <url> --solo secciones,paginas` | Para redes: cada sección grande de la home y hasta 4 páginas del menú, en `redes/<slug>/` |
@@ -100,9 +106,10 @@ node herramientas/proyectos/generar.mjs
 
 - **Ocultar un proyecto** sin borrarlo: `"visible": false`. **Que no vuelva a salir como nuevo** un repo que no es una
   web: su nombre en `ignorar`.
-- **La skill `/proyectos`** (en Claude Code, desde este repo) hace la semana entera: busca lo nuevo, lee el repo y el
-  cerebro, saca las capturas, escribe las fichas sin inventar nada, regenera, sube una rama con su PR y avisa cuántas
-  webs se sumaron. Se puede programar para que corra sola los domingos.
+- **La skill `/proyectos`** (en Claude Code, desde este repo) hace todo: busca los clientes terminados (repo en la org,
+  demo publicada y sin descartar en el cerebro), saca las capturas, escribe la ficha y la nota de blog sin inventar nada,
+  regenera y publica directo en `main`. Corre sola todos los días, con dos clientes por día como mucho.
+- **`notasDesde`** en `proyectos.json`: desde qué fecha los proyectos llevan nota. Los anteriores no la necesitan.
 
 ## Rubros de la home: los que trabajamos
 

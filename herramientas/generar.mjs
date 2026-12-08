@@ -11,4 +11,6 @@ for (const f of ['herramientas/sitio/generar.mjs', 'scripts/traducir.mjs', 'herr
   console.log(`\n— ${f}`);
   const r = spawnSync(process.execPath, [path.join(RAIZ, f)], { stdio: 'inherit' });
   if (r.status) process.exitCode = r.status;
+  // Una nota del blog que no pasa la revisión frena todo: no queda el sitio a medio generar.
+  if (r.status && f.startsWith('herramientas/sitio/')) break;
 }

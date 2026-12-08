@@ -1,7 +1,8 @@
 {
   "org": "Mana-Estudio",
   "sitio": "https://www.manaestudio.ar",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-08",
+  "notasDesde": "2026-12-06",
   "ignorar": [
     "mana",
     "cerebro",
@@ -10,6 +11,81 @@
     "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "oha",
+      "nombre": "OHA Construcciones",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Mendoza",
+      "fecha": "2026-12-08",
+      "url": "https://oha.manaestudio.ar/",
+      "repo": "Mana-Estudio/oha",
+      "color": "#F0ECE5",
+      "resumen": "Web para una constructora de Mendoza con obra pública, barrios y torres en pozo: 11 obras con ficha y fuente oficial, una consulta por pasos y una página de posventa.",
+      "cliente": "Constructora de Mendoza, fundada en 1979. Hace obra pública, barrios de vivienda, torres de departamentos en pozo y loteos propios. Participó en obras como el Espacio Julio Le Parc y la terapia intensiva del Hospital Central.",
+      "antes": {
+        "url": "https://ohaconstrucciones.com.ar/",
+        "texto": "Un WordPress con páginas generales de obra pública y privada. Cuando lo revisamos, en diciembre de 2026, no se podía abrir: lo que contamos sale de las páginas que tenía indexadas Google."
+      },
+      "problemas": [
+        "Las 122 casas del Barrio Terrada, entregadas en octubre de 2026, estaban contadas en la web del IPV y no las encontramos en la suya.",
+        "En Google, sus páginas se titulaban «OHA», «NOSOTROS» o «CONTACTO»: ninguna decía qué construyen ni dónde.",
+        "La página de una torre en pozo decía que la obra seguía avanzando, sin porcentaje ni etapas.",
+        "No encontramos un lugar para quien ya compró y necesita un arreglo."
+      ],
+      "soluciones": [
+        "11 obras con ficha propia: ubicación, metros, fechas, comitente y el link a la nota oficial que respalda cada dato.",
+        "Títulos con el servicio y la zona en cada página, como «Constructora en Mendoza: obra pública, barrios y torres».",
+        "Torres y loteos juntos, con una consulta que reúne precio, entrega, avance y planos en un solo mensaje.",
+        "Una página de posventa que ordena el reclamo: barrio, unidad, qué falla y desde cuándo.",
+        "Un contacto en tres pasos que pregunta distinto si es una obra, un departamento, un lote o un proveedor."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra con fuente",
+        "Consulta por pasos",
+        "Torres y loteos",
+        "Posventa"
+      ],
+      "stack": [
+        "Astro"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/oha/home.webp",
+        "completa": "/assets/img/proyectos/oha/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/oha/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Mendoza",
+        "resumen": "Website for a Mendoza builder of public works, housing and pre-construction towers: 11 projects with their own page and official source, a step-by-step inquiry and an after-sales page.",
+        "cliente": "Construction company in Mendoza, founded in 1979. It builds public works, housing developments, apartment towers sold off-plan and its own land subdivisions. It took part in projects such as the Espacio Julio Le Parc cultural center and the Hospital Central intensive care unit.",
+        "antes": "A WordPress site with general pages for public and private works. When we reviewed it, in December 2026, it couldn’t be opened: what we describe comes from the pages Google had indexed.",
+        "problemas": [
+          "The 122 homes of Barrio Terrada, handed over in October 2026, were covered on the provincial housing institute’s website and we couldn’t find them on theirs.",
+          "On Google, its pages were titled “OHA”, “NOSOTROS” or “CONTACTO”: none said what they build or where.",
+          "The page for a tower sold off-plan said the works kept moving forward, with no percentage or stages.",
+          "We couldn’t find a place for people who had already bought and needed a repair."
+        ],
+        "soluciones": [
+          "11 projects with their own page: location, floor area, dates, commissioning body and a link to the official article behind each fact.",
+          "Titles with the service and the area on every page, such as “Construction company in Mendoza: public works, housing and towers”.",
+          "Towers and land lots together, with an inquiry that puts price, handover, progress and floor plans in a single message.",
+          "An after-sales page that organizes the claim: development, unit, what’s failing and since when.",
+          "A three-step contact form that asks different questions for a construction project, an apartment, a lot or a supplier."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project with source",
+          "Step-by-step inquiry",
+          "Towers and land lots",
+          "After-sales"
+        ]
+      }
+    },
     {
       "slug": "cosud",
       "nombre": "Constructora Sudamericana",

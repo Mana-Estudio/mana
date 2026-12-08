@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { asset, nav, instagramCabecera, pieEnlaces, compartir, ld, migasLd, organizacion, ORG } from '../sitio/marco.mjs';
 import { SITIO, wa } from '../sitio/datos.mjs';
+import { leerNotas } from '../sitio/notas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..', '..');
@@ -28,6 +29,8 @@ const MARCA = '<meta name="generator" content="mana-proyectos">';
 const datos = JSON.parse(await readFile(path.join(DIR, 'proyectos.json'), 'utf8'));
 const todos = datos.proyectos.filter((p) => p.visible !== false);
 const total = todos.length;
+// La nota del blog de cada proyecto (solo en español).
+const notaDe = new Map((await leerNotas()).filter((n) => n.proyecto).map((n) => [n.proyecto, n]));
 
 // ---------- Idioma ----------
 // Se generan dos veces: en español (EN = false) y en inglés. L('Hola', 'Hi') es el texto del idioma de la pasada.
@@ -293,12 +296,14 @@ async function paginaFicha(p, i) {
   const sig = todos[(i + 1) % total];
   const antes = p.antes || null;
   const portada = p.portada || {};
+  const nota = notaDe.get(p.slug);
 
   const hechos = [
     [L('Rubro', 'Industry'), tx(p, 'rubro')],
     [L('Qué es', 'What it is'), tx(p, 'tipo')],
     [L('Dónde', 'Where'), tx(p, 'lugar')],
-    [L('Estado', 'Status'), ESTADOS[est].etiqueta],
+    // Si la nota cuenta que es una propuesta, la ficha no dice «Cliente».
+    [L('Estado', 'Status'), est === 'cliente' && nota && !nota.contratado ? '' : ESTADOS[est].etiqueta],
     [L('Hecha con', 'Built with'), (p.stack || []).join(', ')],
   ].filter(([, v]) => v).map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${esc(v)}</dd></div>`).join('');
 
@@ -322,6 +327,7 @@ async function paginaFicha(p, i) {
     bloque(L('Qué le faltaba', 'What it was missing'), lista(tx(p, 'problemas'), 'pf-list--no')),
     bloque(L('Qué resolvimos', 'What we solved'), lista(tx(p, 'soluciones'), 'pf-list--ok')),
     bloque(L('Qué tiene la web', 'What the website has'), tx(p, 'funcionalidades') && tx(p, 'funcionalidades').length ? `<ul class="rbx-tags mono pf-tags" style="--rb-c: var(--mana)">${tx(p, 'funcionalidades').map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''),
+    !EN && nota ? bloque('En el blog', `<p><a class="ulink" href="${nota.ruta}">${esc(nota.h1)} →</a></p>`) : '',
   ].filter(Boolean).join('\n');
 
   const recorrido = c.completa

@@ -1,25 +1,38 @@
 ---
 name: proyectos
-description: Sube a /proyectos/ del sitio de Maná las webs nuevas de la org de GitHub Mana-Estudio. Busca los repos que todavía no están, saca captura de la home, de la página entera y del celular (y de la web vieja del cliente si la hay), escribe la ficha con el contexto del cliente, cómo estaba, qué le faltaba y qué resolvimos, regenera la grilla, las fichas y el carrusel de la home, y sube los cambios con un resumen de la semana. Usala con /proyectos, en la corrida semanal programada, y cada vez que alguien pida subir, actualizar o revisar los proyectos o el portfolio de Maná, sumar una web nueva al archivo, o pregunte qué webs se hicieron esta semana, aunque no diga "skill".
+description: Publica en el sitio de Maná cada cliente terminado de la org de GitHub Mana-Estudio, con su ficha en /proyectos/ y su nota de blog para posicionar en Google. Busca los clientes con repo en la org y demo publicada que todavía no están, saca las capturas, escribe la ficha (cómo estaba, qué le faltaba, qué resolvimos) y una nota que responde una búsqueda del rubro usando ese cliente de ejemplo, regenera el sitio y lo publica directo en main. Usala con /proyectos, en la corrida diaria programada, cuando se termina un cliente, y cada vez que alguien pida subir, actualizar o revisar los proyectos o el portfolio de Maná, escribir la nota de un cliente, sumar una web nueva al archivo o pregunte qué clientes faltan publicar, aunque no diga "skill".
 ---
 
-# /proyectos: las webs de la semana, al archivo de Maná
+# /proyectos: cada cliente terminado, publicado con su ficha y su nota
 
-El archivo de proyectos (`/proyectos/`) se arma solo desde `proyectos/proyectos.json`. Esta skill busca lo que falta,
-junta el material de cada web nueva, escribe su ficha y deja todo publicado o listo para publicar. Lo que importa es
-que cualquiera que entre a una ficha entienda **quién es el cliente, cómo estaba, qué le faltaba y qué resolvimos**,
-con datos reales: es lo que convence a un cliente nuevo y lo primero que se lee.
+El archivo de proyectos (`/proyectos/`) se arma solo desde `proyectos/proyectos.json`, y el blog desde
+`herramientas/sitio/blog/`. Esta skill busca los clientes terminados que faltan, junta el material de cada uno, escribe
+su **ficha** y su **nota de blog** y los publica. Son dos cosas distintas:
+
+- **La ficha** convence a quien ya nos está mirando: quién es el cliente, cómo estaba, qué le faltaba y qué resolvimos.
+- **La nota** trae gente nueva desde Google: responde lo que busca una empresa del mismo rubro, con ese cliente de ejemplo.
 
 Todo se corre desde la raíz del repo `mana`. Las herramientas están en `herramientas/proyectos/` (la sección
 "Proyectos" del README del repo explica cada una).
 
 ## 0. Preparar
 
-1. `git status`: si hay cambios sin commitear que no son de esta skill, no los mezcles. Avisá y seguí en una rama
-   aparte o pará si se pisan con `proyectos/` o `index.html`.
-2. `git pull` en `main` y después `git switch -c proyectos/AAAA-MM-DD` (la fecha de hoy).
-3. Si no existe `herramientas/proyectos/node_modules`, `npm install --prefix herramientas/proyectos`
-   (solo `playwright-core`: usa el Chrome o el Edge instalados, no baja navegadores).
+Se trabaja en una copia aparte del repo, así no se mezcla con lo que haya a medio hacer en la carpeta principal. El
+remoto bueno es el de `Mana-Estudio/mana`, que no siempre se llama `origin` (en la PC de Damsh, `origin` es una copia
+vieja):
+
+```
+R=$(git remote -v | awk '/Mana-Estudio\/mana/ {print $1; exit}')
+git fetch "$R"
+git worktree add --detach .claude/worktrees/publicar "$R/main"
+cd .claude/worktrees/publicar
+```
+
+- Si `.claude/worktrees/publicar` ya existe, entrá y mirá `git status`. Limpia: `git checkout --detach "$R/main"`. Con
+  cambios: es una corrida que se cortó; terminala desde ahí antes de empezar otra.
+- Si no existe `herramientas/proyectos/node_modules`, `npm install --prefix herramientas/proyectos`
+  (solo `playwright-core`: usa el Chrome o el Edge instalados, no baja navegadores).
+- Si te piden un cambio puntual en una sesión normal, podés trabajar en la carpeta principal, sobre `main` al día.
 
 ## 1. Qué hay de nuevo
 
@@ -27,23 +40,28 @@ Todo se corre desde la raíz del repo `mana`. Las herramientas están en `herram
 node herramientas/proyectos/nuevos.mjs --json
 ```
 
-Devuelve los repos de la org que no están en el archivo: nombre, descripción, web, si responde, título, si tiene
-`noindex`, y la carpeta del cerebro si su `CLAUDE.md` la nombra. Casi todos los repos son privados: hace falta `gh`
-con sesión iniciada (`gh auth status`). Sin `gh` usa la API pública, que solo ve los públicos; si pasa eso, decilo en
-el resumen, porque se van a escapar casi todas las webs nuevas.
+**Un cliente está terminado** cuando su repo está en la org, su demo responde y no está descartado. Lo decide
+`nuevos.mjs` con la ficha de cada cliente en el cerebro (`repo:`, `demo:` y `etapa:`) y comprueba el repo con las
+credenciales de git de la máquina. Si está `gh`, suma los repos de la org que el cerebro no nombra. Devuelve:
 
-La web de cada demo casi nunca está en GitHub: `nuevos.mjs` prueba `<repo>.manaestudio.ar`. Si no responde, la
-dirección buena está en el cerebro, en el archivo principal del cliente (`demo:`), y la web vieja en `dominio:`.
+| Lista | Qué es | Qué se hace |
+| --- | --- | --- |
+| `nuevos` | Terminados y sin publicar | Ficha y nota |
+| `sinNota` | Ya tienen ficha y les falta la nota | La nota |
+| `casi` | Les falta un paso (subir el repo, publicar la demo) | Nada: van al resumen, con qué les falta |
+| `descartados` | Siguen publicados y el cerebro los descartó | Nada: van al resumen, para que decidan |
+| `avisos` | Lo que no se pudo comprobar | Al resumen |
 
-- Si no hay nada nuevo, el resumen es una línea ("Esta semana no hubo webs nuevas en Mana-Estudio") y no se commitea
-  nada.
+- **Como mucho dos clientes por corrida**, primero los de `nuevos` y después los de `sinNota`. El resto queda para el día
+  siguiente: es mejor una nota buena por día que ocho parecidas juntas, para quien lee y para Google.
+- Si `nuevos` y `sinNota` están vacías, terminá ahí: una línea, sin commit y sin leer nada más.
+- Si avisa que no encontró el cerebro, pará y decilo: sin él no se sabe qué está terminado ni descartado.
 - Un repo que no es una web de un cliente (herramientas, librerías, el cerebro, pruebas) va a `ignorar` en
   `proyectos.json`, así no vuelve a salir. Anotalo en el resumen.
 - **Las plantillas no van al archivo**: los diseños propios para vender por rubro (como la de abogados) ya se ven en
   `/rubros/`. `nuevos.mjs` ya saltea los repos que empiezan con `plantilla`; si aparece otra con otro nombre, va a
   `ignorar`.
-- Un repo sin web publicada todavía: se puede sumar sin capturas, con un dibujo de `mockups/` (solo si hay algo que
-  contar), o dejarlo para la semana que viene. No inventes una portada.
+- Un repo sin web que responda no está terminado: no se sube, aunque `gh` lo liste. No inventes una portada.
 
 ## 2. Juntar el contexto de cada web
 
@@ -83,7 +101,7 @@ están en blanco o a medio cargar, las tapa un cartel (cookies, edad, mantenimie
 sin estilos, sin la foto principal) o muestran datos de prueba vergonzosos. Un antes roto no se usa: queda solo el
 texto de "Cómo estaba" con el link a la web.
 
-**Material para redes.** Cuando una web se da por terminada (la cierra Santiago o Damián), además de las capturas
+**Material para redes** (la corrida diaria no lo hace). Cuando una web la cierra Santiago o Damián, además de las capturas
 de la ficha se sacan las de redes y se arman sus posteos de Instagram:
 
 ```
@@ -110,10 +128,12 @@ de la grilla: lo nuevo arriba). Los campos, qué va en cada uno y cómo escribir
 
 Lo esencial:
 
-- **Todos van como clientes.** No se pone `estado` (sin él, la ficha dice "Cliente") y ningún texto dice
+- **En la ficha, todos van como clientes.** No se pone `estado` (sin él, la ficha dice "Cliente") y ningún texto dice
   "propuesta", "demo" ni "prospecto": el resumen arranca por lo que es ("Web para…", "Web nueva para…").
+  La nota de blog es al revés: si la empresa no nos contrató, dice que es una propuesta (paso 5). En esas fichas el
+  generador saca solo la línea «Estado: Cliente», para que las dos páginas no se contradigan.
 - `fecha`: hoy. `destacado`: la mejor web de la semana (tarjeta ancha y el cartel "Destacado de la semana"); como
-  mucho una por semana, y que sea la más linda, no la más grande.
+  mucho una por semana (mirá si ya hay una de los últimos 7 días), y que sea la más linda, no la más grande.
 - `home: true` solo si está entre las más lindas de todo el archivo: entra al carrusel de la home. La home tiene que
   quedar con 4 a 6; si sumás una, sacale `home` a la más floja.
 - **Nada inventado.** Cada problema y cada solución tiene que poder señalarse en una fuente (el cerebro, el `PLAN.md`,
@@ -135,46 +155,66 @@ sola referencia, o la nueva es claramente mejor, sumala o cambiala. Subí el nú
 `index.html`, corré `node scripts/traducir.mjs` y sumá a `i18n/en.json` los textos nuevos que liste (la home en
 inglés se arma de ahí).
 
-## 5. Generar y revisar
+## 5. Escribir la nota del blog
+
+Una nota por cliente, en `herramientas/sitio/blog/<busqueda-con-guiones>.html`. Leé
+[references/nota.md](references/nota.md) antes de escribirla: cómo se elige la búsqueda, los datos, la estructura y qué
+no se publica. Lo esencial:
+
+- Va por **una búsqueda que todavía no tenga otra nota** (`node herramientas/sitio/busquedas.mjs <rubro>`).
+- Le sirve a una empresa del rubro aunque nunca contrate a Maná. El cliente es el ejemplo, no el tema.
+- Si no nos contrató, es **la propuesta que armamos**, y se dice.
+- No repite las frases de la ficha.
+- Si no hay material o ángulo propio para una nota buena, se publica solo la ficha y se avisa.
+
+## 6. Generar y revisar
 
 ```
-node herramientas/proyectos/generar.mjs
+node herramientas/generar.mjs
 ```
 
-Arma `/proyectos/`, las fichas `/proyectos/<slug>/` y las tarjetas del carrusel de la home, en español y en inglés
-(`/en/proyectos/` y `en/index.html`), y borra las fichas de proyectos que ya no están. Si el JSON tiene un error, lo
-dice y no toca nada. Si al final lista proyectos "Sin inglés", completá su bloque `"en"` y volvé a correrlo.
+Revisa las notas y, si están bien, arma todo: `/proyectos/` y las fichas en los dos idiomas, el carrusel de la home, el
+blog, el RSS, el sitemap y `llms.txt`. Si una nota no pasa, dice qué corregir y no toca nada. Si al final lista proyectos
+"Sin inglés", completá su bloque `"en"` y volvé a correrlo.
 
-Después mirá el resultado de verdad: `python -m http.server 5173` (o el preview del entorno) y revisá `/proyectos/`
-y cada ficha nueva, en computadora y en celular. Fijate en que las capturas carguen, que los textos no tengan errores
+Después mirá el resultado de verdad: serví la carpeta (`npx --yes serve -l 5173 .` o el preview del entorno) y revisá
+`/proyectos/`, `/blog/`, cada ficha y cada nota nueva, en computadora y en celular. Fijate en que las capturas carguen, que los textos no tengan errores
 y que la tarjeta ancha no deje huecos raros en la grilla.
 
-## 6. Subir
+## 7. Publicar
 
-1. `git add proyectos/ en/ assets/img/proyectos/ index.html i18n/`. Nada de
-   `herramientas/proyectos/.cache` ni `node_modules`, que están ignorados.
-2. Commit: `Proyectos: suma N webs de la semana (A, B, C)`, con la línea de coautoría que pida el entorno.
-3. `git push -u origin proyectos/AAAA-MM-DD` y abrí un PR contra `main` con el mismo resumen del paso 7 y el link a
-   la vista previa del PR. Un push a `main` publica en producción (Vercel): solo se va directo a `main` si el usuario
-   lo pidió en esta conversación o lo dejó escrito en este archivo.
+Damsh pidió el 2026-12-08 que cada cliente terminado se publique directo, sin PR. Un push a `main` de
+`Mana-Estudio/mana` publica en https://www.manaestudio.ar (Vercel).
 
-## 7. Avisar
+1. `git add -A` y mirá `git status`: solo tienen que estar las páginas generadas, `proyectos.json`, las capturas, la nota
+   y, si tocaste los rubros, `index.html` e `i18n/`. El repo es público: nada del cerebro.
+2. Commit: `Proyectos: suma A y B, con su nota`, con la línea de coautoría que pida el entorno.
+3. `git push "$R" HEAD:main`. Si lo rechaza porque alguien subió algo, `git fetch "$R"`, `git rebase "$R/main"`, volvé a
+   generar y probá de nuevo. **Nunca** `--force`. Si el push queda frenado por permisos, dejá el commit y pasá el comando.
+4. Esperá el deploy (uno o dos minutos) y comprobá en vivo que respondan 200 la ficha, la nota y `/sitemap.xml`, y que
+   el sitemap las nombre.
+5. En la carpeta principal, si está en `main` y sin cambios: `git merge --ff-only "$R/main"`.
+6. En el cerebro, una línea en la bitácora del cliente («publicado en la web de Maná: ficha y nota», con los links) y
+   commit, como indica la skill `cerebro-mana`.
+
+## 8. Avisar
 
 Terminá con un resumen corto, en este formato:
 
 ```
-Esta semana se subieron N webs a Mana-Estudio y ya están en /proyectos/:
-- Nombre (rubro): link a la ficha
-- ...
-Destacado de la semana: Nombre.
-En la home: Nombre (si cambió).
-Para revisar: lo que no se pudo confirmar, capturas descartadas, repos privados que no se vieron, repos ignorados.
-PR: link.
+Publicado en manaestudio.ar:
+- Nombre (rubro): link a la ficha · link a la nota (búsqueda: "…")
+Quedan para mañana: los que pasaron el tope de dos.
+Casi terminados: Nombre (falta subir el repo), ...
+Para revisar: lo que no se pudo confirmar, capturas descartadas, descartados que siguen publicados, avisos.
 ```
 
-## Correrla sola cada semana
+## Correrla sola todos los días
 
-Se puede programar como tarea en la app de Claude (por ejemplo, los domingos a la mañana) con el texto `/proyectos`.
-Conviene que sea una tarea local, en esta máquina: necesita el Chrome instalado para las capturas y las credenciales de
-git para leer el cerebro y subir la rama. Si una semana no corrió, la siguiente encuentra igual todo lo que falta,
-porque compara contra el archivo y no contra una fecha (`--dias N` sirve solo para mirar lo más reciente).
+Está programada en la app de Claude de Damsh como **«Publicar clientes terminados en la web de Maná»**, todos los días a
+la tarde. Es una tarea local porque necesita el Chrome instalado, el cerebro y las credenciales de git. Corre con la app
+abierta; si la PC estaba apagada, corre al abrirla. Nunca se pierde un cliente: compara contra el archivo, no contra una
+fecha. Ve los clientes de los dos socios, porque primero actualiza el cerebro.
+
+Para que un cliente salga solo alcanza con dos cosas: su repo subido a `Mana-Estudio`, y `repo:` y `demo:` completos en
+su ficha del cerebro. Para que **no** salga, `etapa: descartado` en el cerebro o su repo en `ignorar` (`proyectos.json`).

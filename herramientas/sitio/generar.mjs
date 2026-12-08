@@ -12,6 +12,7 @@
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { SITIO, CONTACTO, SERVICIOS, FAQ, wa } from './datos.mjs';
+import { leerNotas, revisarNotas, sinHtml } from './notas.mjs';
 import { PAGINAS } from './servicios.mjs';
 import {
   RAIZ, ORG, FLECHA, FLECHA_DIAG, esc, asset, versionar, nav, instagramCabecera, pieEnlaces, serviciosHome, faqHome, preguntas,
@@ -25,7 +26,14 @@ const proyecto = new Map(proyectos.map((p) => [p.slug, p]));
 const dos = (n) => String(n).padStart(2, '0');
 const fechaLarga = (iso) => new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
 const sinEsc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const sinHtml = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+// Las notas se leen y se revisan antes de escribir nada: si una de caso no pasa, el sitio queda como estaba.
+const entradas = await leerNotas();
+const problemas = revisarNotas(entradas, { proyecto, servicios: SERVICIOS.map((s) => `/servicios/${s.slug}/`) });
+if (problemas.length) {
+  console.error(`No se generó nada. Para corregir en las notas (herramientas/sitio/blog/):\n${problemas.map((x) => `  - ${x}`).join('\n')}`);
+  process.exit(1);
+}
 
 async function escribir(rel, html) {
   const f = path.join(RAIZ, rel);
@@ -215,26 +223,47 @@ ${cierre('¿No sabés cuál te conviene? Lo vemos juntos.', 'nose', 'Hola Maná,
 }));
 
 // ---------- Blog ----------
-const DIR_BLOG = path.join(RAIZ, 'herramientas', 'sitio', 'blog');
-const entradas = [];
-for (const f of (await readdir(DIR_BLOG)).filter((x) => x.endsWith('.html')).sort()) {
-  const crudo = (await readFile(path.join(DIR_BLOG, f), 'utf8')).replace(/\r\n/g, '\n');
-  const m = crudo.match(/^<!--\s*([\s\S]*?)\s*-->\n?/);
-  if (!m) throw new Error(`${f}: faltan los datos (JSON) en el comentario de arriba.`);
-  const e = JSON.parse(m[1]);
-  if (e.borrador) continue;
-  e.slug = f.replace(/\.html$/, '');
-  e.html = crudo.slice(m[0].length).trim();
-  e.ruta = `/blog/${e.slug}/`;
+const host = (u) => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u || ''; } };
+const movilDe = (p) => { const m = p.capturas && p.capturas.movil && p.capturas.movil[0]; return typeof m === 'string' ? m : m && m.src; };
+
+// Las capturas de una nota de caso, una por línea: {{home|epígrafe}}, {{celular|epígrafe}} y {{antes-despues|epígrafe}}.
+function captura(p, tipo, texto) {
+  const home = p.capturas && p.capturas.home;
+  const antes = p.antes && p.antes.home;
+  const img = (src, alt, w, h) => `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+  const pie = texto ? `<figcaption>${esc(texto)}</figcaption>` : '';
+  const zona = [p.rubro, p.lugar].filter(Boolean).join(', ');
+  const falta = (que) => { throw new Error(`La nota de ${p.nombre} usa {{${tipo}}} y el proyecto no tiene ${que}.`); };
+  if (tipo === 'home') return home ? `<figure class="bl-fig">${img(home, `Página de inicio de la web de ${p.nombre} (${zona})`, 1440, 900)}${pie}</figure>` : falta('captura de la home');
+  if (tipo === 'celular') return movilDe(p) ? `<figure class="bl-fig bl-fig--cel">${img(movilDe(p), `La web de ${p.nombre} en el celular`, 468, 1013)}${pie}</figure>` : falta('captura del celular');
+  if (tipo === 'antes-despues') return home && antes ? `<figure class="bl-fig bl-fig--dos"><div><span class="mono">Antes</span>${img(antes, `La web anterior de ${p.nombre}`, 1440, 900)}</div><div><span class="mono">Después</span>${img(home, `La web nueva de ${p.nombre} (${zona})`, 1440, 900)}</div>${pie}</figure>` : falta('captura del antes');
+  throw new Error(`La nota de ${p.nombre} usa {{${tipo}}}, que no existe (home, celular o antes-despues).`);
+}
+// Arriba de cada nota de caso: de quién es la web, a dónde ir a verla y, si es una propuesta, que no es el sitio oficial.
+const cajaCaso = (e, p) => `<aside class="bl-caso" aria-label="El proyecto">
+<dl><div><dt class="mono">Empresa</dt><dd>${esc(p.nombre)}</dd></div>${p.rubro ? `<div><dt class="mono">Rubro</dt><dd>${esc(p.rubro)}</dd></div>` : ''}${p.lugar ? `<div><dt class="mono">Dónde</dt><dd>${esc(p.lugar)}</dd></div>` : ''}</dl>
+<p class="bl-caso-l">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Recorrer la web</a>` : ''}<a href="/proyectos/${p.slug}/">Ver la ficha del proyecto</a></p>
+${e.contratado ? '' : `<p class="bl-caso-n">Es una propuesta de rediseño hecha por Maná. No es el sitio oficial de la empresa${p.antes && p.antes.url ? `, que está en ${esc(host(p.antes.url))}` : ''}.</p>`}
+</aside>`;
+
+for (const e of entradas) {
+  const p = e.proyecto && proyecto.get(e.proyecto);
+  if (p) {
+    e.caso = p;
+    e.imagen = e.imagen || (p.capturas && p.capturas.home);
+    e.html = `${cajaCaso(e, p)}\n${e.html.replace(/^\{\{([\w-]+)(?:\|([^}]*))?\}\}$/gm, (m, tipo, texto) => captura(p, tipo, (texto || '').trim()))}`;
+  }
   e.palabras = sinHtml(e.html).split(' ').length;
   e.minutos = Math.max(1, Math.round(e.palabras / 220));
   e.indice = [...e.html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((x) => [x[1], sinHtml(x[2])]);
-  entradas.push(e);
 }
-entradas.sort((a, b) => b.fecha.localeCompare(a.fecha));
+const guias = entradas.filter((e) => !e.caso);
+const casos = entradas.filter((e) => e.caso);
 
 for (const e of entradas) {
-  const otras = entradas.filter((o) => o !== e).slice(0, 3);
+  // Una guía y los casos del mismo rubro primero; después, los más nuevos.
+  const mismoRubro = (o) => (e.caso && o.caso && o.caso.rubro === e.caso.rubro ? 0 : 1);
+  const otras = [...guias.filter((o) => o !== e).slice(0, 1), ...casos.filter((o) => o !== e).sort((a, b) => mismoRubro(a) - mismoRubro(b)), ...guias.filter((o) => o !== e).slice(1)].slice(0, 3);
   const partes = e.indice.concat(e.faq ? [['preguntas-frecuentes', 'Preguntas frecuentes']] : []);
   const cuerpo = `
 <article class="wrap lg bl">
@@ -266,6 +295,7 @@ ${cierre(e.cta || 'Contanos tu proyecto y te mandamos la propuesta.', e.hablemos
       {
         '@type': 'BlogPosting', '@id': `${SITIO}${e.ruta}#nota`, headline: e.h1, description: e.descripcion, datePublished: e.fecha, dateModified: e.actualizado || e.fecha,
         author: ORG, publisher: ORG, inLanguage: 'es-AR', mainEntityOfPage: SITIO + e.ruta, image: SITIO + (e.imagen || '/assets/img/marca/compartir.jpg'), articleSection: e.tema, wordCount: e.palabras,
+        ...(e.caso ? { about: { '@type': 'Organization', name: e.caso.nombre }, mentions: { '@type': 'CreativeWork', name: `Web de ${e.caso.nombre}`, url: `${SITIO}/proyectos/${e.caso.slug}/`, creator: ORG } } : {}),
       },
       organizacion(), ...(e.faq ? [faqLd(e.faq)] : []), migasLd([['Maná', '/'], ['Blog', '/blog/'], [e.h1, e.ruta]]),
     ],
@@ -274,17 +304,17 @@ ${cierre(e.cta || 'Contanos tu proyecto y te mandamos la propuesta.', e.hablemos
 
 await escribir('blog/index.html', pagina({
   titulo: 'Blog: precios, SEO y consejos para tu web | Maná', ruta: '/blog/', actual: 'blog',
-  descripcion: 'Notas para decidir mejor antes de hacer o cambiar tu página web: precios en Argentina, qué pedir en un presupuesto y cómo aparecer en Google.',
+  descripcion: 'Notas para decidir mejor antes de hacer o cambiar tu página web: precios en Argentina, qué tiene que tener según tu rubro y webs explicadas por dentro.',
   extraHead: '<link rel="alternate" type="application/rss+xml" title="Blog de Maná" href="/blog/feed.xml">\n',
   cuerpo: `
 <section class="wrap rh sv-head">
 <div class="rh-top mono" data-g="fade">${migas([['Maná', '/'], ['Blog']])}<span>${entradas.length} ${entradas.length === 1 ? 'nota' : 'notas'}</span></div>
 <h1 class="d sv-title">${palabras('Antes de hacer tu web, leé esto')}</h1>
-<div class="rh-foot"><p class="rh-lead" data-g="fade">Precios, presupuestos y Google explicados por quienes hacen las webs. Con números, fechas y de dónde sale cada dato.</p></div>
+<div class="rh-foot"><p class="rh-lead" data-g="fade">Precios, presupuestos y Google explicados por quienes hacen las webs, y qué tiene que tener la tuya según tu rubro, con ejemplos que podés recorrer.</p></div>
 </section>
-<section class="wrap sv-index" aria-label="Notas">
-<ol>${entradas.map((e) => `<li data-m="reveal"><a href="${e.ruta}"><span class="mono">${esc(e.tema)}</span><span class="sv-index-t"><b class="d">${esc(e.h1)}</b><span>${esc(e.bajada)}</span><small class="mono"><time datetime="${e.fecha}">${fechaLarga(e.fecha)}</time> · ${e.minutos} min</small></span><span class="arrow">${FLECHA_DIAG}</span></a></li>`).join('')}</ol>
-</section>
+${[['Guías', guias], ['Webs por rubro, explicadas', casos]].filter(([, l]) => l.length).map(([t, l]) => `<section class="wrap sv-index bl-index" aria-label="${t}">
+${casos.length ? `<h2 class="d">${t}</h2>\n` : ''}<ol>${l.map((e) => `<li data-m="reveal"><a href="${e.ruta}"><span class="mono">${esc(e.tema)}</span><span class="sv-index-t"><b class="d">${esc(e.h1)}</b><span>${esc(e.bajada)}</span><small class="mono"><time datetime="${e.fecha}">${fechaLarga(e.fecha)}</time> · ${e.minutos} min</small></span><span class="arrow">${FLECHA_DIAG}</span></a></li>`).join('')}</ol>
+</section>`).join('\n')}
 ${cierre('¿Tenés una duda sobre tu web? Preguntanos.', 'nose', 'Hola Maná, tengo una duda sobre mi web.')}`,
   schema: [{ '@type': 'Blog', '@id': `${SITIO}/blog/#blog`, name: 'Blog de Maná', url: `${SITIO}/blog/`, publisher: ORG, inLanguage: 'es-AR', blogPost: entradas.map((e) => ({ '@type': 'BlogPosting', headline: e.h1, url: SITIO + e.ruta, datePublished: e.fecha })) }, organizacion(), migasLd([['Maná', '/'], ['Blog', '/blog/']])],
 }));
