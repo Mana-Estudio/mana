@@ -1,0 +1,8 @@
+# Maná — buscadores e inteligencias artificiales son bienvenidos.
+# Un resumen del estudio para modelos de lenguaje: https://www.manaestudio.ar/llms.txt
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://www.manaestudio.ar/sitemap.xml

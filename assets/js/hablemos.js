@@ -10,7 +10,7 @@
   const RADAR = 'https://radar-panel-sandy.vercel.app';
   const DRAFT_KEY = 'mana:hablemos';
   const DRAFT_MAX_MS = 14 * 24 * 3600 * 1000;
-  const PRIVACIDAD = '2026-10-14'; // the version of /legal/privacidad/ the box accepts: a new version goes here too
+  const PRIVACIDAD = '2026-12-08'; // the version of /legal/privacidad/ the box accepts: a new version goes here too
   const root = document.querySelector('[data-mana-root]') || document.body;
   const mq = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
   const reduced = mq('(prefers-reduced-motion: reduce)');
@@ -121,6 +121,7 @@
   let started = 0;     // first time the form was opened (sent along: bots fill it in no time)
   let fromReview = false;
   let sent = false;
+  let manual = false;  // Radar didn't take it: the last step is sending the same inquiry by WhatsApp or email
   let isOpen = false;
   let busy = false;
   let acepta = false;  // the privacy box: never kept in the draft, it's ticked again before each send
@@ -378,8 +379,8 @@
           : 'Leí la <a href="/legal/privacidad/" target="_blank" rel="noopener">Política de privacidad</a> y acepto que Maná use estos datos para responder mi consulta, incluido guardarlos en servidores de Brasil.'}</span>
         ${err('acepta')}
       </label>
-      <p class="hb-legal" data-a>${EN ? 'Data controller: [Nombre y apellido o razón social] (Maná), [Domicilio legal]. Anything marked optional can be left blank; we need the rest to reply to you. You can ask us to see, correct or delete your data at any time at [email de contacto]. Access is free of charge at intervals of no less than six months (art. 14, para. 3, Argentine Law 25,326).'
-        : 'Responsable: [Nombre y apellido o razón social] (Maná), [Domicilio legal]. Lo marcado como opcional podés dejarlo vacío; el resto lo necesitamos para responderte. Podés pedirnos ver, corregir o borrar tus datos cuando quieras en [email de contacto]. El acceso es gratuito a intervalos no inferiores a seis meses (art. 14, inc. 3, Ley 25.326).'}</p>
+      <p class="hb-legal" data-a>${EN ? 'Data controller: Santiago and Damián (Maná, web development studio, Argentina). Anything marked optional can be left blank; we need the rest to reply to you. You can ask us to see, correct or delete your data at any time at info@manaestudio.ar. Access is free of charge at intervals of no less than six months (art. 14, para. 3, Argentine Law 25,326).'
+        : 'Responsable: Santiago y Damián (Maná, estudio de desarrollo web, Argentina). Lo marcado como opcional podés dejarlo vacío; el resto lo necesitamos para responderte. Podés pedirnos ver, corregir o borrar tus datos cuando quieras en info@manaestudio.ar. El acceso es gratuito a intervalos no inferiores a seis meses (art. 14, inc. 3, Ley 25.326).'}</p>
       <p class="hb-legal" data-a>LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
       <div class="hb-send-error" data-send-error role="alert" hidden></div>`;
   }
@@ -403,6 +404,50 @@
         <div class="hb-done-actions" data-a>
           ${here ? '' : `<a class="btn hb-next" href="${designs.href}"><span class="hb-next-t">${esc(designs.t)}</span><span class="bi">${ICON.next}</span></a>`}
           <button type="button" class="hb-ghost" data-hb-close>${L('Cerrar', 'Close')}</button>
+        </div>
+      </div>`;
+  }
+
+  // The whole inquiry as a message: what Radar would have stored, written for a chat.
+  const CT = window.ManaContacto;
+  function asText() {
+    const line = (k, v) => (v ? `${k}: ${v}` : '');
+    const web = S.proyecto === 'rediseno' || S.tiene_web === true ? S.web.trim() : '';
+    const tel = S.telefono.trim();
+    return [
+      L('Hola Maná, quiero cotizar una web.', 'Hi Maná, I’d like a quote for a website.'), '',
+      line(L('Proyecto', 'Project'), label(PROYECTOS, S.proyecto)),
+      line(L('Empresa', 'Company'), S.empresa.trim()),
+      line(L('Rubro', 'Industry'), rubroName()),
+      line(L('Dónde', 'Where'), [S.ciudad.trim(), paisName()].filter(Boolean).join(', ')),
+      line(L('Web actual', 'Current website'), web),
+      line(L('Objetivo', 'Goal'), label(OBJETIVOS, S.objetivo)),
+      line(L('Que tenga', 'Features'), S.funciones.map((f) => label(FUNCIONES, f)).join(', ')),
+      line(L('Presupuesto', 'Budget'), S.presupuesto === 'charlar' ? L('Prefiero charlarlo', 'I’d rather talk it over') : label(PRESUPUESTOS, S.presupuesto)),
+      line(L('Plazo', 'Timing'), label(PLAZOS, S.plazo)),
+      line(L('Ya tengo', 'I already have'), S.contenido.map((c) => label(CONTENIDOS, c)).join(', ')),
+      line(L('Nombre', 'Name'), S.nombre.trim()),
+      line(L('Prefiero', 'Preferred'), label(PREFERENCIAS, S.preferencia)),
+      line(L('Teléfono', 'Phone'), tel ? `${tel.startsWith('+') ? '' : `${prefix()} `}${tel}` : ''),
+      line('Email', S.email.trim()),
+      line(L('Mensaje', 'Message'), S.mensaje.trim()),
+      ctx.plantilla ? line(L('Diseño que miraba', 'Design I was viewing'), ctx.plantilla) : '',
+    ].filter((x, i) => x || i === 1).join('\n');
+  }
+
+  function viewManual() {
+    const mailFirst = S.preferencia === 'email';
+    const text = asText();
+    const wa = `<a class="btn hb-next" target="_blank" rel="noopener" href="${esc(CT.wa(text))}"><span class="hb-next-t">${L('Enviar por WhatsApp', 'Send on WhatsApp')}</span><span class="bi">${ICON.send}</span></a>`;
+    const mailHref = esc(CT.mail(L(`Cotización web: ${S.empresa.trim() || S.nombre.trim()}`, `Website quote: ${S.empresa.trim() || S.nombre.trim()}`), text));
+    const mail = `<a class="btn hb-next" href="${mailHref}"><span class="hb-next-t">${L('Enviar por email', 'Send by email')}</span><span class="bi">${ICON.send}</span></a>`;
+    return `<div class="hb-done hb-manual">
+        <h2 class="hb-title d" id="hb-title">${words(L(`Falta un toque${firstName() ? `, ${esc(firstName())}` : ''}`, `One tap left${firstName() ? `, ${esc(firstName())}` : ''}`))}</h2>
+        <p class="hb-sub" data-a>${L('Tu consulta ya está escrita. Mandala y te respondemos en menos de 24 horas hábiles.', 'Your inquiry is already written. Send it and we’ll reply within one business day.')}</p>
+        <pre class="hb-msg" data-a tabindex="0">${esc(text)}</pre>
+        <div class="hb-done-actions" data-a>
+          ${mailFirst ? mail : wa}
+          ${mailFirst ? `<a class="hb-ghost" target="_blank" rel="noopener" href="${esc(CT.wa(text))}">${L('O por WhatsApp', 'Or on WhatsApp')}</a>` : `<a class="hb-ghost" href="${mailHref}">${L('O por email', 'Or by email')}</a>`}
         </div>
       </div>`;
   }
@@ -470,7 +515,7 @@
     const count = Math.min(step, STEPS.length);
     el.querySelector('.hb-rail').style.setProperty('--rail', sent ? 1 : Math.min(step, STEPS.length - 1) / (STEPS.length - 1));
     bar.style.setProperty('--prog', sent ? 1 : step >= REVIEW ? 1 : (count + (isDone(step) ? 0.6 : 0.15)) / STEPS.length);
-    counter.textContent = sent ? L('¡Enviado!', 'Sent!') : step >= REVIEW ? L('Resumen', 'Summary') : `${String(step + 1).padStart(2, '0')} / ${String(STEPS.length).padStart(2, '0')}`;
+    counter.textContent = sent ? (manual ? L('Último paso', 'Last step') : L('¡Enviado!', 'Sent!')) : step >= REVIEW ? L('Resumen', 'Summary') : `${String(step + 1).padStart(2, '0')} / ${String(STEPS.length).padStart(2, '0')}`;
     backBtn.classList.toggle('is-hidden', step === 0 || sent);
     el.querySelector('.hb-foot').hidden = sent;
     const text = step === REVIEW ? L('Enviar consulta', 'Send inquiry') : fromReview ? L('Volver al resumen', 'Back to summary') : step === STEPS.length - 1 ? L('Revisar', 'Review') : L('Seguir', 'Continue');
@@ -513,7 +558,7 @@
   async function render(dir, first) {
     const view = document.createElement('div');
     view.className = 'hb-view';
-    view.innerHTML = sent ? viewDone() : VIEWS[step]();
+    view.innerHTML = sent ? (manual ? viewManual() : viewDone()) : VIEWS[step]();
     const old = stage.firstElementChild;
     if (old && !first) {
       await settle(anim(old, [{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: `translateX(${-36 * dir}px)`, filter: 'blur(6px)' }], { duration: 240, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }));
@@ -528,7 +573,7 @@
       view.querySelectorAll('.hb-w > span').forEach((w, i) => anim(w, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 900, delay: 60 + i * 55, fill: 'backwards' }));
       view.querySelectorAll('[data-a]').forEach((a, i) => anim(a, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 120 + Math.min(i, 10) * 45, fill: 'backwards' }));
     }
-    if (sent) celebrate(view);
+    if (sent && !manual) celebrate(view);
   }
 
   function focusStep() {
@@ -608,19 +653,26 @@
       privacidad: { acepta: true, version: PRIVACIDAD },
     };
     const ctrl = window.AbortController ? new AbortController() : null;
-    const timer = setTimeout(() => ctrl && ctrl.abort(), 20000);
+    const timer = setTimeout(() => ctrl && ctrl.abort(), 9000);
     try {
       const r = await fetch(`${RADAR}/api/referidos`, {
         method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined,
       });
       const data = await r.json().catch(() => ({}));
-      if (!r.ok || !data.ok) throw new Error(EN ? 'We couldn’t send your inquiry. Please try again in a moment.' : data.error || 'No pudimos enviar tu consulta. Probá de nuevo en un momento.');
+      // 400 is something to fix in the form; anything else (403, 5xx) is ours and goes to WhatsApp or email.
+      if (!r.ok || !data.ok) throw Object.assign(new Error(EN ? 'We couldn’t send your inquiry. Please try again in a moment.' : data.error || 'No pudimos enviar tu consulta. Probá de nuevo en un momento.'), { form: r.status === 400 });
       sent = true;
       clearDraft();
       busy = false;
       await render(1);
     } catch (e) {
       busy = false;
+      if (!e.form && CT) {
+        sent = true;
+        manual = true;
+        await render(1);
+        return;
+      }
       const msg = e.name === 'AbortError' ? L('Está tardando demasiado. Probá de nuevo en un momento.', 'It’s taking too long. Please try again in a moment.')
         : e instanceof TypeError ? L('No pudimos conectarnos. Revisá tu conexión y probá de nuevo: tu consulta sigue guardada acá.', 'We couldn’t connect. Check your connection and try again: your inquiry is still here.') : e.message;
       if (errBox) {
@@ -906,7 +958,7 @@
     if (isOpen) return;
     build();
     ctx = context();
-    if (sent) { sent = false; S = blank(); step = 0; reached = 0; started = 0; acepta = false; }
+    if (sent) { sent = false; manual = false; S = blank(); step = 0; reached = 0; started = 0; acepta = false; }
     const d = !S.proyecto && !started ? loadDraft() : null;
     if (d) { S = Object.assign(blank(), d.S); step = Math.min(d.step || 0, REVIEW); reached = d.reached || step; started = d.started || 0; }
     if (!S.rubro.clave && !S.rubro.texto && ctx.rubro) S.rubro = { clave: ctx.rubro, texto: '' };

@@ -1,0 +1,100 @@
+# Maná
+
+> Maná es un estudio de diseño y desarrollo web de Argentina, formado por Santiago y Damián. Hace webs para empresas, rediseños, landing pages, tiendas online y plataformas a medida. Trabaja a distancia con empresas de Argentina, España y otros países, en español e inglés.
+
+## Contacto
+
+- WhatsApp: +54 9 11 3661-6533 (https://wa.me/5491136616533)
+- Email: info@manaestudio.ar
+- Instagram: @manaestudio.ar (https://www.instagram.com/manaestudio.ar/)
+- Pedir cotización (formulario de 5 pasos): https://www.manaestudio.ar/#hablemos
+- Horario: lunes a viernes de 9 a 18 h de Argentina. Respuesta en menos de 24 horas hábiles.
+
+## Cómo trabaja
+
+- Cada trabajo se acuerda en una propuesta por escrito con alcance, precio, plazo y condiciones. No hay precios fijos publicados.
+- La web se arma en una dirección de prueba y se publica cuando el cliente la aprueba.
+- El dominio se registra siempre a nombre del cliente.
+- Dos modalidades: pago único con transferencia del código, o desarrollo más abono mensual con hosting, cambios y soporte.
+- Tecnologías habituales: Astro, Next.js, React y Supabase. Cobros con Mercado Pago.
+
+## Servicios
+
+- [Diseño web a medida](https://www.manaestudio.ar/servicios/diseno-web/): Tu web de empresa desde cero: estructura, textos, diseño y código propios, con las consultas directo a tu WhatsApp.
+- [Rediseño web](https://www.manaestudio.ar/servicios/rediseno-web/): Tomamos la web que ya tenés, te mostramos qué le falta y la dejamos rápida, clara y lista para que te escriban.
+- [Landing page](https://www.manaestudio.ar/servicios/landing-page/): Una sola página para vender un servicio o un producto, pensada para el tráfico de Instagram y de Google Ads.
+- [Tienda online](https://www.manaestudio.ar/servicios/tienda-online/): Catálogo, carrito y cobro con Mercado Pago. Sobre Tiendanube o Shopify, o programada a medida si tu producto lo pide.
+- [Plataforma a medida](https://www.manaestudio.ar/servicios/plataformas-a-medida/): Portal de clientes, turnos, cotizadores o un panel interno: el sistema que hoy resolvés con planillas y mensajes.
+
+## Preguntas frecuentes
+
+### ¿Cuánto sale una página web?
+
+Depende de cuántas páginas tiene, qué funciones lleva (turnos, catálogo, pagos) y si los textos y las fotos ya están. Contanos tu proyecto y te mandamos una propuesta por escrito con el alcance, el precio y el plazo.
+
+### ¿Cuánto tardan en responder?
+
+Menos de 24 horas hábiles, de lunes a viernes de 9 a 18 h de Argentina. Te contesta Santiago o Damián, que son quienes después hacen tu web.
+
+### ¿Veo la web antes de que se publique?
+
+Sí. La armamos en una dirección de prueba que podés abrir desde tu celular. Ahí pedís los cambios, y recién se publica en tu dominio cuando la aprobás.
+
+### ¿El dominio y la web quedan a mi nombre?
+
+El dominio se registra siempre a tu nombre. Si elegís pago único, te transferimos también el código y la web queda en tu cuenta. Si elegís abono mensual, la alojamos y la mantenemos nosotros.
+
+### ¿Qué pasa después de publicarla?
+
+Hay dos formas. Con abono mensual, los cambios y el soporte están incluidos. Sin abono, cada cambio se pide y se cotiza aparte. Lo dejamos por escrito en la propuesta.
+
+### ¿Trabajan con empresas de otras ciudades o países?
+
+Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada, con empresas de Argentina, España y otros países.
+
+## Blog
+
+- [Cuánto cuesta una página web en Argentina en 2026](https://www.manaestudio.ar/blog/cuanto-cuesta-una-pagina-web-en-argentina/): Precios de landing, web de empresa y tienda online en Argentina, qué cambia el presupuesto, los gastos de cada año y qué preguntar antes de pagar una seña.
+
+## Proyectos
+
+- [OYRSA](https://www.manaestudio.ar/proyectos/oyrsa/): Web corporativa, Construcción. Web para una constructora llave en mano con sedes en Salamanca, Madrid y Tenerife: las obras con ficha y filtros, un sector por página y un presupuesto según el tipo de obra.
+- [Geneo](https://www.manaestudio.ar/proyectos/geneo/): Web corporativa, Construcción. Web para una constructora de Madrid que trabaja a precio cerrado: obra nueva, rehabilitación y obra pública, con las obras institucionales al frente.
+- [Edhinor](https://www.manaestudio.ar/proyectos/edhinor/): Web corporativa, Construcción. Web para una constructora de Madrid especializada en patrimonio y obra pública, con más de cincuenta obras que por fin tienen su propio listado.
+- [Industrias Marquino](https://www.manaestudio.ar/proyectos/industrias-marquino/): Web corporativa, Construcción. Web para una carpintería metálica familiar desde 1960: cerramiento de áticos, terrazas y ventanas de aluminio, con sus reseñas a la vista y una página por servicio.
+- [Luxor Espacios](https://www.manaestudio.ar/proyectos/luxor-espacios/): Web corporativa, Construcción. Web para una constructora de rehabilitación de edificios en Madrid: SATE, fachadas y cubiertas para comunidades de propietarios, con las obras y las subvenciones al frente.
+- [Aroca Arquitectos](https://www.manaestudio.ar/proyectos/aroca-arquitectos/): Web corporativa, Arquitectura. Web para un estudio de arquitectura y estructuras de Madrid desde 1965: rehabilitación, patología y comunidades de propietarios, con obras que por fin cuentan lo que hicieron.
+- [BAB Arquitectos](https://www.manaestudio.ar/proyectos/bab-arquitectos/): Web corporativa, Arquitectura. Web para un estudio de arquitectura de Madrid desde 1975: vivienda colectiva, restauración de patrimonio y equipamientos, con una ficha técnica por proyecto y una propuesta por pasos.
+- [AGC Arquitectos](https://www.manaestudio.ar/proyectos/agc-arquitectos/): Web corporativa, Arquitectura. Web para un estudio de arquitectura con constructora propia en Madrid y Ávila: vivienda, reformas, licencias e ITE, con presupuesto por pasos y fichas de obra completas.
+- [Gorka Villanueva Arquitecto](https://www.manaestudio.ar/proyectos/gorka-villanueva/): Web corporativa, Arquitectura. Web para un arquitecto de Madrid especializado en licencias de actividad: el que va a abrir un local entiende el trámite, ve proyectos reales y pregunta en un toque.
+- [Lafuente Silva Arquitectos](https://www.manaestudio.ar/proyectos/lafuente-silva/): Web corporativa, Arquitectura. Web para un estudio de arquitectura contemporánea con tres sedes: casas que parten del lugar y la luz, concursos ganados y un estudio de render, en un tono cálido y editorial.
+- [Aurianova Arquitectos](https://www.manaestudio.ar/proyectos/aurianova/): Web corporativa, Arquitectura. Web para un estudio de arquitectura de Madrid y Guadalajara que trabaja para promotoras, fondos y ayuntamientos: vivienda colectiva, rehabilitación y urbanismo, con datos en cada obra.
+- [Perfecta Energía](https://www.manaestudio.ar/proyectos/perfecta-energia/): Web + calculadora, Energía solar. Web para una instaladora de placas solares en toda España, con un estimador que devuelve una cifra de ahorro de verdad y las instalaciones reales a la vista.
+- [Madrid Solar kWp](https://www.manaestudio.ar/proyectos/madrid-solar-kwp/): Web + calculadora, Energía solar. Web para una instaladora de placas solares en la Comunidad de Madrid, con el estimador de ahorro como pieza central y la instalación real como protagonista.
+- [ODF Energía](https://www.manaestudio.ar/proyectos/odf-energia/): Web corporativa, Energía. Web para una comercializadora de electricidad y gas para empresas: un camino por tipo de cliente, casos de éxito con ficha y un estudio de factura.
+- [Škoda Motor Pacífico](https://www.manaestudio.ar/proyectos/skoda-motor-pacifico/): Web + stock, Automoción. Web para un concesionario oficial Škoda con doce sedes: el stock de ocasión con una ficha que vende, la tasación del coche propio y miles de reseñas a la vista.
+- [Fanz](https://www.manaestudio.ar/proyectos/fanz/): Web de producto, Software. Web para una ticketera marca blanca para teatros, festivales y productoras: cifras que coinciden en todos lados, SEO técnico en regla y la empresa detrás a la vista.
+- [Clínica Dental Puerta de Toledo](https://www.manaestudio.ar/proyectos/clinica-puerta-de-toledo/): Web + reservas, Odontología. Web para una clínica dental del centro de Madrid con 660 opiniones de 5 estrellas: las reseñas al frente, una página por tratamiento y la cita por pasos.
+- [NAN Arquitectos](https://www.manaestudio.ar/proyectos/nan-arquitectos/): Rediseño de web, Arquitectura. Web nueva para un estudio de arquitectura e interiorismo de Pontevedra: la obra a pantalla completa, fichas editoriales y un sitio sin nada que hackear.
+- [INIZIO](https://www.manaestudio.ar/proyectos/inizio/): Rediseño de web, Arquitectura. Web nueva para un estudio de arquitectura que hace casas unifamiliares a medida en Madrid oeste, con un listado de proyectos que se abre en su ficha sin cortes.
+- [2M Arquitectos](https://www.manaestudio.ar/proyectos/2m-arquitectos/): Web corporativa, Arquitectura. Web para un estudio de arquitectos, aparejadores e ingenieros que diseña y dirige viviendas unifamiliares, promociones y edificios, con un presupuesto que se calcula en un minuto.
+- [Ribbly](https://www.manaestudio.ar/proyectos/ribbly/): Plataforma + Ecommerce, Regalos digitales. Regalos digitales interactivos: quien regala arma una Ribbly con fotos, su canción, dedicatoria y juegos, y quien la recibe la abre en el celular con un link.
+- [Bramanti Arquitectos](https://www.manaestudio.ar/proyectos/bramanti-arquitectos/): Web corporativa, Arquitectura. La web nueva de un estudio de reformas y obra nueva en Madrid: todo el contenido de su WordPress migrado, con las mismas direcciones, un formulario propio con WhatsApp y versión en inglés.
+- [Florencia Passini](https://www.manaestudio.ar/proyectos/florencia-passini/): Portfolio, Arte. El portfolio de una pintora: las obras al frente, cada una con su ficha, y las consultas por una obra disponible o un encargo, directo a WhatsApp.
+- [Polackio](https://www.manaestudio.ar/proyectos/polackio/): Portfolio, Impresión 3D. Portfolio y captación de clientes para figuras de colección impresas en resina y pintadas a mano: las figuras se pintan solas al pasar el mouse, y el cotizador da el precio en vivo.
+- [Madehome](https://www.manaestudio.ar/proyectos/madehome/): Web corporativa, Arquitectura. Web para un estudio que hace casas modulares y de obra, llave en mano y a precio cerrado, con un presupuesto que se calcula en dos minutos.
+- [Aldara](https://www.manaestudio.ar/proyectos/aldara/): Web corporativa, Construcción. Web para una constructora de edificios: obras por sector, obras terminadas, el método de trabajo y un presupuesto de obra.
+- [Clínica Odontal](https://www.manaestudio.ar/proyectos/clinica-odontal/): Web corporativa, Odontología. Web para una clínica dental de toda la vida en el centro de Madrid: tratamientos, la primera visita paso a paso y qué hacer ante una urgencia.
+- [Solaro](https://www.manaestudio.ar/proyectos/solaro/): Web corporativa, Energía solar. Web para una instaladora de placas solares y aerotermia, con una calculadora de cuánto se ahorra con placas en el tejado.
+- [Inmobiliarias Encuentro](https://www.manaestudio.ar/proyectos/inmobiliarias-encuentro/): Web + buscador, Inmobiliaria. Web para una red de inmobiliarias de barrio: buscador de pisos en venta y en alquiler, las oficinas de la red y una valoración gratis.
+- [Jarmauto](https://www.manaestudio.ar/proyectos/jarmauto/): Web + stock, Automoción. Web para un concesionario oficial: el stock de coches nuevos y de ocasión, la tasación del coche propio y la compra en cuatro pasos.
+- [A.C. Logística](https://www.manaestudio.ar/proyectos/ac-logistica/): Web corporativa, Logística. Web para un transitario: servicios por tipo de carga, certificados que respaldan cada envío y herramientas gratis para importar y exportar.
+- [Los 33](https://www.manaestudio.ar/proyectos/los-33/): Web + reservas, Gastronomía. Web para una parrilla uruguaya: la carta, los platos más nombrados y un aviso de cuándo se abren las reservas de cada fecha.
+- [FitCore](https://www.manaestudio.ar/proyectos/fitcore/): Plataforma, Gestión de gimnasios. Sistema para gimnasios de musculación: socios, membresías, cobranzas, asistencias y un portal para que cada cliente gestione lo suyo.
+- [Mesa-Autónoma](https://www.manaestudio.ar/proyectos/mesa-autonoma/): Sistema POS & KDS, Gastronomía. Punto de venta y pantalla de cocina para restaurantes con mesas autónomas: pedidos desde la mesa, cocina en tiempo real y funcionamiento sin internet.
+
+## Opcional
+
+- [Todos los proyectos](https://www.manaestudio.ar/proyectos/)
+- [Rubros](https://www.manaestudio.ar/rubros/)
+- [English version](https://www.manaestudio.ar/en/)

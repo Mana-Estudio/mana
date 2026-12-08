@@ -5,10 +5,13 @@
 // i18n/en.json, links to the site's pages get the /en prefix, and the ES/EN switch flips. Whatever has no translation
 // stays in Spanish and is listed at the end (exit code 1), so a new text doesn't slip by. The same text can read
 // differently further down a page: "Webs#2" is the second "Webs" of the page ("Webs nuevas. Webs mejores.").
-// The legal pages (/legal/) stay in Spanish only: the English pages link to them.
+// The legal pages (/legal/), the services (/servicios/) and the blog (/blog/) stay in Spanish only.
+// What sits between <!-- marco:x --> marks (menu, footer, services, questions, contact, search data) comes in English
+// from herramientas/sitio/marco.mjs, and what sits between <!-- solo-es --> marks is left out.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nav, instagramCabecera, pieEnlaces, serviciosHome, faqHome, ldHome, instagramHome, contactoHome, compartir, marcar } from '../herramientas/sitio/marco.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = ['index.html', 'rubros/index.html', 'rubros/rubro.html'];
@@ -42,8 +45,11 @@ function tr(raw, where) {
 }
 
 // /rubros/x → /en/rubros/x; assets, legal pages, in-page anchors and other sites stay as they are.
+const WA_ES = encodeURIComponent('Hola Maná, quiero cotizar una web.');
+const WA_EN = encodeURIComponent('Hi Maná, I’d like a quote for a website.');
 function link(href) {
-  if (!href.startsWith('/') || href.startsWith('//') || /^\/(assets|legal)\//.test(href) || href.startsWith('/favicon')) return href;
+  if (href.startsWith('https://wa.me/')) return href.replace(WA_ES, WA_EN);
+  if (!href.startsWith('/') || href.startsWith('//') || /^\/(assets|legal|servicios|blog|nanarquitectura)\//.test(href) || href.startsWith('/favicon')) return href;
   return `/en${href === '/' ? '/' : href}`;
 }
 
@@ -91,13 +97,30 @@ const ARCO = /(<!-- proyectos:arco -->)([\s\S]*?)(<!-- \/proyectos:arco -->)/;
 const ARCO_HOLD = '<!--arco-->';
 
 const NOTE = (src) => `<!-- Generado desde /${src} con scripts/traducir.mjs: no editar a mano. Cambiá la página en español o i18n/en.json y volvé a correrlo. -->`;
+// The shared blocks, in English. `actual` marks the page in the menu.
+const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const MARCO = ['nav', 'ig', 'pie', 'servicios', 'faq', 'ld', 'igposts', 'contacto', 'compartir'];
+function shared(html, src) {
+  const en = true;
+  return marcar(html, {
+    nav: nav({ en, actual: src === 'index.html' ? 'home' : 'rubros' }),
+    ig: instagramCabecera(en), pie: pieEnlaces({ en }), servicios: serviciosHome({ en }), faq: faqHome({ en }), ld: ldHome({ en }),
+    igposts: instagramHome({ en }), contacto: contactoHome({ en }),
+    compartir: compartir({
+      ruta: `/${src.replace(/index\.html$/, '')}`, en, ingles: true,
+      titulo: unesc(html.match(/<title>([^<]*)<\/title>/)[1]), descripcion: unesc(html.match(/<meta name="description" content="([^"]*)"/)[1]),
+    }),
+  });
+}
+
 const HOLD = '<!--lang-sw-->'; // where the language switch waits while the rest is translated
 
 for (const src of PAGES) {
   seen = new Map();
   const input = fs.readFileSync(path.join(ROOT, src), 'utf8');
   const crlf = input.includes('\r\n');
-  let html = flipSwitch(input.replace(/\r\n/g, '\n'));
+  let html = flipSwitch(input.replace(/\r\n/g, '\n').replace(/<!-- solo-es -->[\s\S]*?<!-- \/solo-es -->\n?/g, ''));
+  html = marcar(html, Object.fromEntries(MARCO.map((k) => [k, ''])));
   const box = (html.match(/<div class="lang-sw[\s\S]*?<\/div>/) || [''])[0];
   const out = path.join(ROOT, 'en', src);
   const arco = html.match(ARCO);
@@ -110,6 +133,7 @@ for (const src of PAGES) {
   html = translate(box ? html.replace(box, HOLD) : html, src);
   if (box) html = html.replace(HOLD, box);
   if (arco) html = html.replace(ARCO_HOLD, () => arco.keep);
+  html = shared(html, src);
   html = html.replace(/^<!DOCTYPE html>\n/i, (m) => `${m}${NOTE(src)}\n`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, crlf ? html.replace(/\n/g, '\r\n') : html);

@@ -61,6 +61,8 @@
     // A choice the visitor made: it wins over their country from now on (a year).
     document.cookie = 'mana_lang=' + to + '; path=/; max-age=31536000; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
     e.preventDefault();
+    // Services and blog are in Spanish only: there the switch goes to the address it has (/en/).
+    if (a.hasAttribute('data-lang-fija')) { location.href = a.getAttribute('href'); return; }
     location.href = otherPath(location.pathname) + location.search + location.hash;
   });
 

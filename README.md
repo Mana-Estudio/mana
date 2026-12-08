@@ -13,10 +13,47 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 - `assets/js/hero.js` — el hero y el carrusel en arco de "Qué hacemos" (abajo)
 - `assets/img/proyectos/` — imágenes reales de los proyectos: sueltas, las elegidas a mano (la figura y el logo de
   Polackio, las capturas de Ribbly); en `<slug>/`, las capturas de cada ficha
+- `servicios/`, `blog/`, `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` — generados por `herramientas/sitio/` (abajo)
+- `assets/js/contacto.js` — WhatsApp, Instagram y email de Maná, el botón flotante y el menú del celular (abajo)
 - `assets/js/hablemos.js` — el formulario de contacto "Hablemos" (abajo)
 - `assets/js/micro.js` — microinteracciones (abajo)
 - `legal/` — aviso legal, privacidad, cookies y botón de arrepentimiento; `assets/js/legal.js` — el aviso de cookies (abajo)
 - `assets/js/catalogo.js`, `rubros.js`, `rubro.js`, `vitrina.js`, `mockup.js` — los rubros (abajo)
+
+## Regenerar todo
+
+```bash
+node herramientas/generar.mjs
+```
+
+Corre, en orden, `herramientas/sitio/generar.mjs`, `scripts/traducir.mjs` y `herramientas/proyectos/generar.mjs`. Hace falta
+después de tocar una página en español, un texto, un CSS o un JS (los assets llevan `?v=<huella>`). No necesita instalar nada.
+
+## Servicios, blog, buscadores e IAs (`herramientas/sitio/`)
+
+| Archivo | Qué tiene |
+| --- | --- |
+| `datos.mjs` | Dirección del sitio, WhatsApp, email, Instagram, los cinco servicios, las preguntas de la home y los posteos que se muestran |
+| `servicios.mjs` | El contenido de cada página de `/servicios/<slug>/` |
+| `blog/<slug>.html` | Una nota: arriba, un comentario con sus datos en JSON; abajo, el HTML |
+| `marco.mjs` | Lo que se repite en todas las páginas: menú, pie, tarjeta para compartir y datos de schema.org |
+| `generar.mjs` | Arma `/servicios/`, `/blog/`, `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` y el RSS, y pone al día las páginas a mano |
+| `imagenes.mjs` | La imagen para compartir, el logo, los íconos y los posteos de la home (`assets/img/marca/`) |
+
+- **Una nota nueva:** copiar `blog/cuanto-cuesta-una-pagina-web-en-argentina.html` con otro nombre (es la dirección),
+  cambiar los datos y el texto y regenerar. El índice sale de los `<h2 id="…">`. Con `"borrador": true` no se publica. Si
+  se actualiza una nota, cambiar también `actualizado`.
+- **En las páginas a mano** (`index.html`, `rubros/`, `legal/`), lo que está entre `<!-- marco:x -->` y `<!-- /marco:x -->`
+  lo escribe el generador. Lo que está entre `<!-- solo-es -->` no pasa a inglés.
+- Servicios y blog están solo en español: ahí el botón EN lleva a `/en/`.
+- La dirección oficial es `https://www.manaestudio.ar` (`SITIO` en `datos.mjs`): de ahí salen canonical, hreflang y sitemap.
+
+## Contacto
+
+`contacto.js` va en todas las páginas, antes de `hablemos.js` y de `micro.js`. Arma el botón flotante (WhatsApp, mensaje
+directo de Instagram y cotización) y el menú del celular. El mensaje de WhatsApp dice qué estaba mirando la persona
+(`data-wa` en el `<body>` lo cambia). El número, el email y el Instagram están en `contacto.js`, en `datos.mjs` y escritos
+en `index.html`, `legal/` y `hablemos.js`: si cambia uno, buscarlo en todo el repo.
 
 ## El hero y "Qué hacemos"
 
@@ -83,7 +120,7 @@ su ficha de `/proyectos/`. La skill `/proyectos` suma un rubro cuando entra la p
 ## Inglés
 
 El sitio está en español (`/`) y en inglés (`/en/`): `/en/`, `/en/rubros/`, `/en/rubros/<rubro>`, `/en/proyectos/` y cada
-ficha. Las páginas legales quedan solo en español (las de inglés enlazan a esas).
+ficha. Las páginas legales, los servicios y el blog están solo en español.
 
 - **Las páginas en español son la fuente.** `en/` se genera: después de tocar `index.html`, `rubros/index.html` o
   `rubros/rubro.html`, correr `node scripts/traducir.mjs`. Traduce con `i18n/en.json` (texto en español → inglés) y avisa
@@ -97,8 +134,8 @@ ficha. Las páginas legales quedan solo en español (las de inglés enlazan a es
   categoría nueva en Radar sale en español hasta que se agrega ahí.
 - **Según desde dónde te conectes.** `middleware.js` (Vercel) manda a `/en/…` a quien entra a una página en español desde
   fuera de los países de habla hispana (`x-vercel-ip-country`). No lo hace si ya eligió idioma con el botón ES/EN (cookie
-  `mana_lang`, un año), si el link es para un cliente (`?para=`), si es un buscador o una vista previa de link, o si no se
-  sabe el país. Una dirección `/en/` nunca vuelve a español.
+  `mana_lang`, un año), si el link es para un cliente (`?para=`), si es un buscador, un asistente de IA o una vista previa
+  de link, o si no se sabe el país. Una dirección `/en/` nunca vuelve a español.
 - En inglés, los diseños de ejemplo usan un negocio de EE. UU. (`pais=US`) si el link no dice otro país, y el formulario
   arranca con EE. UU. como país. Los diseños de Radar en sí siguen en su idioma (en general, español).
 
@@ -122,7 +159,7 @@ una plantilla nueva aparece al minuto, en su rubro, y un rubro aparece apenas ti
 
 ### El link para un cliente
 
-`https://mana-sigma-sandy.vercel.app/rubros/<rubro>` con, si se quiere:
+`https://www.manaestudio.ar/rubros/<rubro>` con, si se quiere:
 
 | Parámetro | Qué hace | Ejemplo |
 | --- | --- | --- |
@@ -146,6 +183,9 @@ WhatsApp o teléfono, email y un mensaje). Después, un resumen para revisar y e
   (`POST /api/referidos`, ver "Referidos de Maná" en su README): aparece en la pestaña "Referidos de Maná" de Seguimiento y
   como próximo paso en Hoy. Las opciones del formulario usan las claves de `lib/referidos.js` de Radar: si se suma una
   opción acá, va también allá.
+- **Si Radar no la recibe** (caído, pausado o sin permiso para el dominio), la última pantalla ofrece mandar la misma
+  consulta por WhatsApp o por email, ya escrita. Solo un error 400 (un dato mal) vuelve al formulario. Para que Radar
+  reciba desde `www.manaestudio.ar`, ese dominio va en su variable `MANA_ORIGENES`.
 - Toma el contexto de la página: en `/rubros/<rubro>` el rubro ya viene elegido, el diseño que se estaba mirando (`ver`) y
   el link para un cliente (`para` y `pais`) completan la empresa y el país, y viajan con la consulta.
 - `data-hablemos="<proyecto>"` en un link abre el formulario con ese tipo de proyecto elegido (los de Servicios lo usan), y
@@ -179,10 +219,8 @@ Páginas en `/legal/`, enlazadas desde el pie de todas las páginas junto con la
   lo único opcional es el borrador de Hablemos. "Preferencias de cookies", en el pie, lo vuelve a abrir. Si se suma algo
   que guarde datos o mida visitas, va en la tabla de `/legal/cookies/`, con su categoría en `OPTIONAL` y subiendo
   `VERSION` en `legal.js`, y no se activa hasta que lo acepten (`window.ManaConsent.allows('categoria')`).
-- **Datos del titular**: van como `[Nombre y apellido o razón social]`, `[CUIT]`, `[Domicilio legal]`,
-  `[email de contacto]` y `[WhatsApp]` en `legal/*/index.html` y en el resumen de `hablemos.js` (el botón de
-  arrepentimiento toma el email y el WhatsApp de `data-email` y `data-whatsapp` en su formulario). Se reemplazan todos
-  juntos.
+- **Datos del titular (falta completar)**: el nombre y apellido o razón social, el CUIT y el domicilio legal van en
+  `legal/aviso-legal/`, `legal/privacidad/` (buscar «Completar:») y en el resumen de `hablemos.js`.
 - **Si cambia la política de privacidad**: fecha y versión en la página, y `PRIVACIDAD` en `hablemos.js`.
 - Fuera del sitio: registrar la base "Consultas y clientes de Maná" en el Registro Nacional de Bases de Datos (AAIP) y,
   si corresponde, poner el QR de Data Fiscal de ARCA (formulario 960/D) en el pie.
@@ -198,5 +236,5 @@ localhost).
 
 ## Deploy
 
-Vercel, como sitio estático (sin framework ni build command): cada push a `main` publica en
-https://mana-sigma-sandy.vercel.app.
+Vercel, como sitio estático (sin framework ni build command): cada push a `main` de
+`Mana-Estudio/mana` publica en https://www.manaestudio.ar. Lo que no se publica está en `.vercelignore`.

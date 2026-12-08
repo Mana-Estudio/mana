@@ -3,14 +3,15 @@
 // English (/en/…). It steps aside when:
 //   - the visitor already chose with the ES/EN switch (the mana_lang cookie, set by assets/js/i18n.js);
 //   - the link is a proposal for one client (?para=…): it was sent in the language it was written in;
-//   - it's a search engine or a link preview, so both languages get indexed and shared as they are;
+//   - it's a search engine, an AI assistant reading the page (ChatGPT, Claude, Perplexity…) or a link preview, so both
+//     languages get indexed, quoted and shared as they are;
 //   - the country is unknown (local, or Vercel doesn't say): Spanish, as always.
 // An /en/ address is never sent back to Spanish: whoever has it asked for English.
 export const config = { matcher: ['/', '/rubros', '/rubros/:path*', '/proyectos', '/proyectos/:path*'] };
 
 // Spanish-speaking countries (ISO 3166-1 alpha-2), as Vercel reports them in x-vercel-ip-country.
 const SPANISH = new Set(['AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'ES', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'UY', 'VE']);
-const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|embedly|lighthouse/i;
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|embedly|lighthouse|gpt|openai|claude|anthropic|perplexity|gemini|google-|mistral|cohere|meta-external|bytespider|duckassist|ccbot|python-|curl|wget|axios|node-fetch/i;
 
 export default function middleware(request) {
   const url = new URL(request.url);

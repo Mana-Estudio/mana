@@ -16,7 +16,8 @@
 import { readFile, writeFile, mkdir, readdir, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
+import { asset, nav, instagramCabecera, pieEnlaces, compartir, ld, migasLd, organizacion, ORG } from '../sitio/marco.mjs';
+import { SITIO, wa } from '../sitio/datos.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '..', '..');
@@ -25,7 +26,6 @@ const DIR_EN = path.join(RAIZ, 'en', 'proyectos');
 const MARCA = '<meta name="generator" content="mana-proyectos">';
 
 const datos = JSON.parse(await readFile(path.join(DIR, 'proyectos.json'), 'utf8'));
-const SITIO = (datos.sitio || '').replace(/\/+$/, '');
 const todos = datos.proyectos.filter((p) => p.visible !== false);
 const total = todos.length;
 
@@ -63,7 +63,6 @@ const dos = (n) => String(n).padStart(2, '0');
 const claveRubro = (r) => String(r || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const host = (u) => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u || ''; } };
 const fechaLarga = (iso) => new Intl.DateTimeFormat(EN ? 'en-US' : 'es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
-const absoluta = (src) => (src && src.startsWith('/') && SITIO ? SITIO + src : src);
 const ESTADOS_ES = {
   cliente: { etiqueta: 'Cliente', plural: 'Clientes' },
   propuesta: { etiqueta: 'Propuesta', plural: 'Propuestas' },
@@ -100,14 +99,6 @@ async function mockup(nombre) {
 const FLECHA_DIAG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 const FLECHA = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
-// CSS y JS con ?v=<huella del archivo>: el dominio guarda los assets 4 horas en el navegador, y sin esto una página
-// nueva puede correr con el script viejo (el filtro quedaba vacío). Cambia el archivo, cambia la dirección.
-const VERSIONES = new Map();
-for (const a of ['css/styles.css', 'js/i18n.js', 'js/gsap.min.js', 'js/ScrollTrigger.min.js', 'js/motion.min.js', 'js/main.js', 'js/legal.js', 'js/hablemos.js', 'js/micro.js', 'js/proyectos.js']) {
-  VERSIONES.set(a, createHash('sha1').update(await readFile(path.join(RAIZ, 'assets', a))).digest('hex').slice(0, 10));
-}
-const asset = (a) => `/assets/${a}?v=${VERSIONES.get(a)}`;
-
 // ---------- Página: cabecera y pie (los mismos de /rubros/) ----------
 // El botón ES/EN: el idioma de la página va marcado y el otro es el link a la misma página.
 function selector(ruta) {
@@ -116,7 +107,7 @@ function selector(ruta) {
     : `<div class="lang-sw mono" data-g="nav" role="group" aria-label="Idioma"><span aria-current="true" lang="es">ES</span><a href="/en${esc(ruta)}" hreflang="en" lang="en" data-lang-to="en" aria-label="English">EN</a></div>`;
 }
 
-function cabeza({ titulo, descripcion, imagen, ruta }) {
+function cabeza({ titulo, descripcion, imagen, ruta, schema = [] }) {
   return `<!DOCTYPE html>
 <html lang="${L('es', 'en')}">
 <head>
@@ -126,14 +117,7 @@ ${MARCA}
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descripcion)}">
 <meta name="theme-color" content="#FAFBFC">
-${SITIO ? `<link rel="canonical" href="${esc(SITIO + pre() + ruta)}">
-<link rel="alternate" hreflang="es" href="${esc(SITIO + ruta)}">
-<link rel="alternate" hreflang="en" href="${esc(SITIO + '/en' + ruta)}">
-<link rel="alternate" hreflang="x-default" href="${esc(SITIO + ruta)}">\n` : ''}<meta property="og:title" content="${esc(titulo)}">
-<meta property="og:description" content="${esc(descripcion)}">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="${L('es_AR', 'en_US')}">
-${imagen ? `<meta property="og:image" content="${esc(absoluta(imagen))}">\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${compartir({ ruta, titulo, descripcion, en: EN, ingles: true, imagen: imagen || undefined })}
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('css/styles.css')}">
@@ -143,23 +127,20 @@ ${imagen ? `<meta property="og:image" content="${esc(absoluta(imagen))}">\n` : '
 <script src="${asset('js/motion.min.js')}" defer></script>
 <script src="${asset('js/main.js')}" defer></script>
 <script src="${asset('js/legal.js')}" defer></script>
+<script src="${asset('js/contacto.js')}" defer></script>
 <script src="${asset('js/hablemos.js')}" defer></script>
 <script src="${asset('js/micro.js')}" defer></script>
 <script src="${asset('js/proyectos.js')}" defer></script>
-</head>
+${schema.length ? `${ld(...schema)}\n` : ''}</head>
 <body>
 <div id="top" class="mana" data-mana-root="" style="--mana: #56B3F2; position: relative; background: #FAFBFC; color: #0D1117; font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: clip">
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(250, 251, 252, 0.84); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px)">
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px">
 <a href="${sitio('/')}" aria-label="${L('Maná, ir al inicio', 'Maná, go to the home page')}" data-g="nav" class="d" style="display: inline-block; font-size: 30px; font-weight: 600; letter-spacing: -0.055em; line-height: 1">man<span class="acc-a">a<span class="acc" data-g="acc" aria-hidden="true"></span></span></a>
-<nav aria-label="${L('Principal', 'Main')}" class="nav-links" data-g="nav" style="font-size: 15px; font-weight: 500">
-<a class="ulink" href="${sitio('/proyectos/')}" aria-current="page">${L('Proyectos', 'Projects')}</a>
-<a class="ulink" href="${sitio('/rubros/')}">${L('Rubros', 'Industries')}</a>
-<a class="ulink" href="${sitio('/#servicios')}">${L('Servicios', 'Services')}</a>
-<a class="ulink" href="${sitio('/#estudio')}">${L('Estudio', 'Studio')}</a>
-</nav>
+${nav({ en: EN, actual: 'proyectos' })}
 <div class="hd-end">
+${instagramCabecera(EN)}
 ${selector(ruta)}
 <a href="${sitio('/#contacto')}" class="btn" data-g="nav" style="display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 7px 0 20px; border-radius: 999px; background: var(--mana); color: #0D1117; font-size: 15px; font-weight: 500">${L('Hablemos', 'Let’s talk')}<span class="bi" style="width: 32px; height: 32px; border-radius: 50%; background: #0D1117; color: #FFFFFF; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
 </div>
@@ -176,6 +157,7 @@ const pie = () => `
 
 <footer style="padding-top: clamp(40px, 5vw, 80px)">
 <div class="wrap">
+${pieEnlaces({ en: EN })}
 <div data-g="foot" aria-hidden="true" class="d" style="display: flex; justify-content: center; font-size: clamp(120px, 36vw, 560px); font-weight: 600; line-height: 0.78; letter-spacing: -0.05em; color: #0D1117">
 <span class="mask"><span data-g="fl" style="display: inline-block">m</span></span>
 <span class="mask"><span data-g="fl" style="display: inline-block">a</span></span>
@@ -213,11 +195,11 @@ const pie = () => `
 const palabras = (texto) => texto.split(/\s+/).filter(Boolean)
   .map((w) => `<span class="mask"><span data-g="word" style="display: inline-block">${esc(w)}</span></span>`).join(' ');
 
-const cierre = (titulo) => `
+const cierre = (titulo, mensaje) => `
 <section class="wrap pj-cta" aria-label="${L('Contacto', 'Contact')}">
 <div class="pj-cta-box" data-m="reveal">
 <p class="d pj-cta-t">${esc(titulo)}</p>
-<a href="${sitio('/#contacto')}" class="btn" data-m="magnet" data-hablemos="cero" style="display: inline-flex; align-items: center; gap: 14px; height: 58px; padding: 0 8px 0 28px; border-radius: 999px; background: #0D1117; color: #FFFFFF; font-size: 16px; font-weight: 500">${L('Contanos tu proyecto', 'Tell us about your project')}<span class="bi" style="width: 42px; height: 42px; border-radius: 50%; background: var(--mana); color: #0D1117; display: grid; place-items: center">${FLECHA}</span></a>
+<div class="sv-acts"><a href="${sitio('/#contacto')}" class="btn sv-btn" data-m="magnet" data-hablemos="cero">${L('Pedir cotización', 'Get a quote')}<span class="bi">${FLECHA}</span></a><a href="${esc(wa(mensaje || L('Hola Maná, quiero cotizar una web.', 'Hi Maná, I’d like a quote for a website.')))}" class="ulink sv-wa" target="_blank" rel="noopener">${L('Escribinos por WhatsApp', 'Message us on WhatsApp')}</a></div>
 </div>
 </section>
 `;
@@ -264,7 +246,10 @@ async function paginaIndice() {
   for (const [i, p] of todos.entries()) items.push(await tarjeta(p, i, !!p.destacado));
 
   const descripcion = L('Las webs que hicimos en Maná, cada una con su ficha: cómo estaba, qué le faltaba y qué resolvimos.', 'The websites we built at Maná, each with its own page: how it was, what it was missing and what we solved.');
-  return `${cabeza({ titulo: L('Proyectos — Maná', 'Projects — Maná'), descripcion, imagen: (todos[0] && todos[0].capturas && todos[0].capturas.home) || '', ruta: '/proyectos/' })}
+  return `${cabeza({ titulo: L('Proyectos de diseño web, con su antes y después | Maná', 'Web design projects, before and after | Maná'), descripcion, imagen: '', ruta: '/proyectos/', schema: [
+    { '@type': 'CollectionPage', name: L('Proyectos de Maná', 'Maná projects'), url: SITIO + sitio('/proyectos/'), inLanguage: L('es-AR', 'en'), publisher: ORG, mainEntity: { '@type': 'ItemList', numberOfItems: total, itemListElement: todos.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nombre, url: SITIO + fichaUrl(p) })) } },
+    organizacion({ en: EN }), migasLd([['Maná', sitio('/')], [L('Proyectos', 'Projects'), sitio('/proyectos/')]]),
+  ] })}
 <section class="wrap rh pj-head">
 <div class="rh-top mono" data-g="fade">
 <p class="crumbs"><a href="${sitio('/')}">Maná</a><span aria-hidden="true">/</span><span>${L('Proyectos', 'Projects')}</span></p>
@@ -364,7 +349,10 @@ async function paginaFicha(p, i) {
     : '';
 
   const descripcion = tx(p, 'resumen') || `${p.nombre}: ${meta(p)}. ${L('Un proyecto de Maná.', 'A Maná project.')}`;
-  return `${cabeza({ titulo: `${p.nombre} — ${L('Proyectos de Maná', 'Maná projects')}`, descripcion, imagen: c.home || '', ruta: `/proyectos/${p.slug}/` })}
+  return `${cabeza({ titulo: `${p.nombre}: ${meta(p)} | Maná`, descripcion, imagen: c.home || '', ruta: `/proyectos/${p.slug}/`, schema: [
+    { '@type': 'CreativeWork', name: p.nombre, description: descripcion, url: SITIO + fichaUrl(p), inLanguage: L('es-AR', 'en'), creator: ORG, ...(c.home ? { image: SITIO + c.home } : {}), ...(tx(p, 'rubro') ? { about: tx(p, 'rubro') } : {}) },
+    organizacion({ en: EN }), migasLd([['Maná', sitio('/')], [L('Proyectos', 'Projects'), sitio('/proyectos/')], [p.nombre, fichaUrl(p)]]),
+  ] })}
 <article class="pf" style="--pj-c: ${esc(p.color || '#EDF0F4')}">
 <header class="wrap pf-head">
 <div class="rh-top mono" data-g="fade">
@@ -399,7 +387,7 @@ ${recorrido}
 <a class="ulink pf-all" href="${sitio('/proyectos/')}">${L(`Ver los ${total} proyectos`, `See all ${total} projects`)}</a>
 </nav>
 </article>
-${cierre(antes ? L('¿Tu web también necesita un cambio? Hablemos.', 'Does your website need a change too? Let’s talk.') : L('¿Querés una web así para tu negocio? Hablemos.', 'Want a website like this for your business? Let’s talk.'))}${pie()}`;
+${cierre(antes ? L('¿Tu web también necesita un cambio? Hablemos.', 'Does your website need a change too? Let’s talk.') : L('¿Querés una web así para tu negocio? Hablemos.', 'Want a website like this for your business? Let’s talk.'), L(`Hola Maná, vi el proyecto ${p.nombre} y quiero una web así.`, `Hi Maná, I saw the ${p.nombre} project and I’d like a website like that.`))}${pie()}`;
 }
 
 // ---------- Home: el carrusel en arco ----------
@@ -483,3 +471,6 @@ if (sinTraducir.size) {
   console.warn(`\nSin inglés (salen en español en /en/proyectos/): sumalo al bloque "en" del proyecto.`);
   sinTraducir.forEach((campos, slug) => console.warn(`  ${slug}: ${[...new Set(campos)].join(', ')}`));
 }
+
+// El sitemap, llms.txt y las páginas de servicios también nombran los proyectos: quedan al día con los mismos datos.
+await import('../sitio/generar.mjs');
