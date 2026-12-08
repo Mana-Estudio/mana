@@ -58,6 +58,13 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 
 ## Proyectos
 
+- [Constructora Sudamericana](https://www.manaestudio.ar/proyectos/cosud/): Web corporativa, Construcción. Web para una constructora de obras de gran escala en Argentina, Chile y Uruguay: las cifras a la vista, obras con filtros por rubro y país y una consulta comercial por pasos.
+- [Bulones Coiro](https://www.manaestudio.ar/proyectos/bulones-coiro/): Web + cotizador, Industria. Web para una distribuidora de bulonería y herramientas de Lomas de Zamora: los productos por familia, con buscador, y un cotizador donde se pega la lista entera.
+- [Santiago Monteverdi](https://www.manaestudio.ar/proyectos/monteverdi/): Web corporativa, Construcción. Web para una constructora de Mendoza con más de 50 años: 22 obras con ficha propia, de bodegas a laboratorios, y un presupuesto por pasos.
+- [Terra House](https://www.manaestudio.ar/proyectos/terra-house/): Web + cotizador, Construcción. Web para una constructora de casas llave en mano de Mendoza: un catálogo para comparar, una ficha por casa y un cotizador que deja el pedido escrito.
+- [Tolcon](https://www.manaestudio.ar/proyectos/tolcon/): Web corporativa, Construcción. Web para una constructora de obra pública de Mendoza: obras con ficha y filtros, una página por especialidad y un presupuesto por pasos.
+- [Grupo Aislar](https://www.manaestudio.ar/proyectos/grupo-aislar/): Rediseño de web, Construcción. Web nueva para una fábrica de aberturas, vidrio y cubiertas: la obra a pantalla completa, una ficha por obra y un camino de posventa para quien ya compró.
+- [Des Saints](https://www.manaestudio.ar/proyectos/des-saints/): Web corporativa, Arquitectura. Web para un estudio de arquitectura que desarrolla sus propios edificios en Lomas de Zamora: la preventa con plantas y plan de pagos, y 12 edificios entregados como respaldo.
 - [OYRSA](https://www.manaestudio.ar/proyectos/oyrsa/): Web corporativa, Construcción. Web para una constructora llave en mano con sedes en Salamanca, Madrid y Tenerife: las obras con ficha y filtros, un sector por página y un presupuesto según el tipo de obra.
 - [Geneo](https://www.manaestudio.ar/proyectos/geneo/): Web corporativa, Construcción. Web para una constructora de Madrid que trabaja a precio cerrado: obra nueva, rehabilitación y obra pública, con las obras institucionales al frente.
 - [Edhinor](https://www.manaestudio.ar/proyectos/edhinor/): Web corporativa, Construcción. Web para una constructora de Madrid especializada en patrimonio y obra pública, con más de cincuenta obras que por fin tienen su propio listado.

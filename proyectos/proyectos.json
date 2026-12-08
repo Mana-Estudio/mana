@@ -1,7 +1,7 @@
 {
   "org": "Mana-Estudio",
   "sitio": "https://www.manaestudio.ar",
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-06",
   "ignorar": [
     "mana",
     "cerebro",
@@ -10,6 +10,570 @@
     "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "cosud",
+      "nombre": "Constructora Sudamericana",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Buenos Aires, Santiago y Punta del Este",
+      "fecha": "2026-12-06",
+      "destacado": true,
+      "home": true,
+      "url": "https://cosud.manaestudio.ar/",
+      "repo": "Mana-Estudio/cosud",
+      "color": "#E9EDF2",
+      "resumen": "Web para una constructora de obras de gran escala en Argentina, Chile y Uruguay: las cifras a la vista, obras con filtros por rubro y país y una consulta comercial por pasos.",
+      "cliente": "Constructora de obras civiles desde 1970, con oficinas en Buenos Aires, Santiago de Chile y Punta del Este. Hace oficinas, hospitales, obras de energía, edificios residenciales, plantas industriales y comercios para empresas como YPF, Disney, Coca-Cola o Cencosud.",
+      "antes": {
+        "url": "https://www.cosud.com/",
+        "texto": "Una web a medida en PHP, con un slider de fotos y títulos generales por rubro. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/cosud/antes-home.webp",
+        "completa": "/assets/img/proyectos/cosud/antes-completa.webp"
+      },
+      "problemas": [
+        "No había forma de pedir una cotización: ni formulario ni botón. Había que copiar un mail de la página de contacto.",
+        "Más de 220 obras, tres países y medio siglo de trabajo, y ninguna cifra en la home.",
+        "Las fichas de obra mostraban tres datos (comitente, superficie y ubicación) y terminaban ahí, sin nada que invitara a consultar.",
+        "Las obras de Argentina, Chile y Uruguay estaban mezcladas, sin filtro por país."
+      ],
+      "soluciones": [
+        "Consulta comercial en cinco pasos, a un toque desde la cabecera, y teléfonos de cada país que se marcan solos.",
+        "Año de fundación, cantidad de obras, países y la obra más grande en números enormes, apenas se baja.",
+        "Ficha técnica por obra con rubro, país, comitente, superficie y certificación, en una muestra de 18 obras.",
+        "Un solo listado con filtros por rubro y por país que no recargan la página.",
+        "Un índice de obras por tamaño, de 3.000 a 63.000 m², para ver la escala de un vistazo."
+      ],
+      "funcionalidades": [
+        "Filtros por rubro y país",
+        "Ficha técnica por obra",
+        "Índice de obras por tamaño",
+        "Consulta comercial por pasos",
+        "Oficinas en tres países"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/cosud/home.webp",
+        "completa": "/assets/img/proyectos/cosud/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/cosud/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Buenos Aires, Santiago and Punta del Este",
+        "resumen": "Website for a large-scale construction company in Argentina, Chile and Uruguay: the numbers up front, projects filtered by sector and country, and a step-by-step business inquiry.",
+        "cliente": "Civil construction company founded in 1970, with offices in Buenos Aires, Santiago de Chile and Punta del Este. It builds offices, hospitals, energy facilities, residential buildings, industrial plants and retail for companies such as YPF, Disney, Coca-Cola and Cencosud.",
+        "antes": "A custom PHP site with a photo slider and generic headlines per sector. This is how it looked in December 2026.",
+        "problemas": [
+          "There was no way to request a quote: no form and no button. You had to copy an email address from the contact page.",
+          "Over 220 projects, three countries and half a century of work, and not one figure on the home page.",
+          "Project pages showed three facts (client, floor area and location) and stopped there, with nothing inviting you to get in touch.",
+          "Projects from Argentina, Chile and Uruguay were mixed together, with no country filter."
+        ],
+        "soluciones": [
+          "A five-step business inquiry, one tap away from the header, and tap-to-call phone numbers for each country.",
+          "Founding year, number of projects, countries and the largest build in huge numbers, as soon as you scroll.",
+          "A spec sheet per project with sector, country, client, floor area and certification, on a selection of 18 projects.",
+          "A single list with sector and country filters that don’t reload the page.",
+          "An index of projects by size, from 3,000 to 63,000 m², to grasp the scale at a glance."
+        ],
+        "funcionalidades": [
+          "Sector and country filters",
+          "Spec sheet per project",
+          "Project index by size",
+          "Step-by-step business inquiry",
+          "Offices in three countries"
+        ]
+      }
+    },
+    {
+      "slug": "bulones-coiro",
+      "nombre": "Bulones Coiro",
+      "tipo": "Web + cotizador",
+      "rubro": "Industria",
+      "lugar": "Lomas de Zamora, Buenos Aires",
+      "fecha": "2026-12-06",
+      "url": "https://bulonescoiro.manaestudio.ar/",
+      "repo": "Mana-Estudio/bulones-coiro",
+      "color": "#F5F0D8",
+      "resumen": "Web para una distribuidora de bulonería y herramientas de Lomas de Zamora: los productos por familia, con buscador, y un cotizador donde se pega la lista entera.",
+      "cliente": "Distribuidora de bulonería, fijaciones, máquinas, herramientas e insumos en Lomas de Zamora. Empresa familiar desde 1950, con 120.000 artículos en stock, más de 5.000 empresas clientes y reparto propio en CABA y GBA.",
+      "antes": {
+        "url": "https://www.bulonescoiro.com/",
+        "texto": "Una plantilla de una sola página, con los productos resumidos en cuatro párrafos. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/bulones-coiro/antes-home.webp",
+        "completa": "/assets/img/proyectos/bulones-coiro/antes-completa.webp"
+      },
+      "problemas": [
+        "El link «Tienda» del menú llevaba a un dominio en venta.",
+        "El botón de WhatsApp no se veía: su ícono venía de otro sitio y ya no existía.",
+        "120.000 artículos resumidos en cuatro párrafos: un comprador no podía saber si tenían lo que buscaba.",
+        "Tiene 4,6 en Google con 849 opiniones, y ninguna aparecía en la web.",
+        "Una sola página, sin título principal ni descripción: Google no tenía qué mostrar para «bulonería en Lomas de Zamora»."
+      ],
+      "soluciones": [
+        "Ocho familias de productos con filtros y buscador.",
+        "WhatsApp, llamada y cotización en una barra fija del celular.",
+        "Cotizador por lista: se carga ítem por ítem o se pega la lista entera, y sale armada por WhatsApp o mail.",
+        "Un camino aparte para piezas especiales según plano o muestra.",
+        "El puntaje de Google desde el primer pantallazo, y reseñas textuales más abajo.",
+        "El amarillo y el negro de siempre, con fotos reales del local, el mostrador y la flota."
+      ],
+      "funcionalidades": [
+        "Productos por familia",
+        "Buscador con filtros",
+        "Cotizador por lista",
+        "Piezas especiales",
+        "Reseñas de Google"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/bulones-coiro/home.webp",
+        "completa": "/assets/img/proyectos/bulones-coiro/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/bulones-coiro/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website + quote builder",
+        "rubro": "Industrial",
+        "lugar": "Lomas de Zamora, Buenos Aires",
+        "resumen": "Website for a fastener and tool distributor in Lomas de Zamora: products by family, with search, and a quote builder where you paste your whole list.",
+        "cliente": "Distributor of bolts, fasteners, machinery, tools and supplies in Lomas de Zamora. A family business since 1950, with 120,000 items in stock, over 5,000 business customers and its own delivery fleet in the Buenos Aires area.",
+        "antes": "A single-page template, with the products summed up in four paragraphs. This is how it looked in December 2026.",
+        "problemas": [
+          "The “Store” link in the menu led to a domain that was for sale.",
+          "The WhatsApp button was invisible: its icon came from another site and no longer existed.",
+          "120,000 items summed up in four paragraphs: a buyer couldn’t tell whether they had what they needed.",
+          "It has a 4.6 rating on Google with 849 reviews, and none of them appeared on the site.",
+          "A single page, with no main heading or description: Google had nothing to show for “fasteners in Lomas de Zamora”."
+        ],
+        "soluciones": [
+          "Eight product families with filters and search.",
+          "WhatsApp, call and quote in a sticky mobile bar.",
+          "A list-based quote builder: add items one by one or paste the whole list, and it goes out ready by WhatsApp or email.",
+          "A separate path for special parts made from a drawing or sample.",
+          "The Google rating from the first screen, and real review quotes further down.",
+          "Their signature yellow and black, with real photos of the store, the counter and the fleet."
+        ],
+        "funcionalidades": [
+          "Products by family",
+          "Search with filters",
+          "List-based quote builder",
+          "Special parts",
+          "Google reviews"
+        ]
+      }
+    },
+    {
+      "slug": "monteverdi",
+      "nombre": "Santiago Monteverdi",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Godoy Cruz, Mendoza",
+      "fecha": "2026-12-06",
+      "url": "https://monteverdi.manaestudio.ar/",
+      "repo": "Mana-Estudio/monteverdi",
+      "color": "#F1ECE6",
+      "resumen": "Web para una constructora de Mendoza con más de 50 años: 22 obras con ficha propia, de bodegas a laboratorios, y un presupuesto por pasos.",
+      "cliente": "Constructora familiar de Godoy Cruz, Mendoza, con más de 50 años y un equipo de 150 personas. Hace bodegas, edificios institucionales, industria e infraestructura para clientes como Salentein, Zuccardi, Quilmes o la UNCuyo.",
+      "antes": {
+        "url": "https://www.monteverdisantiago.com.ar/",
+        "texto": "Una web en PHP sobre una plantilla, con un slider de tres fotos como portada. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/monteverdi/antes-home.webp",
+        "completa": "/assets/img/proyectos/monteverdi/antes-completa.webp"
+      },
+      "problemas": [
+        "La home eran tres fotos y un menú, sin una palabra que dijera qué hacen ni dónde.",
+        "22 obras de primer nivel sin página propia: no se podían compartir ni aparecían en Google.",
+        "Construyeron el primer edificio del país con aislamiento sísmico, y el dato estaba en el cuarto párrafo de «Empresa».",
+        "Los clientes eran una lista de texto al final de una página interna.",
+        "El único formulario tenía cuatro campos, igual para una bodega que para una universidad."
+      ],
+      "soluciones": [
+        "Un primer pantallazo con una de sus bodegas y la cordillera, que dice qué hacen, dónde y desde cuándo.",
+        "Una ficha por obra con superficie, años y galería, y un listado con filtros por tipo.",
+        "El aislamiento sísmico con sección propia: un esquema muestra cómo se mueve un edificio común y cómo el de ellos.",
+        "Los clientes con nombre en la home.",
+        "Presupuesto por pasos según el tipo de obra y una página por servicio.",
+        "Un índice de obras por tamaño, de una capilla de 500 m² a una bodega de 22.000."
+      ],
+      "funcionalidades": [
+        "22 fichas de obra",
+        "Filtros por tipo",
+        "Índice de obras por tamaño",
+        "Página por servicio",
+        "Presupuesto por pasos"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/monteverdi/home.webp",
+        "completa": "/assets/img/proyectos/monteverdi/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/monteverdi/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Godoy Cruz, Mendoza",
+        "resumen": "Website for a Mendoza construction company with over 50 years behind it: 22 projects with their own page, from wineries to laboratories, and a step-by-step quote.",
+        "cliente": "Family-run construction company in Godoy Cruz, Mendoza, with over 50 years of history and a team of 150. It builds wineries, institutional buildings, industrial facilities and infrastructure for clients such as Salentein, Zuccardi, Quilmes and UNCuyo.",
+        "antes": "A PHP site on a template, with a three-photo slider as its home page. This is how it looked in December 2026.",
+        "problemas": [
+          "The home page was three photos and a menu, without a word about what they do or where.",
+          "22 top-tier projects without a page of their own: they couldn’t be shared and didn’t show up on Google.",
+          "They built the country’s first building with seismic isolation, and that fact was in the fourth paragraph of “Company”.",
+          "Clients were a text list at the bottom of an inner page.",
+          "The only form had four fields, the same for a winery as for a university."
+        ],
+        "soluciones": [
+          "A first screen with one of their wineries and the Andes, saying what they do, where and for how long.",
+          "A page per project with floor area, years and gallery, and a list with filters by type.",
+          "Seismic isolation gets its own section: a diagram shows how an ordinary building moves and how theirs does.",
+          "Clients named on the home page.",
+          "A step-by-step quote by type of build and a page per service.",
+          "An index of projects by size, from a 500 m² chapel to a 22,000 m² winery."
+        ],
+        "funcionalidades": [
+          "22 project pages",
+          "Filters by type",
+          "Project index by size",
+          "Page per service",
+          "Step-by-step quote"
+        ]
+      }
+    },
+    {
+      "slug": "terra-house",
+      "nombre": "Terra House",
+      "tipo": "Web + cotizador",
+      "rubro": "Construcción",
+      "lugar": "Mendoza y San Rafael",
+      "fecha": "2026-12-06",
+      "url": "https://terrahouse.manaestudio.ar/",
+      "repo": "Mana-Estudio/terrahouse",
+      "color": "#F3ECE8",
+      "resumen": "Web para una constructora de casas llave en mano de Mendoza: un catálogo para comparar, una ficha por casa y un cotizador que deja el pedido escrito.",
+      "cliente": "Constructora de casas de construcción tradicional, llave en mano y en cuotas fijas en pesos. Tiene cuatro tipologías, de 45 a 128 m², y oficinas en Ciudad de Mendoza y San Rafael.",
+      "antes": {
+        "url": "https://terrahouse.com.ar/",
+        "texto": "Un WordPress con Elementor, con las cuatro casas en páginas sueltas. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/terra-house/antes-home.webp",
+        "completa": "/assets/img/proyectos/terra-house/antes-completa.webp"
+      },
+      "problemas": [
+        "El título principal era solo el nombre: Google no tenía de dónde saber que construyen casas en Mendoza.",
+        "Las cuotas fijas en pesos, su mejor argumento, no aparecían en el primer pantallazo.",
+        "Las cuatro casas no se podían comparar: cada una era una página con un párrafo y metros sueltos.",
+        "Pedir una cotización abría un WhatsApp con un saludo, y había que contar todo desde cero.",
+        "Las casas entregadas eran fotos sin datos, y las novedades, fotos de obra sin texto."
+      ],
+      "soluciones": [
+        "Un título que dice qué hacen y dónde: casas de construcción tradicional en Mendoza.",
+        "Las cuotas fijas en pesos en el primer pantallazo, y una página que explica cómo se trabaja.",
+        "Catálogo con filtros por dormitorios y plantas, y una ficha por casa donde se elige la versión y cambian los metros.",
+        "Cotizador por pasos (casa, dormitorios, terreno, zona y financiación) que abre WhatsApp con el pedido escrito.",
+        "Entregas ordenadas por barrio y avances de obra con su fecha."
+      ],
+      "funcionalidades": [
+        "Catálogo con filtros",
+        "Ficha por casa",
+        "Cotizador por pasos",
+        "Entregas por barrio",
+        "Preguntas frecuentes"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/terra-house/home.webp",
+        "completa": "/assets/img/proyectos/terra-house/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/terra-house/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website + quote builder",
+        "rubro": "Construction",
+        "lugar": "Mendoza and San Rafael",
+        "resumen": "Website for a turnkey home builder in Mendoza: a catalog made for comparing, a page per house and a quote builder that writes the request for you.",
+        "cliente": "Builder of traditional masonry homes, turnkey and paid in fixed installments in pesos. It offers four models, from 45 to 128 m², and has offices in Mendoza City and San Rafael.",
+        "antes": "A WordPress site built with Elementor, with the four houses on separate pages. This is how it looked in December 2026.",
+        "problemas": [
+          "The main heading was just the name: Google had no way of knowing that they build houses in Mendoza.",
+          "Fixed installments in pesos, their best argument, weren’t on the first screen.",
+          "The four houses couldn’t be compared: each one was a page with a paragraph and loose measurements.",
+          "Requesting a quote opened a WhatsApp chat with a greeting, and you had to explain everything from scratch.",
+          "Delivered homes were photos with no details, and the news section was construction photos with no text."
+        ],
+        "soluciones": [
+          "A heading that says what they do and where: traditional masonry homes in Mendoza.",
+          "Fixed installments in pesos on the first screen, and a page explaining how they work.",
+          "A catalog with filters by bedrooms and floors, and a page per house where you pick the version and the floor area updates.",
+          "A step-by-step quote (house, bedrooms, land, area and financing) that opens WhatsApp with the request already written.",
+          "Delivered homes organized by neighborhood, and construction progress with its date."
+        ],
+        "funcionalidades": [
+          "Catalog with filters",
+          "Page per house",
+          "Step-by-step quote",
+          "Delivered homes by neighborhood",
+          "FAQ"
+        ]
+      }
+    },
+    {
+      "slug": "tolcon",
+      "nombre": "Tolcon",
+      "tipo": "Web corporativa",
+      "rubro": "Construcción",
+      "lugar": "Godoy Cruz, Mendoza",
+      "fecha": "2026-12-06",
+      "url": "https://tolcon.manaestudio.ar/",
+      "repo": "Mana-Estudio/tolcon-srl",
+      "color": "#E8ECF4",
+      "resumen": "Web para una constructora de obra pública de Mendoza: obras con ficha y filtros, una página por especialidad y un presupuesto por pasos.",
+      "cliente": "Constructora de Godoy Cruz, Mendoza, fundada en 1987. Hace obra civil, vial, hidráulica y de saneamiento, y alquila maquinaria. Construyó más de 4.200 viviendas y obras como el Polo Judicial y el Nudo Costanera.",
+      "antes": {
+        "url": "https://tolconsrl.com/",
+        "texto": "Una plantilla en PHP con un slider de obras. Así se veía en marzo de 2026 (copia del Internet Archive).",
+        "home": "/assets/img/proyectos/tolcon/antes-home.webp",
+        "completa": "/assets/img/proyectos/tolcon/antes-completa.webp"
+      },
+      "problemas": [
+        "El certificado de seguridad estaba vencido: el navegador frenaba a cada visitante con un aviso de conexión no privada.",
+        "Quince obras, como el Polo Judicial o el Hospital de Malargüe, eran una foto y un nombre, sin una ficha para mostrar en una licitación.",
+        "Las cuatro especialidades compartían una sola página: Google no podía distinguir una obra vial de una hidráulica.",
+        "El teléfono no se podía tocar para llamar, y el único formulario era igual para obra pública, privada o alquiler de máquinas.",
+        "El botón «Ver video» llevaba a un archivo que ya no existía."
+      ],
+      "soluciones": [
+        "Un sitio estático con conexión segura, sin avisos del navegador.",
+        "Las 15 obras con ficha propia y filtros.",
+        "Una página por especialidad: obra civil, vial, hidráulica y saneamiento, y alquiler de maquinaria.",
+        "Teléfono, mail y presupuesto en una barra fija del celular, y un presupuesto por pasos según el tipo de obra.",
+        "El método de una obra pública contado paso a paso, del pliego a la recepción."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra",
+        "Página por especialidad",
+        "Presupuesto por pasos",
+        "Reseñas de Google"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/tolcon/home.webp",
+        "completa": "/assets/img/proyectos/tolcon/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/tolcon/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Construction",
+        "lugar": "Godoy Cruz, Mendoza",
+        "resumen": "Website for a public works contractor in Mendoza: projects with their own page and filters, a page per specialty and a step-by-step quote.",
+        "cliente": "Construction company in Godoy Cruz, Mendoza, founded in 1987. It does civil, road, water and sanitation works, and rents out machinery. It has built over 4,200 homes and projects such as the Polo Judicial courthouse and the Nudo Costanera interchange.",
+        "antes": "A PHP template with a project slider. This is how it looked in March 2026 (Internet Archive copy).",
+        "problemas": [
+          "The security certificate had expired: the browser stopped every visitor with a warning that the connection wasn’t private.",
+          "Fifteen projects, such as the Polo Judicial or the Malargüe hospital, were a photo and a name, with no project page to show in a tender.",
+          "The four specialties shared a single page: Google couldn’t tell a road project from a water one.",
+          "The phone number couldn’t be tapped to call, and the only form was the same for public works, private builds or machinery rental.",
+          "The “Watch video” button led to a file that no longer existed."
+        ],
+        "soluciones": [
+          "A static site with a secure connection and no browser warnings.",
+          "All 15 projects with their own page and filters.",
+          "A page per specialty: civil works, roads, water and sanitation, and machinery rental.",
+          "Phone, email and quote in a sticky mobile bar, and a step-by-step quote by type of work.",
+          "How a public works project runs, told step by step, from the tender documents to final handover."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Page per specialty",
+          "Step-by-step quote",
+          "Google reviews"
+        ]
+      }
+    },
+    {
+      "slug": "grupo-aislar",
+      "nombre": "Grupo Aislar",
+      "tipo": "Rediseño de web",
+      "rubro": "Construcción",
+      "lugar": "Adrogué, Llavallol y Costa Atlántica",
+      "fecha": "2026-12-06",
+      "url": "https://grupoaislar.manaestudio.ar/",
+      "repo": "Mana-Estudio/grupo-aislar",
+      "color": "#E8F0EA",
+      "resumen": "Web nueva para una fábrica de aberturas, vidrio y cubiertas: la obra a pantalla completa, una ficha por obra y un camino de posventa para quien ya compró.",
+      "cliente": "Fábrica e instaladora de aberturas de aluminio y PVC con doble vidriado, barandas, cerramientos y membranas para cubiertas. Tiene más de 50 años y sedes en Adrogué, Llavallol y General Madariaga. Trabaja para casas, edificios y plantas industriales.",
+      "antes": {
+        "url": "https://grupoaislar.com/",
+        "texto": "Una web a medida en Astro, clara y con cotizador online, pero sin fichas de obra ni posventa. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/grupo-aislar/antes-home.webp",
+        "completa": "/assets/img/proyectos/grupo-aislar/antes-completa.webp"
+      },
+      "problemas": [
+        "24 obras publicadas y ninguna con página propia: no se podían compartir ni aparecían en Google.",
+        "Quien ya había comprado y necesitaba un ajuste solo tenía el WhatsApp de ventas.",
+        "Los teléfonos fijos de las sedes no estaban en la web.",
+        "El diseño era correcto pero quieto, sin un momento que mostrara cómo fabrican y colocan."
+      ],
+      "soluciones": [
+        "Obras con filtros y ficha propia, en una muestra de ocho.",
+        "Posventa por pasos: se cuenta qué pasa y sale un pedido con número por WhatsApp.",
+        "Los teléfonos de Adrogué y Llavallol a la vista, y WhatsApp, llamar y cotizar en una barra fija del celular.",
+        "El método contado al bajar: medir, fabricar, colocar y seguir después.",
+        "Se conservó lo que ya funcionaba: su verde, su tipografía y su cotizador online."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra",
+        "Posventa por pasos",
+        "Cotizador online",
+        "Preguntas frecuentes"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/grupo-aislar/home.webp",
+        "completa": "/assets/img/proyectos/grupo-aislar/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/grupo-aislar/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Construction",
+        "lugar": "Adrogué, Llavallol and the Atlantic Coast",
+        "resumen": "New website for a window, glass and roofing manufacturer: the work full screen, a page per project and an after-sales path for existing customers.",
+        "cliente": "Manufacturer and installer of aluminum and PVC windows with double glazing, railings, enclosures and roofing membranes. It has over 50 years of history and locations in Adrogué, Llavallol and General Madariaga. It works on homes, buildings and industrial plants.",
+        "antes": "A custom Astro site, clear and with an online quote tool, but without project pages or after-sales. This is how it looked in December 2026.",
+        "problemas": [
+          "24 published projects and none with its own page: they couldn’t be shared and didn’t show up on Google.",
+          "Anyone who had already bought and needed an adjustment only had the sales WhatsApp.",
+          "The landlines of the different locations weren’t on the site.",
+          "The design was correct but static, with no moment showing how they manufacture and install."
+        ],
+        "soluciones": [
+          "Projects with filters and their own page, on a selection of eight.",
+          "Step-by-step after-sales: you explain what’s wrong and a numbered request goes out by WhatsApp.",
+          "The Adrogué and Llavallol phone numbers in plain sight, and WhatsApp, call and quote in a sticky mobile bar.",
+          "Their method told as you scroll: measure, manufacture, install and follow up.",
+          "What already worked was kept: their green, their typeface and their online quote tool."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Step-by-step after-sales",
+          "Online quote tool",
+          "FAQ"
+        ]
+      }
+    },
+    {
+      "slug": "des-saints",
+      "nombre": "Des Saints",
+      "tipo": "Web corporativa",
+      "rubro": "Arquitectura",
+      "lugar": "Lomas de Zamora, Buenos Aires",
+      "fecha": "2026-12-06",
+      "url": "https://des-saints.manaestudio.ar/",
+      "repo": "Mana-Estudio/des-saints",
+      "color": "#E6F0EF",
+      "resumen": "Web para un estudio de arquitectura que desarrolla sus propios edificios en Lomas de Zamora: la preventa con plantas y plan de pagos, y 12 edificios entregados como respaldo.",
+      "cliente": "Estudio de arquitectura y desarrolladora de Lomas de Zamora, con más de 30 años. Proyecta, construye y escritura sus propios edificios: lleva 12 entregados en Lomas y Banfield, y tiene uno nuevo, Clarté, en preventa.",
+      "antes": {
+        "url": "https://www.delos-santos.com.ar/",
+        "texto": "Un Joomla con una plantilla comprada, publicado a la vez en dos dominios. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/des-saints/antes-home.webp",
+        "completa": "/assets/img/proyectos/des-saints/antes-completa.webp"
+      },
+      "problemas": [
+        "La ficha de la preventa estaba sin terminar: la fecha de entrega vacía y «X disponibles» donde iba la cantidad de unidades.",
+        "La home se titulaba «Inicio»: Google no sabía que venden departamentos en pozo en Lomas de Zamora.",
+        "Los 12 edificios entregados estaban en una lista sin filtros ni datos ordenados.",
+        "No había formulario, y el WhatsApp se abría sin mensaje.",
+        "En el celular, lo primero que se veía era un acceso para usuarios, el logo y el horario."
+      ],
+      "soluciones": [
+        "Una página para Clarté con sus datos ordenados, las plantas de cada tipología y un plan de pagos donde se elige anticipo y cuotas.",
+        "Un título que dice qué venden y dónde, desde el primer pantallazo.",
+        "Los 12 edificios con ficha propia y filtros, y cada render aclarado como render.",
+        "Consulta por pasos que llega a WhatsApp con la unidad elegida.",
+        "Barra fija en el celular: WhatsApp, llamar y consultar una unidad.",
+        "La compra en pozo explicada en cuatro pasos, del anticipo a la escritura, con un edificio que se dibuja al bajar."
+      ],
+      "funcionalidades": [
+        "Selector de unidades",
+        "Plan de pagos",
+        "Edificios con filtros",
+        "Ficha por edificio",
+        "Consulta por WhatsApp"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/des-saints/home.webp",
+        "completa": "/assets/img/proyectos/des-saints/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/des-saints/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Lomas de Zamora, Buenos Aires",
+        "resumen": "Website for an architecture studio that develops its own buildings in Lomas de Zamora: the pre-sale with floor plans and a payment plan, backed by 12 delivered buildings.",
+        "cliente": "Architecture studio and developer in Lomas de Zamora, with over 30 years of history. It designs, builds and transfers title to its own buildings: 12 delivered so far in Lomas and Banfield, and a new one, Clarté, in pre-sale.",
+        "antes": "A Joomla site on a purchased template, published on two domains at once. This is how it looked in December 2026.",
+        "problemas": [
+          "The pre-sale page was unfinished: an empty delivery date and “X available” where the number of units should be.",
+          "The home page was titled “Home”: Google didn’t know they sell off-plan apartments in Lomas de Zamora.",
+          "The 12 delivered buildings were in a list with no filters or organized details.",
+          "There was no form, and WhatsApp opened without a message.",
+          "On mobile, the first thing you saw was a user login, the logo and the opening hours."
+        ],
+        "soluciones": [
+          "A page for Clarté with its details in order, the floor plan of each unit type and a payment plan where you choose down payment and installments.",
+          "A heading that says what they sell and where, from the first screen.",
+          "The 12 buildings with their own page and filters, and every render labeled as a render.",
+          "A step-by-step inquiry that reaches WhatsApp with the chosen unit.",
+          "A sticky bar on mobile: WhatsApp, call and ask about a unit.",
+          "Buying off-plan explained in four steps, from down payment to title deed, with a building that draws itself as you scroll."
+        ],
+        "funcionalidades": [
+          "Unit selector",
+          "Payment plan",
+          "Buildings with filters",
+          "Page per building",
+          "WhatsApp inquiry"
+        ]
+      }
+    },
     {
       "slug": "oyrsa",
       "nombre": "OYRSA",
@@ -258,7 +822,6 @@
       "rubro": "Construcción",
       "lugar": "Coslada, Madrid",
       "fecha": "2026-12-03",
-      "home": true,
       "url": "https://industriasmarquino.manaestudio.ar/",
       "repo": "Mana-Estudio/industriasmarquino",
       "color": "#ECEDEE",
