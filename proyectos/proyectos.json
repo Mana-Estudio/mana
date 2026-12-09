@@ -1,7 +1,7 @@
 {
   "org": "Mana-Estudio",
   "sitio": "https://www.manaestudio.ar",
-  "actualizado": "2026-12-08",
+  "actualizado": "2026-12-09",
   "notasDesde": "2026-12-06",
   "ignorar": [
     "mana",
@@ -11,6 +11,166 @@
     "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "estudio-matone",
+      "nombre": "Estudio Matone",
+      "tipo": "Rediseño de web",
+      "rubro": "Arquitectura",
+      "lugar": "Adrogué",
+      "fecha": "2026-12-09",
+      "url": "https://estudio-matone.manaestudio.ar/",
+      "repo": "Mana-Estudio/estudio-matone",
+      "color": "#F3F1EE",
+      "resumen": "Web nueva para un estudio de arquitectura de Adrogué que proyecta y construye desde 1981: obras con ficha técnica, un mapa de la zona sur a la costa y un presupuesto en seis pasos.",
+      "cliente": "Estudio de arquitectura de Adrogué (zona sur del Gran Buenos Aires), abierto en 1981. Hace proyecto, aprobación de planos, construcción, interiores y proyectos de inversión: casas, dúplex, cabañas y edificios, de Adrogué y San Vicente a la costa atlántica.",
+      "antes": {
+        "url": "https://estudiomatone.com.ar/",
+        "texto": "Un WordPress con Elementor, con 15 obras y filtros por tipo. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/estudio-matone/antes-home.webp",
+        "completa": "/assets/img/proyectos/estudio-matone/antes-completa.webp"
+      },
+      "problemas": [
+        "Ninguna página decía que son arquitectos en Adrogué: el título principal hablaba de «transformar ideas en espacios funcionales» y las páginas internas no tenían título.",
+        "Todas las obras abrían con la misma foto de rascacielos de vidrio, que no es del estudio, y los metros y el año quedaban al final del texto.",
+        "No se aclaraba qué imágenes eran render y cuáles obra terminada.",
+        "Para pedir presupuesto había un formulario de nombre, mail, asunto y mensaje, sin tipo de obra, localidad ni metros.",
+        "Alquileres y ventas aparecían como un servicio más del estudio."
+      ],
+      "soluciones": [
+        "Títulos con el servicio y la zona, empezando por «Arquitectos en Adrogué» en la primera pantalla.",
+        "Seis obras con la foto de la propia obra de portada y la ficha técnica arriba: superficie, localidad y año.",
+        "Cada obra dice su estado: obra terminada o render.",
+        "Un presupuesto en seis pasos que arma el pedido con los datos del caso y lo abre en WhatsApp o mail.",
+        "La inmobiliaria por un canal aparte, y una página propia para la aprobación de planos en Almirante Brown."
+      ],
+      "funcionalidades": [
+        "Ficha técnica por obra",
+        "Mapa de obras",
+        "Ficha en PDF",
+        "Presupuesto por pasos",
+        "Planos en Almirante Brown"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/estudio-matone/home.webp",
+        "completa": "/assets/img/proyectos/estudio-matone/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/estudio-matone/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Architecture",
+        "lugar": "Adrogué",
+        "resumen": "New website for an architecture firm in Adrogué that has designed and built since 1981: projects with a spec sheet, a map from the south of Buenos Aires to the coast and a six-step quote request.",
+        "cliente": "Architecture firm in Adrogué (south of Greater Buenos Aires), opened in 1981. It handles design, permit drawings, construction, interiors and investment projects: houses, duplexes, cabins and apartment buildings, from Adrogué and San Vicente to the Atlantic coast.",
+        "antes": "A WordPress site built with Elementor, with 15 projects and filters by type. This is how it looked in December 2026.",
+        "problemas": [
+          "No page said they are architects in Adrogué: the main heading talked about “turning ideas into functional spaces” and the inner pages had no heading.",
+          "Every project opened with the same photo of glass skyscrapers, which is not the firm’s work, and the floor area and year were buried at the end of the text.",
+          "It didn’t say which images were renders and which were finished buildings.",
+          "To request a quote there was a name, email, subject and message form, with no project type, town or floor area.",
+          "Rentals and sales showed up as just another service of the firm."
+        ],
+        "soluciones": [
+          "Titles with the service and the area, starting with “Architects in Adrogué” on the first screen.",
+          "Six projects with a photo of the building itself as the cover and the spec sheet on top: floor area, town and year.",
+          "Every project states its status: finished building or render.",
+          "A six-step quote request that puts together the details of the job and opens it in WhatsApp or email.",
+          "The real estate business on a separate channel, and its own page for permit drawings in Almirante Brown."
+        ],
+        "funcionalidades": [
+          "Spec sheet per project",
+          "Project map",
+          "PDF project sheet",
+          "Step-by-step quote",
+          "Permit drawings in Almirante Brown"
+        ]
+      }
+    },
+    {
+      "slug": "lucas-arguello",
+      "nombre": "Lucas Argüello Arquitecto",
+      "tipo": "Rediseño de web",
+      "rubro": "Arquitectura",
+      "lugar": "Adrogué",
+      "fecha": "2026-12-09",
+      "url": "https://lucas-arguello.manaestudio.ar/",
+      "repo": "Mana-Estudio/lucas-arguello",
+      "color": "#F3F0E8",
+      "resumen": "Web nueva para un arquitecto de Adrogué con 30 opiniones de cinco estrellas en Google: una obra contada con sus fotos fechadas, una ficha por trabajo y un presupuesto con camino propio para planos municipales.",
+      "cliente": "Arquitecto independiente en Adrogué (zona sur del Gran Buenos Aires), recibido en la FADU en 2014. Hace proyecto, construcción, dirección de obra, planos municipales y casas en barrios privados, con trabajos en ocho localidades del sur.",
+      "antes": {
+        "url": "https://arqlucasarguello.com.ar/",
+        "texto": "Un WordPress con Elementor, con los trabajos repartidos en carruseles. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/lucas-arguello/antes-home.webp",
+        "completa": "/assets/img/proyectos/lucas-arguello/antes-completa.webp"
+      },
+      "problemas": [
+        "La web mostraba 4 reseñas de 2022 y 2023, cuando en Google tiene 30, todas de cinco estrellas.",
+        "La página «Sobre mí» todavía tenía el texto de ejemplo de la plantilla.",
+        "El teléfono figuraba mal escrito y los dos botones de WhatsApp iban a números distintos.",
+        "Los 10 trabajos estaban en carruseles, sin página propia: no se podía compartir una obra.",
+        "Ninguna página nombraba Adrogué ni la zona sur, y no había un pedido de presupuesto."
+      ],
+      "soluciones": [
+        "El 5,0 con 30 opiniones en la primera pantalla y reseñas textuales cerca de los botones de contacto.",
+        "Una sección que cuenta quién lleva la obra: su recorrido desde 2014 y su especialidad en barrios privados.",
+        "Un solo número, con WhatsApp, llamar y presupuesto en una barra fija en el celular.",
+        "Siete fichas, con localidad, año y estado, galería y antes y después en las reformas; la Obra EM, contada en ocho fotos fechadas.",
+        "«Arquitecto en Adrogué y zona sur» arriba de todo, un mapa de las ocho localidades y un presupuesto por pasos con camino para planos municipales."
+      ],
+      "funcionalidades": [
+        "Obra paso a paso",
+        "Mapa del corredor sur",
+        "Antes y después",
+        "Presupuesto por pasos",
+        "Planos municipales"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/lucas-arguello/home.webp",
+        "completa": "/assets/img/proyectos/lucas-arguello/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/lucas-arguello/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Architecture",
+        "lugar": "Adrogué",
+        "resumen": "New website for an architect in Adrogué with 30 five-star reviews on Google: one build told through its dated photos, a page per project and a quote request with its own path for municipal permit drawings.",
+        "cliente": "Independent architect in Adrogué (south of Greater Buenos Aires), who graduated from the FADU (University of Buenos Aires) in 2014. He handles design, construction, site supervision, municipal permit drawings and houses in gated communities, with work in eight towns in the south.",
+        "antes": "A WordPress site built with Elementor, with the work spread across carousels. This is how it looked in December 2026.",
+        "problemas": [
+          "The site showed 4 reviews from 2022 and 2023, while on Google he has 30, all five stars.",
+          "The “About me” page still had the template’s placeholder text.",
+          "The phone number was written wrong and the two WhatsApp buttons went to different numbers.",
+          "The 10 projects sat in carousels with no page of their own: a project couldn’t be shared.",
+          "No page mentioned Adrogué or the southern suburbs, and there was no quote request."
+        ],
+        "soluciones": [
+          "The 5.0 rating with 30 reviews on the first screen and written reviews next to the contact buttons.",
+          "A section about who runs the job: his path since 2014 and his focus on houses in gated communities.",
+          "A single number, with WhatsApp, call and quote in a sticky bar on mobile.",
+          "Seven project pages with town, year and status, a gallery and before-and-after for renovations; the EM house, told in eight dated photos.",
+          "“Architect in Adrogué and the southern suburbs” at the very top, a map of the eight towns and a step-by-step quote request with a path for municipal permit drawings."
+        ],
+        "funcionalidades": [
+          "Build step by step",
+          "Map of the southern corridor",
+          "Before and after",
+          "Step-by-step quote",
+          "Municipal permit drawings"
+        ]
+      }
+    },
     {
       "slug": "oha",
       "nombre": "OHA Construcciones",

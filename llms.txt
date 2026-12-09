@@ -54,11 +54,15 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 
 ## Blog
 
+- [Página web para un estudio de arquitectura con trayectoria: cómo ordenar 40 años de obra](https://www.manaestudio.ar/blog/pagina-web-estudio-de-arquitectura/): Cómo armar la página web de un estudio de arquitectura con muchas obras y varios servicios. Ejemplo: la propuesta que armamos para Estudio Matone.
+- [Páginas web para arquitectos independientes: reseñas, obra real y un presupuesto que llegue completo](https://www.manaestudio.ar/blog/pagina-web-para-arquitectos/): Qué tiene que mostrar la página web de un arquitecto independiente, con un ejemplo: la propuesta que armamos para Lucas Argüello, de Adrogué.
 - [Cuánto cuesta una página web en Argentina en 2026](https://www.manaestudio.ar/blog/cuanto-cuesta-una-pagina-web-en-argentina/): Precios de landing, web de empresa y tienda online en Argentina, qué cambia el presupuesto, los gastos de cada año y qué preguntar antes de pagar una seña.
 - [Página web para constructoras: qué mostrar para que te llamen a cotizar](https://www.manaestudio.ar/blog/pagina-web-para-constructoras/): Qué tiene que tener la página web de una constructora para que la inviten a cotizar, con un ejemplo: la propuesta que armamos para OHA, de Mendoza.
 
 ## Proyectos
 
+- [Estudio Matone](https://www.manaestudio.ar/proyectos/estudio-matone/): Rediseño de web, Arquitectura. Web nueva para un estudio de arquitectura de Adrogué que proyecta y construye desde 1981: obras con ficha técnica, un mapa de la zona sur a la costa y un presupuesto en seis pasos.
+- [Lucas Argüello Arquitecto](https://www.manaestudio.ar/proyectos/lucas-arguello/): Rediseño de web, Arquitectura. Web nueva para un arquitecto de Adrogué con 30 opiniones de cinco estrellas en Google: una obra contada con sus fotos fechadas, una ficha por trabajo y un presupuesto con camino propio para planos municipales.
 - [OHA Construcciones](https://www.manaestudio.ar/proyectos/oha/): Web corporativa, Construcción. Web para una constructora de Mendoza con obra pública, barrios y torres en pozo: 11 obras con ficha y fuente oficial, una consulta por pasos y una página de posventa.
 - [Constructora Sudamericana](https://www.manaestudio.ar/proyectos/cosud/): Web corporativa, Construcción. Web para una constructora de obras de gran escala en Argentina, Chile y Uruguay: las cifras a la vista, obras con filtros por rubro y país y una consulta comercial por pasos.
 - [Bulones Coiro](https://www.manaestudio.ar/proyectos/bulones-coiro/): Web + cotizador, Industria. Web para una distribuidora de bulonería y herramientas de Lomas de Zamora: los productos por familia, con buscador, y un cotizador donde se pega la lista entera.
