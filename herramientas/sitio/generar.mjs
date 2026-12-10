@@ -1,5 +1,5 @@
 // Arma las páginas para posicionar y lo que leen los buscadores y las IAs:
-//   - /servicios/ y /servicios/<slug>/   desde datos.mjs y servicios.mjs
+//   - /servicios/ y /servicios/<slug>/   desde datos.mjs y servicios.mjs (la web y lo que la rodea: alrededor.mjs)
 //   - /blog/ y /blog/<slug>/             desde blog/<slug>.html (los datos van en el comentario de arriba, en JSON)
 //   - /404.html, /sitemap.xml, /robots.txt, /llms.txt y /blog/feed.xml
 // y pone al día el menú, el pie, los datos estructurados y la versión de los assets en las páginas hechas a mano
@@ -11,9 +11,10 @@
 
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
-import { SITIO, CONTACTO, SERVICIOS, FAQ, wa } from './datos.mjs';
+import { SITIO, CONTACTO, SERVICIOS, ETAPAS, FAQ, wa } from './datos.mjs';
 import { leerNotas, revisarNotas, sinHtml } from './notas.mjs';
 import { PAGINAS } from './servicios.mjs';
+import { escenario, recorrido, tarjeta as tarjetaServicio, alrededorHome, ALREDEDOR, CON_TARJETA } from './alrededor.mjs';
 import {
   RAIZ, ORG, FLECHA, FLECHA_DIAG, esc, asset, versionar, nav, instagramCabecera, pieEnlaces, serviciosHome, faqHome, preguntas,
   organizacion, faqLd, migasLd, ld, ldHome, compartir, marcar, instagramHome, contactoHome,
@@ -144,52 +145,61 @@ async function tarjeta(slug) {
 }
 
 // ---------- Servicios ----------
-function bloque(b) {
+function bloque(b, actual) {
   const p = (b.p || []).map((x) => `<p>${x}</p>`).join('\n');
+  const checks = b.checks ? `<ul class="sv-checks">${b.checks.map((t) => `<li>${t}</li>`).join('')}</ul>` : '';
   const lista = b.lista ? `<ul class="sv-list">${b.lista.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${d}</span></li>`).join('')}</ul>` : '';
   const pasos = b.pasos ? `<ol class="sv-steps">${b.pasos.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${d}</span></li>`).join('')}</ol>` : '';
   const tabla = b.tabla ? `<div class="lg-table sv-table" tabindex="0" role="region" aria-label="${esc(b.h)}"><table><thead><tr>${b.tabla.cab.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.tabla.filas.map((f) => `<tr>${f.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>` : '';
-  return `<section class="sv-block" data-m="reveal"><h2 class="d">${esc(b.h)}</h2><div class="sv-body lg-body">${p}${lista}${pasos}${tabla}</div></section>`;
+  const franja = b.recorrido ? `\n<div class="sv-jr">${recorrido({ actual })}</div>` : '';
+  return `<section class="sv-block" data-m="reveal"><h2 class="d">${esc(b.h)}</h2><div class="sv-body lg-body">${p}${checks}${lista}${pasos}${tabla}</div></section>${franja}`;
 }
 
 for (const [i, s] of SERVICIOS.entries()) {
   const g = PAGINAS[s.slug];
   if (!g) throw new Error(`Falta la página de "${s.slug}" en servicios.mjs.`);
   const ruta = `/servicios/${s.slug}/`;
-  const otros = SERVICIOS.filter((o) => o !== s);
+  // Otros servicios: los relacionados y la web, o (en las de la web) los demás de la web.
+  const otros = g.relacionados
+    ? [...g.relacionados, 'diseno-web'].map((slug) => SERVICIOS.find((o) => o.slug === slug)).filter(Boolean)
+    : SERVICIOS.filter((o) => o !== s && !o.grupo);
+  const grupo = SERVICIOS.filter((o) => (o.grupo || '') === (s.grupo || ''));
+  const etapa = s.etapa && ETAPAS.find((e) => e.clave === s.etapa);
+  const ilus = s.mockup ? `\n<figure class="sv-ilus" data-g="fade">${escenario(s)}</figure>` : '';
+  const datosPie = g.datos || ['Respuesta en menos de 24 h hábiles', 'Propuesta por escrito', 'La ves antes de publicarla', 'Dominio a tu nombre'];
   const cuerpo = `
 <article>
-<header class="wrap rh sv-head">
+<header class="wrap rh sv-head${ilus ? ' sv-head--ilus' : ''}">
 <div class="rh-top mono" data-g="fade">
 ${migas([['Maná', '/'], ['Servicios', '/servicios/'], [s.es.menu]])}
-<span>${dos(i + 1)} de ${dos(SERVICIOS.length)}</span>
+<span>${s.grupo && etapa ? esc(etapa.nombre) : `${dos(grupo.indexOf(s) + 1)} de ${dos(grupo.length)}`}</span>
 </div>
 <h1 class="d sv-title">${palabras(g.h1)}</h1>
 <div class="rh-foot">
 <p class="rh-lead" data-g="fade">${esc(g.bajada)}</p>
-<div class="sv-acts" data-g="fade">${botonForm(s.hablemos, 'Pedir cotización', true)}${botonWa('Escribinos por WhatsApp', g.wa)}</div>
-</div>
-<ul class="sv-facts mono" data-g="fade"><li>Respuesta en menos de 24 h hábiles</li><li>Propuesta por escrito</li><li>La ves antes de publicarla</li><li>Dominio a tu nombre</li></ul>
+<div class="sv-acts" data-g="fade">${botonForm(s.hablemos, s.grupo ? 'Quiero este servicio' : 'Pedir cotización', true)}${botonWa('Escribinos por WhatsApp', g.wa)}</div>
+</div>${ilus}
+<ul class="sv-facts mono" data-g="fade">${datosPie.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
 </header>
 <div class="wrap sv-blocks">
-${g.bloques.map(bloque).join('\n')}
+${g.bloques.map((b) => bloque(b, s.slug)).join('\n')}
 </div>
-<section class="wrap sv-pj" aria-labelledby="sv-pj-t">
+${g.proyectos ? `<section class="wrap sv-pj" aria-labelledby="sv-pj-t">
 <div class="sv-h2"><h2 class="d" id="sv-pj-t">${esc(g.proyectosT)}</h2><a class="ulink" href="/proyectos/">Ver los ${proyectos.length} proyectos →</a></div>
 <ul class="sv-grid">
 ${(await Promise.all(g.proyectos.map(tarjeta))).join('\n')}
 </ul>
-</section>
+</section>` : ''}
 <section class="wrap sv-faq" aria-labelledby="sv-faq-t">
 <h2 class="d" id="sv-faq-t">Preguntas frecuentes</h2>
 ${preguntas(g.faq)}
 </section>
 <nav class="wrap sv-otros" aria-label="Otros servicios">
-<p class="mono lbl">Otros servicios</p>
+<p class="mono lbl">${g.relacionados ? 'Suele ir con' : 'Otros servicios'}</p>
 <ul>${otros.map((o) => `<li><a href="/servicios/${o.slug}/"><b class="d">${esc(o.es.nombre)}</b><span>${esc(o.es.resumen)}</span></a></li>`).join('')}</ul>
 </nav>
 </article>
-${cierre('Contanos qué necesitás y te mandamos la propuesta.', s.hablemos, g.wa)}`;
+${cierre(g.cierre || 'Contanos qué necesitás y te mandamos la propuesta.', s.hablemos, g.wa)}`;
   const url = SITIO + ruta;
   await escribir(`servicios/${s.slug}/index.html`, pagina({
     titulo: g.titulo, descripcion: g.descripcion, ruta, actual: 'servicios', proyecto: s.hablemos, waTexto: g.wa.startsWith('Hola') && !g.wa.endsWith(': ') ? g.wa : 'Hola Maná, quiero mejorar mi web.', cuerpo,
@@ -201,24 +211,32 @@ ${cierre('Contanos qué necesitás y te mandamos la propuesta.', s.hablemos, g.w
 }
 
 await escribir('servicios/index.html', pagina({
-  titulo: 'Servicios de diseño y desarrollo web | Maná', ruta: '/servicios/', actual: 'servicios',
-  descripcion: 'Qué hacemos en Maná: diseño web para empresas, rediseño, landing pages, tiendas online y plataformas a medida. Mirá qué incluye cada uno y pedí cotización.',
+  titulo: 'Servicios de diseño web, redes, videos y WhatsApp para empresas | Maná', ruta: '/servicios/', actual: 'servicios',
+  descripcion: 'Qué hacemos en Maná: diseño web, rediseño, landing pages, tiendas online y plataformas a medida. Y alrededor de tu web: redes, contenido, videos, bots de WhatsApp y perfil de Google.',
   cuerpo: `
 <section class="wrap rh sv-head">
-<div class="rh-top mono" data-g="fade">${migas([['Maná', '/'], ['Servicios']])}<span>${SERVICIOS.length} servicios</span></div>
+<div class="rh-top mono" data-g="fade">${migas([['Maná', '/'], ['Servicios']])}<span>La web y ${ALREDEDOR.length} servicios más</span></div>
 <h1 class="d sv-title">${palabras('Servicios de diseño y desarrollo web')}</h1>
 <div class="rh-foot">
-<p class="rh-lead" data-g="fade">Hacemos webs para empresas y profesionales de Argentina y otros países. Elegí lo que necesitás para ver qué incluye, cómo se hace y de qué depende el precio.</p>
+<p class="rh-lead" data-g="fade">Hacemos webs para empresas y profesionales de Argentina y otros países: es nuestro servicio principal. Alrededor, un equipo especializado para cada cosa que la rodea, coordinado por nosotros. Elegí lo que necesitás para ver qué incluye y cómo se hace.</p>
 <div class="sv-acts" data-g="fade">${botonForm('nose', 'Pedir cotización', true)}${botonWa('Escribinos por WhatsApp', 'Hola Maná, quiero cotizar una web.')}</div>
 </div>
 </section>
 <section class="wrap sv-index" aria-label="Servicios">
-<ol>${SERVICIOS.map((s, i) => `<li data-m="reveal"><a href="/servicios/${s.slug}/"><span class="mono">${dos(i + 1)}</span><span class="sv-index-t"><b class="d">${esc(s.es.nombre)}</b><span>${esc(s.es.resumen)}</span></span><span class="arrow">${FLECHA_DIAG}</span></a></li>`).join('')}</ol>
+<ol>${SERVICIOS.filter((s) => !s.grupo).map((s, i) => `<li data-m="reveal"><a href="/servicios/${s.slug}/"><span class="mono">${dos(i + 1)}</span><span class="sv-index-t"><b class="d">${esc(s.es.nombre)}</b><span>${esc(s.es.resumen)}</span></span><span class="arrow">${FLECHA_DIAG}</span></a></li>`).join('')}</ol>
+</section>
+<section class="wrap svx" aria-labelledby="svx-t">
+<div class="sv-h2"><h2 class="d" id="svx-t">Y todo lo que rodea a tu web</h2></div>
+<p class="svx-lead" data-m="reveal">La web es donde te eligen. Antes, alguien tiene que encontrarte y conocerte; después, alguien tiene que responderte y cobrarte. Para cada paso tenemos un equipo especializado.</p>
+${recorrido()}
+<ul class="sx-grid">
+${CON_TARJETA().map((s) => tarjetaServicio(s)).join('\n')}
+</ul>
 </section>
 <section class="wrap sv-faq" aria-labelledby="sv-faq-t"><h2 class="d" id="sv-faq-t">Preguntas frecuentes</h2>
 ${faqHome()}
 </section>
-${cierre('¿No sabés cuál te conviene? Lo vemos juntos.', 'nose', 'Hola Maná, quiero una web y no sé qué me conviene.')}`,
+${cierre('¿No sabés por dónde empezar? Lo vemos juntos.', 'nose', 'Hola Maná, quiero hacerles una consulta y no sé por dónde empezar.')}`,
   schema: [organizacion(), migasLd([['Maná', '/'], ['Servicios', '/servicios/']])],
 }));
 
@@ -359,7 +377,7 @@ for (const [rel, actual] of A_MANO) {
   const html = versionar(marcar(antes.replace(/\r\n/g, '\n'), {
     compartir: compartir({ ruta, titulo: sinEsc(titulo), descripcion: sinEsc(descripcion), ingles: !rel.startsWith('legal/') }),
     igposts: instagramHome(), contacto: contactoHome(),
-    nav: nav({ actual }), ig: instagramCabecera(false), pie: pieEnlaces(), servicios: serviciosHome(), faq: faqHome(), ld: ldHome(),
+    nav: nav({ actual }), ig: instagramCabecera(false), pie: pieEnlaces(), servicios: serviciosHome(), alrededor: alrededorHome(), faq: faqHome(), ld: ldHome(),
     blog: entradas[0] ? `<a class="ig-nota" href="${entradas[0].ruta}"><span class="mono">Del blog · ${esc(entradas[0].tema)}</span><b class="d">${esc(entradas[0].h1)}</b><span class="arrow">${FLECHA_DIAG}</span></a>` : '',
   }));
   const salida = crlf ? html.replace(/\n/g, '\r\n') : html;
@@ -393,7 +411,7 @@ Sitemap: ${SITIO}/sitemap.xml
 
 await escribir('llms.txt', `# Maná
 
-> Maná es un estudio de diseño y desarrollo web de Argentina, formado por Santiago y Damián. Hace webs para empresas, rediseños, landing pages, tiendas online y plataformas a medida. Trabaja a distancia con empresas de Argentina, España y otros países, en español e inglés.
+> Maná es un estudio de diseño y desarrollo web de Argentina, formado por Santiago y Damián. Hace webs para empresas, rediseños, landing pages, tiendas online y plataformas a medida: es su servicio principal. Alrededor de la web, con un equipo especializado para cada uno y coordinados por ellos dos, ofrece gestión de redes sociales, contenido para redes, videos, bots de WhatsApp y la optimización del perfil de negocio en Google. Trabaja a distancia con empresas de Argentina, España y otros países, en español e inglés.
 
 ## Contacto
 

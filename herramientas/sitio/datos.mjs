@@ -14,7 +14,10 @@ export const CONTACTO = {
 export const wa = (texto) => `https://wa.me/${CONTACTO.whatsapp}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
 
 // Lo que hacemos. En español cada servicio tiene su página (servicios.mjs); en inglés, el link abre el formulario.
-// `hablemos` es el tipo de proyecto con el que arranca el formulario.
+// `hablemos` es el tipo de proyecto con el que arranca el formulario (o, en los de alrededor, el servicio que marca).
+// Primero la web, nuestro servicio principal. Después, con `grupo: 'alrededor'`, lo que la rodea: cada uno con su
+// equipo especializado, coordinado por nosotros. `etapa` es su paso en el recorrido del cliente (ETAPAS, abajo) y
+// `mockup` su ilustración (alrededor.mjs); `corto` es el texto de su tarjeta.
 export const SERVICIOS = [
   {
     slug: 'diseno-web', hablemos: 'cero',
@@ -32,15 +35,63 @@ export const SERVICIOS = [
     en: { nombre: 'Landing page', menu: 'Landing page', resumen: 'A single page to sell one service or product, built for traffic coming from Instagram and Google Ads.' },
   },
   {
-    slug: 'tienda-online', hablemos: 'tienda',
-    es: { nombre: 'Tienda online', menu: 'Tienda online', resumen: 'Catálogo, carrito y cobro con Mercado Pago. Sobre Tiendanube o Shopify, o programada a medida si tu producto lo pide.' },
-    en: { nombre: 'Online store', menu: 'Online store', resumen: 'Catalog, cart and payments. On Tiendanube or Shopify, or custom-coded if your product needs it.' },
+    slug: 'tienda-online', hablemos: 'tienda', etapa: 'compran', mockup: 'tienda',
+    es: { nombre: 'Tienda online', menu: 'Tienda online', resumen: 'Catálogo, carrito y cobro con Mercado Pago, sobre Tiendanube, Shopify o a medida. Y si querés, la gestionamos: productos, precios y promociones.',
+      corto: 'Una tienda fácil de usar desde el celular, y la mantenemos: productos, precios, promociones y pedidos.',
+      ilustracion: 'Ejemplo de una tienda en el celular: productos con precio, el carrito con el total y las formas de pago, y el aviso de un pedido nuevo.' },
+    en: { nombre: 'Online store', menu: 'Online store', resumen: 'Catalog, cart and payments, on Tiendanube, Shopify or custom-coded. And if you like, we run it for you: products, prices and offers.',
+      corto: 'A store that’s easy to use on a phone, and we keep it running: products, prices, offers and orders.',
+      ilustracion: 'Example of a store on a phone: products with prices, the cart with its total and payment options, and a new order notification.' },
   },
   {
     slug: 'plataformas-a-medida', hablemos: 'plataforma',
     es: { nombre: 'Plataforma a medida', menu: 'Plataformas a medida', resumen: 'Portal de clientes, turnos, cotizadores o un panel interno: el sistema que hoy resolvés con planillas y mensajes.' },
     en: { nombre: 'Custom platform', menu: 'Custom platforms', resumen: 'Client portal, bookings, quote builders or an internal dashboard: the system you now run on spreadsheets and messages.' },
   },
+  {
+    slug: 'perfil-de-google', hablemos: 'google_perfil', grupo: 'alrededor', etapa: 'encuentran', mockup: 'google',
+    es: { nombre: 'Perfil de negocio en Google', menu: 'Perfil de Google', resumen: 'Ordenamos tu ficha de Google para que aparezcas cuando te buscan cerca: datos correctos, buenas fotos, reseñas respondidas y un link directo a tu web.', corto: 'Que aparezcas cuando te buscan cerca, con datos correctos, buenas fotos y reseñas respondidas.',
+      ilustracion: 'Ejemplo de una ficha de negocio en el mapa: tu negocio marcado, con reseñas, horario y los botones para llamar, ver cómo llegar o entrar a la web.' },
+    en: { nombre: 'Google Business Profile', menu: 'Google Business Profile', resumen: 'We get your Google listing in order so you show up when people nearby search for you: accurate details, good photos, answered reviews and a direct link to your website.', corto: 'Show up when people nearby search for you, with the right details, good photos and answered reviews.',
+      ilustracion: 'Example of a business listing on the map: your business pinned, with reviews, opening hours and buttons to call, get directions or visit the website.' },
+  },
+  {
+    slug: 'redes-sociales', hablemos: 'redes', grupo: 'alrededor', etapa: 'conocen', mockup: 'redes',
+    es: { nombre: 'Gestión de redes sociales', menu: 'Redes sociales', resumen: 'Tus redes al día sin que tengas que pensar en ellas: planificamos el mes, publicamos, respondemos comentarios y mensajes, y te contamos qué funcionó.', corto: 'Planificamos el mes, publicamos, respondemos y te contamos qué funcionó.',
+      ilustracion: 'Ejemplo de un plan del mes: un calendario con las publicaciones de cada día, unas ya publicadas y otras programadas, y un mensaje respondido.' },
+    en: { nombre: 'Social media management', menu: 'Social media', resumen: 'Your social media kept up to date without you having to think about it: we plan the month, post, reply to comments and messages, and tell you what worked.', corto: 'We plan the month, post, reply and tell you what worked.',
+      ilustracion: 'Example of a monthly plan: a calendar with each day’s posts, some already published and others scheduled, and a message that got a reply.' },
+  },
+  {
+    slug: 'contenido-para-redes', hablemos: 'contenido', grupo: 'alrededor', etapa: 'conocen', mockup: 'contenido',
+    es: { nombre: 'Contenido para redes', menu: 'Contenido para redes', resumen: 'Posteos, carruseles e historias diseñados con la cara de tu marca y escritos para que se entiendan en dos segundos.', corto: 'Posteos, carruseles e historias con la cara de tu marca, escritos para entenderse rápido.',
+      ilustracion: 'Ejemplo de piezas para redes: un carrusel de cinco láminas, un posteo de producto y una cita, con el texto de la publicación abajo.' },
+    en: { nombre: 'Social media content', menu: 'Social media content', resumen: 'Posts, carousels and stories designed in your brand’s look and written to be understood in two seconds.', corto: 'Posts, carousels and stories that look like your brand and are written to be understood fast.',
+      ilustracion: 'Example of social media pieces: a five-slide carousel, a product post and a quote, with the post’s caption underneath.' },
+  },
+  {
+    slug: 'videos', hablemos: 'videos', grupo: 'alrededor', etapa: 'conocen', mockup: 'videos',
+    es: { nombre: 'Videos para redes y webs', menu: 'Videos', resumen: 'Reels, TikToks y animaciones de marca que se miran hasta el final, y videos para que tu web muestre tu trabajo en movimiento.', corto: 'Reels, TikToks y animaciones que se miran hasta el final, y videos para que tu web se mueva.',
+      ilustracion: 'Ejemplo de un video vertical con subtítulos y, al lado, la línea de edición con sus cortes, la música y los formatos de cada red.' },
+    en: { nombre: 'Videos for social media and websites', menu: 'Videos', resumen: 'Reels, TikToks and brand animations people watch to the end, and videos that show your work in motion on your website.', corto: 'Reels, TikToks and animations people watch to the end, and videos that bring your website to life.',
+      ilustracion: 'Example of a vertical video with captions and, next to it, the editing timeline with its cuts, the music and each network’s formats.' },
+  },
+  {
+    slug: 'bots-de-whatsapp', hablemos: 'whatsapp_bot', grupo: 'alrededor', etapa: 'escriben', mockup: 'whatsapp',
+    es: { nombre: 'Bots de WhatsApp', menu: 'Bots de WhatsApp', resumen: 'Un agente que responde por vos a cualquier hora: contesta las preguntas de siempre, toma turnos y pedidos, y te pasa la conversación cuando hace falta una persona.', corto: 'Un agente que responde a cualquier hora, toma turnos y pedidos, y te pasa la charla cuando hace falta.',
+      ilustracion: 'Ejemplo de una conversación de WhatsApp a la noche: un cliente pide turno, el agente le ofrece horarios, lo reserva y le avisa que le va a mandar un recordatorio.' },
+    en: { nombre: 'WhatsApp bots', menu: 'WhatsApp bots', resumen: 'An agent that replies for you at any hour: it answers the usual questions, takes bookings and orders, and hands you the conversation when a person is needed.', corto: 'An agent that replies at any hour, takes bookings and orders, and hands the chat to you when needed.',
+      ilustracion: 'Example of a late-night WhatsApp conversation: a client asks for an appointment, the agent offers times, books it and says it will send a reminder.' },
+  },
+];
+
+// El recorrido del cliente, en orden. La web es "eligen": ahí está el resto de SERVICIOS.
+export const ETAPAS = [
+  { clave: 'encuentran', nombre: 'Te encuentran', en: 'They find you' },
+  { clave: 'conocen', nombre: 'Te conocen', en: 'They get to know you' },
+  { clave: 'eligen', nombre: 'Te eligen', en: 'They choose you' },
+  { clave: 'escriben', nombre: 'Te escriben', en: 'They message you' },
+  { clave: 'compran', nombre: 'Te compran', en: 'They buy' },
 ];
 
 // Preguntas frecuentes de la home. Solo lo que es así de verdad (cerebro: «Modelos de servicio y propiedad», «Flujo por

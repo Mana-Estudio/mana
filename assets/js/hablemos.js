@@ -1,7 +1,8 @@
 // "Hablemos": the contact popup. Five short steps gather what we need to answer a lead properly (the project, the
 // business, goals and features, budget and timing, how to reach them), then a review and the send. Each lead lands in
 // Radar Panel as a "Referido de Maná" (POST /api/referidos, see its README), with the page and design it came from.
-// Opens from every link to #contacto, from [data-hablemos] (its value preselects the project type) and from /#hablemos.
+// Opens from every link to #contacto, from [data-hablemos] (its value preselects the project type, or a service from
+// /servicios/: then the project is "Otra cosa" with that service ticked) and from /#hablemos.
 // If the visitor said yes to "preferencias" in the cookie notice (legal.js), answers stay in this browser until they're
 // sent, so closing it loses nothing. Sending needs the privacy box ticked: the policy version travels with the lead.
 (function () {
@@ -60,8 +61,18 @@
     { v: 'landing', t: L('Una landing page', 'A landing page'), d: L('Una página enfocada en vender una sola cosa.', 'One page focused on selling one thing.') },
     { v: 'tienda', t: L('Una tienda online', 'An online store'), d: L('Catálogo, carrito y pagos para vender por internet.', 'Catalog, cart and payments to sell online.') },
     { v: 'plataforma', t: L('Una plataforma a medida', 'A custom platform'), d: L('Portal de clientes, reservas o un panel interno.', 'Client portal, bookings or an internal dashboard.') },
-    { v: 'nose', t: L('Todavía no sé', 'Not sure yet'), d: L('Contanos qué te pasa y lo definimos juntos.', 'Tell us what’s going on and we’ll figure it out together.') },
+    { v: 'nose', t: L('Otra cosa', 'Something else'), d: L('Redes, videos, WhatsApp, Google, o todavía no sabés.', 'Social media, videos, WhatsApp, Google, or not sure yet.') },
   ];
+  // The services around the website (servicios/servicios.json). Radar doesn't store them yet: they travel in "servicios"
+  // and, so nobody misses them, as the first line of the message (always in Spanish, it's for us).
+  const SERVICIOS = [
+    ['redes', L('Gestión de redes', 'Social media management'), 'Gestión de redes'],
+    ['contenido', L('Contenido para redes', 'Social media content'), 'Contenido para redes'],
+    ['videos', L('Videos', 'Videos'), 'Videos'],
+    ['whatsapp_bot', L('Bot de WhatsApp', 'WhatsApp bot'), 'Bot de WhatsApp'],
+    ['google_perfil', L('Perfil de Google', 'Google Business Profile'), 'Perfil de Google'],
+  ];
+  const soloServicios = () => S.proyecto === 'nose';
   const OBJETIVOS = [
     { v: 'consultas', t: L('Más consultas', 'More inquiries'), d: L('Que te escriban más clientes.', 'More clients reaching out.') },
     { v: 'vender', t: L('Vender online', 'Sell online'), d: L('Cobrar desde la web.', 'Take payments on the website.') },
@@ -111,7 +122,7 @@
 
   const blank = () => ({
     proyecto: '', empresa: '', rubro: { clave: '', texto: '' }, pais: EN ? 'US' : 'AR', pais_otro: '', ciudad: '', tiene_web: null, web: '',
-    objetivo: '', funciones: [], presupuesto: '', plazo: '', contenido: [],
+    objetivo: '', funciones: [], servicios: [], presupuesto: '', plazo: '', contenido: [],
     nombre: '', preferencia: 'whatsapp', telefono: '', email: '', mensaje: '',
   });
 
@@ -189,7 +200,11 @@
   function answer(i) {
     if (i === 0) return label(PROYECTOS, S.proyecto);
     if (i === 1) return [S.empresa.trim(), rubroName()].filter(Boolean).join(' · ');
-    if (i === 2) return [label(OBJETIVOS, S.objetivo), S.funciones.length ? `+${S.funciones.length} ${S.funciones.length === 1 ? L('función', 'feature') : L('funciones', 'features')}` : ''].filter(Boolean).join(' ');
+    if (i === 2) {
+      const n = S.funciones.length;
+      const k = S.servicios.length;
+      return [label(OBJETIVOS, S.objetivo), n ? `+${n} ${n === 1 ? L('función', 'feature') : L('funciones', 'features')}` : '', k ? `+${k} ${k === 1 ? L('servicio', 'service') : L('servicios', 'services')}` : ''].filter(Boolean).join(' ');
+    }
     if (i === 3) return [S.presupuesto === 'charlar' ? L('A charlar', 'To discuss') : label(PRESUPUESTOS, S.presupuesto), label(PLAZOS, S.plazo)].filter(Boolean).join(' · ');
     if (i === 4) return [S.nombre.trim(), S.nombre.trim() ? `${L('por', 'via')} ${label(PREFERENCIAS, S.preferencia)}` : ''].filter(Boolean).join(' ');
     return '';
@@ -294,16 +309,26 @@
   }
 
   function viewObjetivos() {
-    return `${head(2, L('¿Qué tiene que lograr tu web?', 'What should your website achieve?'), L('Elegí lo más importante y sumá lo que te gustaría que tenga.', 'Pick what matters most and add what you’d like it to have.'))}
+    const solo = soloServicios();
+    const servicios = `<div class="hb-block" data-a>
+        <p class="hb-q">${solo ? L('Los servicios que te interesan', 'The services you’re interested in') : L('¿Sumamos algo más?', 'Anything else on top?')} <span class="hb-opt">${L('opcional', 'optional')}</span></p>
+        <div class="hb-chips">${SERVICIOS.map((x) => chip('servicios', x, true)).join('')}</div>
+      </div>`;
+    return `${solo
+      ? head(2, L('¿Qué querés lograr?', 'What do you want to achieve?'), L('Elegí lo más importante y marcá los servicios que te interesan.', 'Pick what matters most and tick the services you’re interested in.'))
+      : head(2, L('¿Qué tiene que lograr tu web?', 'What should your website achieve?'), L('Elegí lo más importante y sumá lo que te gustaría que tenga.', 'Pick what matters most and add what you’d like it to have.'))}
       <p class="hb-q" data-a>${L('Lo más importante', 'What matters most')}</p>
       <div class="hb-tiles is-five" role="radiogroup" aria-label="${L('Objetivo principal', 'Main goal')}" data-req="objetivo">${OBJETIVOS.map((o, i) => tile('objetivo', o, i, ICON[o.v], true)).join('')}</div>${err('objetivo')}
-      <div class="hb-block" data-a>
+      ${solo ? servicios : `<div class="hb-block" data-a>
         <p class="hb-q">${L('Lo que te gustaría que tenga', 'What you’d like it to have')} <span class="hb-opt">${L('opcional', 'optional')}</span></p>
         <div class="hb-chips">${FUNCIONES.map((f) => chip('funciones', f, true)).join('')}</div>
-      </div>`;
+      </div>
+      ${servicios}`}`;
   }
 
   const budgetIndex = () => PRESUPUESTOS.findIndex((p) => p.v === S.presupuesto);
+  // For services only, the ranges' examples (landing, store…) don't apply.
+  const budgetDesc = (i) => (soloServicios() ? L('Si es un servicio de todos los meses, pensá el número por mes.', 'If it’s a monthly service, think of the figure per month.') : PRESUPUESTOS[i].d);
   function viewAlcance() {
     const i = budgetIndex();
     const at = i < 0 ? 2 : i;
@@ -317,7 +342,7 @@
           <output class="hb-range-bubble mono" data-bubble>${i < 0 ? L('Mové la barra', 'Move the slider') : PRESUPUESTOS[i].t}</output>
         </div>
         <div class="hb-range-scale mono" aria-hidden="true">${PRESUPUESTOS.map((p, k) => `<span style="--k:${k / 4}"${k === at && i >= 0 ? ' class="on"' : ''}>${p.s}</span>`).join('')}</div>
-        <p class="hb-range-desc" data-budget-desc>${i < 0 ? L('Elegí un rango o dejalo para la charla.', 'Pick a range or leave it for the call.') : PRESUPUESTOS[i].d}</p>
+        <p class="hb-range-desc" data-budget-desc>${i < 0 ? L('Elegí un rango o dejalo para la charla.', 'Pick a range or leave it for the call.') : budgetDesc(i)}</p>
         ${err('presupuesto')}
       </div>
       <div class="hb-block" data-req="plazo" data-a>
@@ -367,7 +392,7 @@
       <div class="hb-review">
         ${card(0, row(L('Proyecto', 'Project'), label(PROYECTOS, S.proyecto)))}
         ${card(1, row(L('Empresa', 'Company'), S.empresa.trim()) + row(L('Rubro', 'Industry'), rubroName()) + row(L('Dónde', 'Where'), [S.ciudad.trim(), paisName()].filter(Boolean).join(', ')) + row(L('Web', 'Website'), web))}
-        ${card(2, row(L('Objetivo', 'Goal'), label(OBJETIVOS, S.objetivo)) + row(L('Que tenga', 'Features'), S.funciones.map((f) => label(FUNCIONES, f)).join(', ')))}
+        ${card(2, row(L('Objetivo', 'Goal'), label(OBJETIVOS, S.objetivo)) + row(L('Que tenga', 'Features'), S.funciones.map((f) => label(FUNCIONES, f)).join(', ')) + row(L('Servicios', 'Services'), S.servicios.map((x) => label(SERVICIOS, x)).join(', ')))}
         ${card(3, row(L('Presupuesto', 'Budget'), S.presupuesto === 'charlar' ? L('Prefiero charlarlo', 'I’d rather talk it over') : label(PRESUPUESTOS, S.presupuesto)) + row(L('Plazo', 'Timing'), label(PLAZOS, S.plazo)) + row(L('Ya tengo', 'I already have'), S.contenido.map((c) => label(CONTENIDOS, c)).join(', ')))}
         ${card(4, row(L('Nombre', 'Name'), S.nombre.trim()) + row(L('Preferís', 'Preferred'), label(PREFERENCIAS, S.preferencia)) + row(L('Teléfono', 'Phone'), S.telefono.trim() ? `${S.telefono.trim().startsWith('+') ? '' : `${prefix()} `}${S.telefono.trim()}` : '') + row('Email', S.email.trim()) + row(L('Mensaje', 'Message'), S.mensaje.trim()))}
       </div>
@@ -415,7 +440,7 @@
     const web = S.proyecto === 'rediseno' || S.tiene_web === true ? S.web.trim() : '';
     const tel = S.telefono.trim();
     return [
-      L('Hola Maná, quiero cotizar una web.', 'Hi Maná, I’d like a quote for a website.'), '',
+      soloServicios() ? L('Hola Maná, quiero hacerles una consulta.', 'Hi Maná, I’d like to ask you about something.') : L('Hola Maná, quiero cotizar una web.', 'Hi Maná, I’d like a quote for a website.'), '',
       line(L('Proyecto', 'Project'), label(PROYECTOS, S.proyecto)),
       line(L('Empresa', 'Company'), S.empresa.trim()),
       line(L('Rubro', 'Industry'), rubroName()),
@@ -423,6 +448,7 @@
       line(L('Web actual', 'Current website'), web),
       line(L('Objetivo', 'Goal'), label(OBJETIVOS, S.objetivo)),
       line(L('Que tenga', 'Features'), S.funciones.map((f) => label(FUNCIONES, f)).join(', ')),
+      line(L('Servicios', 'Services'), S.servicios.map((x) => label(SERVICIOS, x)).join(', ')),
       line(L('Presupuesto', 'Budget'), S.presupuesto === 'charlar' ? L('Prefiero charlarlo', 'I’d rather talk it over') : label(PRESUPUESTOS, S.presupuesto)),
       line(L('Plazo', 'Timing'), label(PLAZOS, S.plazo)),
       line(L('Ya tengo', 'I already have'), S.contenido.map((c) => label(CONTENIDOS, c)).join(', ')),
@@ -639,8 +665,10 @@
     nextBtn.classList.add('is-sending');
     nextBtn.disabled = true;
     nextBtn.querySelector('.hb-next-t').textContent = L('Enviando…', 'Sending…');
+    const extras = S.servicios.map((x) => (find(SERVICIOS, x) || [])[2]).filter(Boolean);
     const body = {
       ...S,
+      mensaje: ((extras.length ? `Servicios: ${extras.join(', ')}${S.mensaje.trim() ? '\n\n' : ''}` : '') + S.mensaje.trim()).slice(0, 2000),
       tiene_web: S.proyecto === 'rediseno' ? true : S.tiene_web,
       web: S.proyecto === 'rediseno' || S.tiene_web === true ? S.web.trim() : '',
       pais: S.pais === 'otro' ? '' : S.pais,
@@ -814,7 +842,7 @@
     const bubble = r.querySelector('[data-bubble]');
     const desc = stage.querySelector('[data-budget-desc]');
     const t = S.presupuesto === 'charlar' ? L('Lo charlamos', 'We’ll talk it over') : i < 0 ? L('Mové la barra', 'Move the slider') : PRESUPUESTOS[i].t;
-    const d = S.presupuesto === 'charlar' ? L('Perfecto: lo vemos en la primera charla, según lo que necesites.', 'Great: we’ll figure it out on the first call, based on what you need.') : i < 0 ? L('Elegí un rango o dejalo para la charla.', 'Pick a range or leave it for the call.') : PRESUPUESTOS[i].d;
+    const d = S.presupuesto === 'charlar' ? L('Perfecto: lo vemos en la primera charla, según lo que necesites.', 'Great: we’ll figure it out on the first call, based on what you need.') : i < 0 ? L('Elegí un rango o dejalo para la charla.', 'Pick a range or leave it for the call.') : budgetDesc(i);
     input.setAttribute('aria-valuetext', t);
     if (bubble.textContent !== t) { bubble.textContent = t; anim(bubble, [{ transform: 'translateX(-50%) scale(.85)' }, { transform: 'translateX(-50%) scale(1)' }], { duration: 420, easing: POP }); }
     if (desc.textContent !== d) { desc.textContent = d; anim(desc, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 400 }); }
@@ -966,6 +994,12 @@
     if (ctx.pais && !d) S.pais = ctx.pais;
     if (preset && PROYECTOS.some((p) => p.v === preset)) {
       S.proyecto = preset;
+      if (step === 0) step = 1;
+      reached = Math.max(reached, step);
+    } else if (preset && find(SERVICIOS, preset)) {
+      // From a service page: "Otra cosa" (unless they had already picked a website) with that service ticked.
+      if (!S.proyecto) S.proyecto = 'nose';
+      if (!S.servicios.includes(preset)) S.servicios = [...S.servicios, preset];
       if (step === 0) step = 1;
       reached = Math.max(reached, step);
     }

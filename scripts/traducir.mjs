@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { nav, instagramCabecera, pieEnlaces, serviciosHome, faqHome, ldHome, instagramHome, contactoHome, compartir, marcar } from '../herramientas/sitio/marco.mjs';
+import { alrededorHome } from '../herramientas/sitio/alrededor.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = ['index.html', 'rubros/index.html', 'rubros/rubro.html'];
@@ -99,12 +100,12 @@ const ARCO_HOLD = '<!--arco-->';
 const NOTE = (src) => `<!-- Generado desde /${src} con scripts/traducir.mjs: no editar a mano. Cambiá la página en español o i18n/en.json y volvé a correrlo. -->`;
 // The shared blocks, in English. `actual` marks the page in the menu.
 const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const MARCO = ['nav', 'ig', 'pie', 'servicios', 'faq', 'ld', 'igposts', 'contacto', 'compartir'];
+const MARCO = ['nav', 'ig', 'pie', 'servicios', 'alrededor', 'faq', 'ld', 'igposts', 'contacto', 'compartir'];
 function shared(html, src) {
   const en = true;
   return marcar(html, {
     nav: nav({ en, actual: src === 'index.html' ? 'home' : 'rubros' }),
-    ig: instagramCabecera(en), pie: pieEnlaces({ en }), servicios: serviciosHome({ en }), faq: faqHome({ en }), ld: ldHome({ en }),
+    ig: instagramCabecera(en), pie: pieEnlaces({ en }), servicios: serviciosHome({ en }), alrededor: alrededorHome({ en }), faq: faqHome({ en }), ld: ldHome({ en }),
     igposts: instagramHome({ en }), contacto: contactoHome({ en }),
     compartir: compartir({
       ruta: `/${src.replace(/index\.html$/, '')}`, en, ingles: true,

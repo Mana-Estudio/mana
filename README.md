@@ -33,8 +33,9 @@ después de tocar una página en español, un texto, un CSS o un JS (los assets 
 
 | Archivo | Qué tiene |
 | --- | --- |
-| `datos.mjs` | Dirección del sitio, WhatsApp, email, Instagram, los cinco servicios, las preguntas de la home y los posteos que se muestran |
+| `datos.mjs` | Dirección del sitio, WhatsApp, email, Instagram, los servicios (los cinco de la web y los cinco de alrededor), las etapas del recorrido, las preguntas de la home y los posteos que se muestran |
 | `servicios.mjs` | El contenido de cada página de `/servicios/<slug>/` |
+| `alrededor.mjs` | Los servicios que rodean a la web: sus ilustraciones (HTML y CSS, clases `.ms-`), el recorrido del cliente (`.jr`), las tarjetas (`.sx-`) y el bloque de la home (`<!-- marco:alrededor -->`) |
 | `blog/<slug>.html` | Una nota: arriba, un comentario con sus datos en JSON; abajo, el HTML |
 | `notas.mjs` | Lee las notas y revisa las de caso (abajo): si una no pasa, no se genera nada |
 | `busquedas.mjs <rubro>` | Qué completa Google para la web de un rubro, para elegir la búsqueda de una nota |
@@ -51,6 +52,12 @@ después de tocar una página en español, un texto, un CSS o un JS (los assets 
   `.claude/skills/proyectos/references/nota.md`.
 - **En las páginas a mano** (`index.html`, `rubros/`, `legal/`), lo que está entre `<!-- marco:x -->` y `<!-- /marco:x -->`
   lo escribe el generador. Lo que está entre `<!-- solo-es -->` no pasa a inglés.
+- **La web primero, y lo que la rodea:** los servicios con `grupo: 'alrededor'` (perfil de Google, redes, contenido,
+  videos, bots de WhatsApp) tienen su página, su ilustración (`mockup`) y su paso en el recorrido (`etapa`). La tienda
+  online es de la web pero también lleva ilustración y etapa («Te compran»). Para sumar uno: una entrada en `SERVICIOS`,
+  su página en `PAGINAS` y, si es un dibujo nuevo, su caso en `maqueta()` de `alrededor.mjs`. En el formulario
+  (`hablemos.js`) `hablemos` es la clave del servicio: abre con «Otra cosa» y ese servicio marcado. Radar todavía no
+  guarda esas claves: viajan al principio del mensaje («Servicios: …»).
 - Servicios y blog están solo en español: ahí el botón EN lleva a `/en/`.
 - La dirección oficial es `https://www.manaestudio.ar` (`SITIO` en `datos.mjs`): de ahí salen canonical, hreflang y sitemap.
 

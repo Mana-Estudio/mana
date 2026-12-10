@@ -70,8 +70,9 @@ export function pieEnlaces({ en = false } = {}) {
 }
 
 // ---------- Home: servicios y preguntas ----------
+// Solo los de la web: lo que la rodea va en su propio bloque (alrededorHome, en alrededor.mjs).
 export function serviciosHome({ en = false } = {}) {
-  return SERVICIOS.map((s, i) => {
+  return SERVICIOS.filter((s) => !s.grupo).map((s, i) => {
     const t = en ? s.en : s.es;
     const titulo = en ? esc(t.nombre) : `<a href="/servicios/${s.slug}/">${esc(t.nombre)}</a>`;
     const link = en
