@@ -59,6 +59,8 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 
 ## Blog
 
+- [Cómo conseguir clientes para arquitectos que tramitan planos municipales](https://www.manaestudio.ar/blog/como-conseguir-clientes-para-arquitectos/): Cómo conseguir clientes siendo arquitecto de trámites: planos, regularización y apto crédito. Ejemplo: la propuesta que armamos para A+L Arquitectas.
+- [Portafolio de arquitectura web: cómo mostrar locales y oficinas a quien contrata para una empresa](https://www.manaestudio.ar/blog/portafolio-arquitectura-web/): Cómo armar un portafolio de arquitectura web para obra comercial y corporativa. Ejemplo: la propuesta que armamos para ARP Arquitectos, de Córdoba.
 - [Página web para un estudio de arquitectura con trayectoria: cómo ordenar 40 años de obra](https://www.manaestudio.ar/blog/pagina-web-estudio-de-arquitectura/): Cómo armar la página web de un estudio de arquitectura con muchas obras y varios servicios. Ejemplo: la propuesta que armamos para Estudio Matone.
 - [Páginas web para arquitectos independientes: reseñas, obra real y un presupuesto que llegue completo](https://www.manaestudio.ar/blog/pagina-web-para-arquitectos/): Qué tiene que mostrar la página web de un arquitecto independiente, con un ejemplo: la propuesta que armamos para Lucas Argüello, de Adrogué.
 - [Cuánto cuesta una página web en Argentina en 2026](https://www.manaestudio.ar/blog/cuanto-cuesta-una-pagina-web-en-argentina/): Precios de landing, web de empresa y tienda online en Argentina, qué cambia el presupuesto, los gastos de cada año y qué preguntar antes de pagar una seña.
@@ -66,6 +68,8 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 
 ## Proyectos
 
+- [ARP Arquitectos](https://www.manaestudio.ar/proyectos/arp-arquitectos/): Web corporativa, Arquitectura. Web nueva para un estudio de arquitectura comercial y corporativa de Córdoba: un archivo de obras con filtros y mapa, fichas con cajetín técnico y un presupuesto en cuatro pasos pensado para empresas.
+- [A+L Arquitectas](https://www.manaestudio.ar/proyectos/al-arquitectura/): Web nueva, Arquitectura. Web nueva para dos arquitectas de zona sur que tramitan planos municipales: siete páginas, un test que te dice qué trámite necesitás y una página propia para Almirante Brown.
 - [Estudio Matone](https://www.manaestudio.ar/proyectos/estudio-matone/): Rediseño de web, Arquitectura. Web nueva para un estudio de arquitectura de Adrogué que proyecta y construye desde 1981: obras con ficha técnica, un mapa de la zona sur a la costa y un presupuesto en seis pasos.
 - [Lucas Argüello Arquitecto](https://www.manaestudio.ar/proyectos/lucas-arguello/): Rediseño de web, Arquitectura. Web nueva para un arquitecto de Adrogué con 30 opiniones de cinco estrellas en Google: una obra contada con sus fotos fechadas, una ficha por trabajo y un presupuesto con camino propio para planos municipales.
 - [OHA Construcciones](https://www.manaestudio.ar/proyectos/oha/): Web corporativa, Construcción. Web para una constructora de Mendoza con obra pública, barrios y torres en pozo: 11 obras con ficha y fuente oficial, una consulta por pasos y una página de posventa.

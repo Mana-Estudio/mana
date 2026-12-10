@@ -1,7 +1,7 @@
 {
   "org": "Mana-Estudio",
   "sitio": "https://www.manaestudio.ar",
-  "actualizado": "2026-12-09",
+  "actualizado": "2026-12-10",
   "notasDesde": "2026-12-06",
   "ignorar": [
     "mana",
@@ -11,6 +11,160 @@
     "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "arp-arquitectos",
+      "nombre": "ARP Arquitectos",
+      "tipo": "Web corporativa",
+      "rubro": "Arquitectura",
+      "lugar": "Córdoba",
+      "fecha": "2026-12-10",
+      "url": "https://arp-arquitectos.manaestudio.ar/",
+      "repo": "Mana-Estudio/arp-arquitectos",
+      "color": "#EDEBE8",
+      "resumen": "Web nueva para un estudio de arquitectura comercial y corporativa de Córdoba: un archivo de obras con filtros y mapa, fichas con cajetín técnico y un presupuesto en cuatro pasos pensado para empresas.",
+      "cliente": "Estudio de arquitectura de Córdoba con sede también en Texas. Diseña locales, flagships, showrooms, oficinas y algunas viviendas, con metodología Design & Build, y suma más de 100 proyectos en Argentina, España y Estados Unidos. Su obra salió en Designboom y ArchDaily.",
+      "problemas": [
+        "La marca decía tres cosas distintas: «Arquitectura & Desarrollo» en la web, «Arquitectos y Desarrollistas» en Google y otra frase en Instagram. No quedaba claro si era un estudio corporativo, un desarrollista o un estudio de vivienda.",
+        "El menú tenía Inicio, Nosotros, Proyectos, Clientes y Contacto, sin una página por servicio ni por ciudad para aparecer en búsquedas como «diseño de oficinas en Córdoba».",
+        "La web era un WordPress con tema premium, constructor visual y once plugins: cada uno se tenía que actualizar a mano.",
+        "Las obras publicadas en revistas de arquitectura y los clientes con marca no tenían un lugar propio en la web."
+      ],
+      "soluciones": [
+        "Un título que dice qué hacen y dónde: «Locales, oficinas y showrooms en Córdoba, del concept a la apertura».",
+        "Una página por servicio (comercial, corporativa, institucional y vivienda), con preguntas frecuentes, y otra para explicar Design & Build.",
+        "Sitio estático: sin base de datos, sin panel de acceso y sin plugins que actualizar.",
+        "Un archivo de obras con buscador, filtros por tipo, país y estado, vista de mapa, y fichas con cajetín técnico que aclaran si es render, obra en curso u obra terminada.",
+        "Las revistas que publicaron su obra y una cinta de marcas clientes, un presupuesto en cuatro pasos, versión en inglés y un dossier para imprimir."
+      ],
+      "funcionalidades": [
+        "Archivo con filtros y mapa",
+        "Fichas con cajetín técnico",
+        "Presupuesto en cuatro pasos",
+        "Mi selección de obras",
+        "Versión en inglés",
+        "Dossier para imprimir"
+      ],
+      "stack": [
+        "Next.js",
+        "Motion",
+        "Lenis"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/arp-arquitectos/home.webp",
+        "completa": "/assets/img/proyectos/arp-arquitectos/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/arp-arquitectos/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Company website",
+        "rubro": "Architecture",
+        "lugar": "Córdoba",
+        "resumen": "New website for a commercial and corporate architecture firm in Córdoba: a project archive with filters and a map, project pages with a technical title block and a four-step quote built for companies.",
+        "cliente": "Architecture firm based in Córdoba, with an office in Texas as well. It designs stores, flagships, showrooms, offices and some homes using a Design & Build approach, and counts more than 100 projects in Argentina, Spain and the United States. Its work has appeared in Designboom and ArchDaily.",
+        "problemas": [
+          "The brand said three different things: “Architecture & Development” on the website, “Architects and Developers” on Google and another line on Instagram. It wasn’t clear whether it was a corporate studio, a developer or a residential firm.",
+          "The menu had Home, About, Projects, Clients and Contact, with no page per service or per city to show up in searches like “office design in Córdoba”.",
+          "The site was a WordPress install with a premium theme, a page builder and eleven plugins, each of which had to be updated by hand.",
+          "The projects featured in architecture magazines and the brand-name clients had no place of their own on the site."
+        ],
+        "soluciones": [
+          "A headline that says what they do and where: “Stores, offices and showrooms in Córdoba, from concept to opening day.”",
+          "A page per service (commercial, corporate, institutional and residential), with FAQs, and another one explaining Design & Build.",
+          "A static site: no database, no login panel and no plugins to update.",
+          "A project archive with search, filters by type, country and status, a map view, and project pages with a technical title block that state whether it is a render, under construction or finished.",
+          "The magazines that published their work and a strip of client brands, a four-step quote, an English version and a printable dossier."
+        ],
+        "funcionalidades": [
+          "Archive with filters and map",
+          "Project pages with title block",
+          "Four-step quote",
+          "My project shortlist",
+          "English version",
+          "Printable dossier"
+        ]
+      }
+    },
+    {
+      "slug": "al-arquitectura",
+      "nombre": "A+L Arquitectas",
+      "tipo": "Web nueva",
+      "rubro": "Arquitectura",
+      "lugar": "Zona sur del GBA",
+      "fecha": "2026-12-10",
+      "url": "https://al-arquitectura.manaestudio.ar/",
+      "repo": "Mana-Estudio/al-arquitectura",
+      "color": "#F5F0E8",
+      "resumen": "Web nueva para dos arquitectas de zona sur que tramitan planos municipales: siete páginas, un test que te dice qué trámite necesitás y una página propia para Almirante Brown.",
+      "cliente": "Dos arquitectas matriculadas en el CAPBA que trabajan en Adrogué, Lomas de Zamora, Lanús, Avellaneda y Almirante Brown. Hacen planos de obras existentes, apto crédito hipotecario, subdivisión de terrenos, planos para usucapión, reformas y ampliaciones, y proyecto con obra.",
+      "antes": {
+        "url": "https://helpful-sawine-5ad488.netlify.app/",
+        "texto": "Una sola página publicada en una dirección de Netlify, sin dominio propio. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/al-arquitectura/antes-home.webp",
+        "completa": "/assets/img/proyectos/al-arquitectura/antes-completa.webp"
+      },
+      "problemas": [
+        "Todo estaba en una sola página, con un menú que bajaba a cada sección: no había una página por servicio que Google pudiera mostrar.",
+        "La web estaba en una dirección de Netlify con números, no en un dominio con el nombre del estudio.",
+        "No tenía ninguna foto: el lugar de la imagen principal mostraba un recuadro gris con las iniciales, y los servicios iban con emojis.",
+        "Al compartir el link por WhatsApp no salía ninguna imagen de vista previa.",
+        "Quien no sabía cómo se llama su trámite no tenía por dónde empezar."
+      ],
+      "soluciones": [
+        "Siete páginas: inicio, servicios, proceso con preguntas frecuentes, nosotras, contacto, un test y una página de planos municipales en Almirante Brown.",
+        "Cada página con su propio título y descripción, lista para pasar a un dominio con el nombre del estudio.",
+        "Fotos a pantalla completa marcadas «Imagen ilustrativa» hasta tener las de sus obras, con el logotipo en grande y los colores de su web anterior.",
+        "Una imagen para compartir, así el link se ve completo en WhatsApp y en redes.",
+        "Un test de tres preguntas, «¿Qué trámite necesito?», que recomienda el trámite y deja armado el mensaje de WhatsApp."
+      ],
+      "funcionalidades": [
+        "Test «¿Qué trámite necesito?»",
+        "Proceso en cinco pasos",
+        "Planos en Almirante Brown",
+        "Consulta por WhatsApp con cada arquitecta",
+        "Preguntas frecuentes"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/al-arquitectura/home.webp",
+        "completa": "/assets/img/proyectos/al-arquitectura/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/al-arquitectura/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "New website",
+        "rubro": "Architecture",
+        "lugar": "South of Greater Buenos Aires",
+        "resumen": "New website for two architects in the south of Greater Buenos Aires who handle municipal permit drawings: seven pages, a quiz that tells you which procedure you need and a page of its own for Almirante Brown.",
+        "cliente": "Two licensed architects (CAPBA) working in Adrogué, Lomas de Zamora, Lanús, Avellaneda and Almirante Brown. They draw up plans for existing buildings, plans that qualify a home for a mortgage, land subdivisions, plans for adverse possession cases, renovations and extensions, and design and build.",
+        "antes": "A single page published on a Netlify address, with no domain of its own. This is how it looked in December 2026.",
+        "problemas": [
+          "Everything was on one page, with a menu that jumped down to each section: there was no page per service for Google to show.",
+          "The site lived on a Netlify address with numbers in it, not on a domain with the firm’s name.",
+          "It had no photos at all: the main image spot showed a gray box with the initials, and the services used emojis.",
+          "Sharing the link on WhatsApp showed no preview image.",
+          "Anyone who didn’t know the name of their procedure had nowhere to start."
+        ],
+        "soluciones": [
+          "Seven pages: home, services, process with FAQs, about us, contact, a quiz and a page on municipal permit drawings in Almirante Brown.",
+          "Every page with its own title and description, ready to move to a domain with the firm’s name.",
+          "Full-screen photos labeled “Illustrative image” until there are photos of their own work, with the logotype large and the colors of their previous site.",
+          "A sharing image, so the link shows up complete on WhatsApp and social media.",
+          "A three-question quiz, “Which procedure do I need?”, that recommends the procedure and leaves the WhatsApp message ready to send."
+        ],
+        "funcionalidades": [
+          "“Which procedure do I need?” quiz",
+          "Five-step process",
+          "Permit drawings in Almirante Brown",
+          "WhatsApp inquiry to each architect",
+          "FAQs"
+        ]
+      }
+    },
     {
       "slug": "estudio-matone",
       "nombre": "Estudio Matone",
