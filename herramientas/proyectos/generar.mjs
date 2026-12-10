@@ -1,9 +1,9 @@
 // Arma las páginas de proyectos a partir de proyectos/proyectos.json:
 //   - /proyectos/            la grilla (proyectos/index.html)
 //   - /proyectos/<slug>/     la ficha de cada proyecto visible
-//   - la home: las tarjetas del carrusel en arco (entre <!-- proyectos:arco --> y <!-- /proyectos:arco -->) y los
+//   - la home: los proyectos destacados (entre <!-- proyectos:destacados --> y <!-- /proyectos:destacados -->) y los
 //     números con data-proyectos-total
-//   - lo mismo en inglés: /en/proyectos/ y el arco de en/index.html. Los textos salen del bloque "en" de cada proyecto
+//   - lo mismo en inglés: /en/proyectos/ y los destacados de en/index.html. Los textos salen del bloque "en" de cada proyecto
 //     (resumen, cliente, antes, problemas, soluciones, funcionalidades, tipo, rubro, lugar y movil); lo que falte ahí
 //     sale en español y se avisa al final.
 //
@@ -396,31 +396,43 @@ ${recorrido}
 ${cierre(antes ? L('¿Tu web también necesita un cambio? Hablemos.', 'Does your website need a change too? Let’s talk.') : L('¿Querés una web así para tu negocio? Hablemos.', 'Want a website like this for your business? Let’s talk.'), L(`Hola Maná, vi el proyecto ${p.nombre} y quiero una web así.`, `Hi Maná, I saw the ${p.nombre} project and I’d like a website like that.`))}${pie()}`;
 }
 
-// ---------- Home: el carrusel en arco ----------
-// Toma los proyectos con "home": true, en su orden, y va sumando sus capturas de celular por rondas
-// (la primera de cada uno, después la segunda...) hasta tener al menos 7 tarjetas, para que el giro no se note.
-async function arco() {
-  const elegidos = todos.filter((p) => p.home);
-  const tarjetas = [];
-  const fuentes = elegidos.map((p) => {
-    const c = p.capturas || {};
-    if (p.portada && p.portada.mockupMovil) return [{ mockup: p.portada.mockupMovil }];
-    const textos = (EN && p.en && p.en.movil) || [];
-    return (c.movil || []).map((m, k) => (typeof m === 'string' ? { src: m } : { ...m, texto: textos[k] || m.texto }));
-  });
-  const max = Math.max(0, ...fuentes.map((f) => f.length));
-  for (let ronda = 0; ronda < max && tarjetas.length < 7; ronda += 1) {
-    elegidos.forEach((p, k) => { if (fuentes[k][ronda]) tarjetas.push([p, fuentes[k][ronda]]); });
-  }
-  for (let k = 0; tarjetas.length && tarjetas.length < 7; k += 1) tarjetas.push(tarjetas[k]);
+// ---------- Home: los proyectos destacados ----------
+// Los proyectos con "home": true, en su orden. Cada uno, entero y sin recortes: la primera pantalla en una ventana de
+// compu y el celular adelante, cada uno con la proporción de su captura. Al costado, la lista para pasar de uno a otro
+// (assets/js/hero.js). Va entre <!-- proyectos:destacados --> y <!-- /proyectos:destacados --> en las dos homes.
+async function medidas(src) {
+  // Ancho y alto de un WebP, sin abrirlo con nada más.
+  try {
+    const b = await readFile(path.join(RAIZ, src));
+    const t = b.toString('ascii', 12, 16);
+    if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (t === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  } catch { /* sin medidas: el navegador las saca al cargar */ }
+  return null;
+}
+const conMedidas = (wh) => (wh ? ` width="${wh[0]}" height="${wh[1]}"` : '');
+const movilSrcDe = (p) => { const m = (p.capturas.movil || [])[0]; return typeof m === 'string' ? m : m && m.src; };
 
-  const out = [];
-  for (const [p, f] of tarjetas) {
-    const texto = f.texto || tx(p, 'rubro') || tx(p, 'tipo') || '';
-    const media = f.mockup ? await mockup(f.mockup) : `<img src="${esc(f.src)}" alt="" width="468" height="1013" loading="lazy" decoding="async" draggable="false">`;
-    out.push(`<a class="arc-card card" href="${fichaUrl(p)}" data-m="card" data-cursor="${L('Ver ficha', 'View project')}" draggable="false" aria-label="${esc(p.nombre)}, ${esc(texto)}. ${L('Ver la ficha del proyecto', 'View the project page')}"><span class="arc-media" data-m="media">${media}</span><span class="arc-cap"><span class="d arc-name">${esc(p.nombre)}</span><span class="mono arc-meta">${esc(texto)}</span></span></a>`);
+async function destacados() {
+  const elegidos = todos.filter((p) => p.home && p.capturas && p.capturas.home);
+  const slides = [];
+  const items = [];
+  for (const [i, p] of elegidos.entries()) {
+    const movil = movilSrcDe(p);
+    const rubro = tx(p, 'rubro') || tx(p, 'tipo') || '';
+    const resumen = String(tx(p, 'resumen') || '').split(/:\s/)[0].replace(/\.$/, '');
+    const on = i === 0;
+    const carga = on ? 'eager' : 'lazy';
+    slides.push(`<a class="pd-slide${on ? ' is-on' : ''}" href="${fichaUrl(p)}" data-pd-slide data-m="card" data-cursor="${L('Ver ficha', 'View project')}" draggable="false"${on ? '' : ' tabindex="-1" aria-hidden="true"'} aria-label="${esc(p.nombre)}, ${esc(rubro)}. ${L('Ver la ficha del proyecto', 'View the project page')}">`
+      + `<span class="pd-win"><span class="pd-bar" aria-hidden="true"><i></i><i></i><i></i>${p.url ? `<span class="mono">${esc(host(p.url))}</span>` : ''}</span>`
+      + `<img src="${esc(p.capturas.home)}" alt="${esc(L(`Inicio de la web de ${p.nombre} en la computadora`, `${p.nombre}’s homepage on a computer`))}"${conMedidas(await medidas(p.capturas.home))} loading="${carga}" decoding="async" draggable="false"></span>`
+      + (movil ? `<span class="pd-phone"><img src="${esc(movil)}" alt="${esc(L(`La misma web en el celular`, `The same website on a phone`))}"${conMedidas(await medidas(movil))} loading="${carga}" decoding="async" draggable="false"></span>` : '')
+      + `</a>`);
+    items.push(`<li class="pd-item${on ? ' is-on' : ''}" data-pd-item><button class="pd-tab" type="button" data-pd-tab aria-pressed="${on}"><span class="d pd-name">${esc(p.nombre)}</span><span class="mono pd-rubro">${esc(rubro)}</span></button>`
+      + `<div class="pd-more"><div><p>${esc(resumen)}.</p><a class="ulink" href="${fichaUrl(p)}">${L('Ver la ficha', 'View the project')}</a></div></div><span class="pd-prog" aria-hidden="true"><b></b></span></li>`);
   }
-  return out.join('\n');
+  return `<div class="pd-stage">\n${slides.join('\n')}\n</div>\n<ol class="pd-list">\n${items.join('\n')}\n</ol>`;
 }
 
 // ---------- Escribir ----------
@@ -460,19 +472,19 @@ for (const [ingles, dir, homeF] of [[false, DIR, path.join(RAIZ, 'index.html')],
   // Home (la de inglés la arma scripts/traducir.mjs; si todavía no existe, se salta).
   if (!(await existe(homeF))) { console.warn(`Aviso: no está ${path.relative(RAIZ, homeF)}; corré node scripts/traducir.mjs.`); continue; }
   let home = await readFile(homeF, 'utf8');
-  const ini = '<!-- proyectos:arco -->';
-  const fin = '<!-- /proyectos:arco -->';
+  const ini = '<!-- proyectos:destacados -->';
+  const fin = '<!-- /proyectos:destacados -->';
   if (home.includes(ini) && home.includes(fin)) {
     const eol = home.includes('\r\n') ? '\r\n' : '\n';
-    home = home.slice(0, home.indexOf(ini) + ini.length) + eol + (await arco()).split('\n').join(eol) + eol + home.slice(home.indexOf(fin));
+    home = home.slice(0, home.indexOf(ini) + ini.length) + eol + (await destacados()).split('\n').join(eol) + eol + home.slice(home.indexOf(fin));
   } else {
-    console.warn(`Aviso: no encontré las marcas del arco en ${path.relative(RAIZ, homeF)}; esa home no se tocó.`);
+    console.warn(`Aviso: no encontré las marcas de los destacados en ${path.relative(RAIZ, homeF)}; esa home no se tocó.`);
   }
   home = home.replace(/(data-proyectos-total[^>]*>)\d+/g, (_, a) => a + total);
   await writeFile(homeF, home);
 }
 
-console.log(`Listo: /proyectos/ y /en/proyectos/ con ${total} proyectos${deLaSemana ? ` (destacado de la semana: ${deLaSemana.nombre})` : ''}, ${slugs.size} fichas por idioma y el arco de las dos homes.`);
+console.log(`Listo: /proyectos/ y /en/proyectos/ con ${total} proyectos${deLaSemana ? ` (destacado de la semana: ${deLaSemana.nombre})` : ''}, ${slugs.size} fichas por idioma y los destacados de las dos homes.`);
 if (sinTraducir.size) {
   console.warn(`\nSin inglés (salen en español en /en/proyectos/): sumalo al bloque "en" del proyecto.`);
   sinTraducir.forEach((campos, slug) => console.warn(`  ${slug}: ${[...new Set(campos)].join(', ')}`));

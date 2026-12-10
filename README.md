@@ -10,7 +10,7 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 - `.claude/skills/proyectos/` — la skill `/proyectos`, que publica cada cliente terminado con su ficha y su nota (abajo)
 - `assets/css/styles.css` — estilos
 - `assets/js/main.js` — animaciones (GSAP + Motion)
-- `assets/js/hero.js` — el hero y el carrusel en arco de "Qué hacemos" (abajo)
+- `assets/js/hero.js` — el hero y los proyectos destacados de "Qué hacemos" (abajo)
 - `assets/img/proyectos/` — imágenes reales de los proyectos: sueltas, las elegidas a mano (la figura y el logo de
   Polackio, las capturas de Ribbly); en `<slug>/`, las capturas de cada ficha
 - `servicios/`, `blog/`, `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` — generados por `herramientas/sitio/` (abajo)
@@ -76,13 +76,13 @@ en `index.html`, `legal/` y `hablemos.js`: si cambia uno, buscarlo en todo el re
   debajo, el encabezado es transparente con letras blancas (`on-dark` en `hero.js`); después vuelve a ser el de siempre.
   Los tres datos de abajo (respuesta, archivo, quiénes) se cambian a mano en `index.html`, salvo el número de
   proyectos del archivo, que lo pone `generar.mjs`.
-- **Qué hacemos**: las tarjetas de proyectos van sobre el borde de una rueda grande. Gira sola cada pocos segundos, se
-  arrastra, se mueve con las flechas y una tarjeta del costado se trae al centro con un clic; la del centro abre su
-  ficha. Las tarjetas no se tocan a mano: son las capturas de celular de los proyectos con `"home": true` en
-  `proyectos/proyectos.json`, y las escribe `generar.mjs` entre `<!-- proyectos:arco -->` y `<!-- /proyectos:arco -->`
-  (si hay menos de 7, repite capturas de los mismos proyectos para que el giro no se vea). Sin JS es una tira que se
-  desliza. Debajo, "Ver los N proyectos" lleva a `/proyectos/`; el número (`data-proyectos-total`) también lo pone
-  `generar.mjs`.
+- **Qué hacemos**: los proyectos destacados, uno por vez y enteros: la primera pantalla en una ventana de compu y el
+  celular adelante, cada captura con su proporción (sin recortes). A la izquierda, la lista con el nombre y el rubro;
+  el abierto muestra su resumen y una línea que marca cuánto falta para pasar al siguiente. Se elige con un clic, con
+  las flechas o dejando el mouse sobre un nombre, y espera mientras el mouse o el foco están adentro. Son los proyectos
+  con `"home": true` en `proyectos/proyectos.json` (usa `capturas.home` y la primera de `capturas.movil`), y los escribe
+  `generar.mjs` entre `<!-- proyectos:destacados -->` y `<!-- /proyectos:destacados -->`. Debajo de la lista, "Ver los N
+  proyectos" lleva a `/proyectos/`; el número (`data-proyectos-total`) también lo pone `generar.mjs`.
 
 ## Proyectos: el archivo y las fichas
 

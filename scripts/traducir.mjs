@@ -92,9 +92,9 @@ function translate(html, file) {
   }).join('');
 }
 
-// The home's project carousel (between <!-- proyectos:arco --> marks) is written in both languages by
+// The home's featured projects (between <!-- proyectos:destacados --> marks) are written in both languages by
 // herramientas/proyectos/generar.mjs: here it's kept as it was in the English page, not translated.
-const ARCO = /(<!-- proyectos:arco -->)([\s\S]*?)(<!-- \/proyectos:arco -->)/;
+const ARCO = /(<!-- proyectos:destacados -->)([\s\S]*?)(<!-- \/proyectos:destacados -->)/;
 const ARCO_HOLD = '<!--arco-->';
 
 const NOTE = (src) => `<!-- Generado desde /${src} con scripts/traducir.mjs: no editar a mano. Cambiá la página en español o i18n/en.json y volvé a correrlo. -->`;
@@ -127,7 +127,7 @@ for (const src of PAGES) {
   const arco = html.match(ARCO);
   if (arco) {
     const before = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').replace(/\r\n/g, '\n').match(ARCO) : null;
-    if (!before) console.warn(`  ${src}: el carrusel de proyectos queda en español hasta correr node herramientas/proyectos/generar.mjs`);
+    if (!before) console.warn(`  ${src}: los proyectos destacados quedan en español hasta correr node herramientas/proyectos/generar.mjs`);
     arco.keep = before ? before[2] : arco[2];
     html = html.replace(ARCO, `$1${ARCO_HOLD}$3`);
   }
