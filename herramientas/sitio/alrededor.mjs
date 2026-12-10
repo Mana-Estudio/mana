@@ -38,7 +38,9 @@ const ICONO = {
 const ico = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONO[k]}</svg>`;
 const ICONO_SERVICIO = { google: 'google', redes: 'redes', contenido: 'contenido', videos: 'videos', whatsapp: 'whatsapp', tienda: 'tienda' };
 
-// ---------- Ilustraciones: una maqueta en HTML por servicio ----------
+// Los usa también herramientas/proyectos/posteos-servicios.mjs (los posteos de Instagram de cada servicio).
+export { ico, ICONO_SERVICIO };
+
 // ---------- Ilustraciones: una maqueta en HTML por servicio ----------
 // Todo se mide en em sobre un escenario de 40 × 30 em (font-size en cqw): se ve igual en una tarjeta que en la portada.
 function maqueta(tipo) {

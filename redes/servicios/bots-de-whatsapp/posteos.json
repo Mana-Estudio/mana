@@ -1,0 +1,18 @@
+[
+  {
+    "tipo": "Portada",
+    "archivo": "posteos/01-portada.jpg"
+  },
+  {
+    "tipo": "Para quién es",
+    "archivo": "posteos/02-para-quien.jpg"
+  },
+  {
+    "tipo": "Qué incluye",
+    "archivo": "posteos/03-incluye.jpg"
+  },
+  {
+    "tipo": "Cómo trabajamos",
+    "archivo": "posteos/04-proceso.jpg"
+  }
+]

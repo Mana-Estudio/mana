@@ -108,6 +108,7 @@ node herramientas/proyectos/generar.mjs
 | `capturar.mjs <slug> <url> --solo secciones,paginas` | Para redes: cada sección grande de la home y hasta 4 páginas del menú, en `redes/<slug>/` |
 | `redes.mjs [slug ...]` | Lo mismo para todos los proyectos (o los que se pasen), de a 3 |
 | `posteos.mjs [slug ...]` | Arma los posteos de Instagram (1080×1350) en la marca de Maná, en `redes/<slug>/posteos/` |
+| `posteos-servicios.mjs` | Los posteos de los servicios que rodean a la web (1080×1350), con las ilustraciones del sitio y el texto de `/servicios/`, en `redes/servicios/`. Los textos para Instagram están en `redes/servicios/textos.md` |
 
 `redes/` es material para la community manager: no se publica en el sitio (`.vercelignore`, `.assetsignore`).
 

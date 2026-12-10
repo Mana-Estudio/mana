@@ -1,0 +1,14 @@
+[
+  {
+    "tipo": "Portada",
+    "archivo": "posteos/01-portada.jpg"
+  },
+  {
+    "tipo": "Qué incluye",
+    "archivo": "posteos/02-incluye.jpg"
+  },
+  {
+    "tipo": "La gestión",
+    "archivo": "posteos/03-gestion.jpg"
+  }
+]
