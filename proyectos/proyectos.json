@@ -1,7 +1,7 @@
 {
   "org": "Mana-Estudio",
   "sitio": "https://www.manaestudio.ar",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-11",
   "notasDesde": "2026-12-06",
   "ignorar": [
     "mana",
@@ -11,6 +11,176 @@
     "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "lanusse",
+      "nombre": "Constructora Lanusse",
+      "tipo": "Rediseño de web",
+      "rubro": "Construcción",
+      "lugar": "Buenos Aires",
+      "fecha": "2026-12-11",
+      "url": "https://lanusse.manaestudio.ar/",
+      "repo": "Mana-Estudio/lanusse",
+      "color": "#F2EFE8",
+      "resumen": "Web nueva para una constructora familiar de Buenos Aires con más de 40 años: sus comitentes con nombre, las obras ordenadas por tamaño y la restauración patrimonial como servicio propio.",
+      "cliente": "Constructora familiar de la Ciudad de Buenos Aires, con antecedentes desde 1977 y miembro de la Cámara Argentina de la Construcción. Hace edificios de viviendas, oficinas, edificios educativos, obra pública y restauración de edificios históricos, como la sede central del HSBC, la Facultad de Medicina de la USAL y el Teatro de la Ribera.",
+      "antes": {
+        "url": "https://constructoralanusse.com.ar/",
+        "texto": "Un WordPress con un tema a medida sobre Bootstrap, con 19 obras y buenas fichas técnicas. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/lanusse/antes-home.webp",
+        "completa": "/assets/img/proyectos/lanusse/antes-completa.webp"
+      },
+      "problemas": [
+        "Los dos botones principales de la portada, «Ver obras» y «Conozca las obras», llevaban a una página que no existía.",
+        "El contador de obras decía «0» en el código de la página: la cifra real solo aparecía con la animación, y eso es lo que leen Google y las vistas previas.",
+        "La portada no tenía un título principal, estaba marcada como página en inglés y no tenía descripción para Google.",
+        "La home pesaba 10,4 MB, con imágenes de hasta 3,2 MB cada una: en el celular con datos tardaba en abrir.",
+        "Los comitentes que más pesan (HSBC, el Instituto de la Vivienda de la Ciudad, la Universidad del Salvador, el Gobierno de la Ciudad) estaban escondidos dentro de cada ficha.",
+        "No había una página por servicio: la restauración de edificios históricos, que hicieron en el HSBC y el Teatro de la Ribera, no aparecía como algo que ofrecen."
+      ],
+      "soluciones": [
+        "Cada botón lleva a donde dice: obras con filtros por tipo y estado, y 8 fichas con la foto que crece hasta ser la portada.",
+        "Las cifras están escritas en la página (más de 40 años, 140 obras, 15.000 m² en Casa Amarilla) y se leen sin esperar ninguna animación.",
+        "Un título por página con el servicio y la zona, como «Constructora en Buenos Aires», y la página marcada en español de Argentina.",
+        "Fotos livianas en formatos actuales y un sitio estático, sin los 20 scripts de la plantilla vieja.",
+        "Una sección de comitentes con nombre, cada uno con la obra que se hizo para él.",
+        "Una página propia para la restauración de edificios patrimoniales en Buenos Aires, con sus obras y preguntas frecuentes, y un presupuesto por pasos que separa vivienda, oficinas, edificios educativos, restauración y obra pública."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Índice de obras por m²",
+        "Ficha por obra",
+        "Comitentes con nombre",
+        "Restauración patrimonial",
+        "Presupuesto por pasos"
+      ],
+      "stack": [
+        "Astro",
+        "Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/lanusse/home.webp",
+        "completa": "/assets/img/proyectos/lanusse/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/lanusse/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Construction",
+        "lugar": "Buenos Aires",
+        "resumen": "New website for a family-owned Buenos Aires construction company with over 40 years in the business: its clients by name, projects sorted by size and heritage restoration as a service of its own.",
+        "cliente": "Family-owned construction company in the City of Buenos Aires, with a track record going back to 1977 and a member of the Argentine Construction Chamber. It builds residential buildings, offices, educational buildings, public works and restorations of historic buildings, such as HSBC's headquarters, the Universidad del Salvador School of Medicine and the Teatro de la Ribera.",
+        "antes": "A WordPress site with a custom Bootstrap theme, 19 projects and good technical sheets. This is how it looked in December 2026.",
+        "problemas": [
+          "The two main buttons on the home page, “Ver obras” and “Conozca las obras”, led to a page that didn’t exist.",
+          "The project counter read “0” in the page’s code: the real figure only appeared with the animation, and that’s what Google and link previews read.",
+          "The home page had no main heading, was marked as an English page and had no description for Google.",
+          "The home page weighed 10.4 MB, with images of up to 3.2 MB each: on a phone with mobile data it was slow to open.",
+          "Its most important clients (HSBC, the City Housing Institute, Universidad del Salvador, the City Government) were hidden inside each project page.",
+          "There was no page per service: the restoration of historic buildings, done at HSBC and the Teatro de la Ribera, didn’t show up as something they offer."
+        ],
+        "soluciones": [
+          "Every button goes where it says: projects with filters by type and status, and 8 project pages where the photo grows into the cover.",
+          "The figures are written into the page (over 40 years, 140 projects, 15,000 m² at Casa Amarilla) and can be read without waiting for any animation.",
+          "One heading per page with the service and the area, such as “Construction company in Buenos Aires”, and the page marked as Argentine Spanish.",
+          "Lightweight photos in modern formats and a static site, without the 20 scripts of the old template.",
+          "A clients section with names, each one with the project built for it.",
+          "A page of its own for heritage building restoration in Buenos Aires, with its projects and FAQs, and a step-by-step quote that separates housing, offices, educational buildings, restoration and public works."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Project index by m²",
+          "Page per project",
+          "Clients by name",
+          "Heritage restoration",
+          "Step-by-step quote"
+        ]
+      }
+    },
+    {
+      "slug": "estudio-r",
+      "nombre": "Estudio R",
+      "tipo": "Web nueva",
+      "rubro": "Arquitectura",
+      "lugar": "Adrogué",
+      "fecha": "2026-12-11",
+      "url": "https://estudio-r.manaestudio.ar/",
+      "repo": "Mana-Estudio/estudio-r",
+      "color": "#EDF0F2",
+      "resumen": "Web para un estudio de arquitectura de Adrogué que mostraba su obra solo en Instagram: siete obras con ficha, un mapa de dónde trabaja y un presupuesto por pasos que termina en WhatsApp.",
+      "cliente": "Estudio de arquitectura y urbanismo en Adrogué, con más de 30 años en el rubro. Hace planos, construcción, interiores y dirección de obra: casas en barrios de zona sur, locales comerciales en Palermo y obra pública en la Ciudad de Buenos Aires.",
+      "antes": {
+        "url": "https://estudioerrearquitectura.wordpress.com/",
+        "texto": "Una página en WordPress.com, en el plan gratuito, armada en noviembre de 2022. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/estudio-r/antes-home.webp",
+        "completa": "/assets/img/proyectos/estudio-r/antes-completa.webp"
+      },
+      "problemas": [
+        "La web no mostraba ninguna obra: las siete que el estudio publicó en Instagram, del café GALO en Palermo a una comisaría en Flores, no existían para Google.",
+        "El blog tenía un solo artículo, el de ejemplo que trae la plantilla, en inglés.",
+        "El teléfono estaba escrito de una forma que no permite llamar desde el celular, y no había WhatsApp.",
+        "Para pedir presupuesto había un formulario de nombre y correo, sin lugar para contar la obra.",
+        "Arriba de todo aparecía la barra «Crea tu propio sitio web gratis» de WordPress.com, y la dirección era un subdominio de wordpress.com.",
+        "Ningún título decía «arquitecto en Adrogué» ni nombraba un servicio o una zona."
+      ],
+      "soluciones": [
+        "Siete obras con ficha propia, armadas con las fotos y los textos de su Instagram, con filtros por tipo (vivienda, comercial, pública) y por estado.",
+        "Cuatro servicios con lo que incluye cada uno, del plano a la llave, y una página que explica qué pasa después de escribir.",
+        "Botones para llamar y para WhatsApp en todas las páginas, con una barra fija abajo en el celular.",
+        "Un presupuesto por pasos que arranca por qué querés hacer (casa nueva, ampliación o reforma, local, interiores o dirección de obra) y arma el mensaje para mandarlo por WhatsApp o por mail.",
+        "Un mapa a escala con las obras alrededor del estudio, de Turdera a Palermo.",
+        "Títulos con el servicio y la zona en cada página, y una página propia para «Arquitecto en Adrogué»."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Ficha por obra",
+        "Mapa de obras",
+        "Presupuesto por pasos",
+        "WhatsApp con mensaje armado"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/estudio-r/home.webp",
+        "completa": "/assets/img/proyectos/estudio-r/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/estudio-r/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "New website",
+        "rubro": "Architecture",
+        "lugar": "Adrogué",
+        "resumen": "Website for an architecture studio in Adrogué that showed its work only on Instagram: seven projects with their own page, a map of where it works and a step-by-step quote that ends in WhatsApp.",
+        "cliente": "Architecture and urban planning studio in Adrogué, south of Buenos Aires, with over 30 years in the field. It does plans, construction, interiors and site management: houses in the southern suburbs, shops in Palermo and public works in the City of Buenos Aires.",
+        "antes": "A single page on WordPress.com's free plan, set up in November 2022. This is how it looked in December 2026.",
+        "problemas": [
+          "The website showed no projects at all: the seven the studio posted on Instagram, from the GALO café in Palermo to a police station in Flores, didn't exist for Google.",
+          "The blog had a single post, the sample one that comes with the template, in English.",
+          "The phone number was written in a way that doesn't let you call from a phone, and there was no WhatsApp.",
+          "To request a quote there was a name-and-email form, with no room to describe the project.",
+          "WordPress.com's “Create your own free website” bar sat at the top, and the address was a wordpress.com subdomain.",
+          "No heading said “architect in Adrogué” or named a service or an area."
+        ],
+        "soluciones": [
+          "Seven projects with their own page, built from the photos and captions on its Instagram, with filters by type (residential, commercial, public) and status.",
+          "Four services with what each one includes, from plans to handover, and a page explaining what happens after you get in touch.",
+          "Call and WhatsApp buttons on every page, with a fixed bar at the bottom on phones.",
+          "A step-by-step quote that starts with what you want to do (new house, extension or renovation, shop, interiors or site management) and writes the message to send by WhatsApp or email.",
+          "A to-scale map with the projects around the studio, from Turdera to Palermo.",
+          "Titles with the service and the area on every page, and a page of its own for “Architect in Adrogué”."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Page per project",
+          "Project map",
+          "Step-by-step quote",
+          "WhatsApp with a prewritten message"
+        ]
+      }
+    },
     {
       "slug": "arp-arquitectos",
       "nombre": "ARP Arquitectos",

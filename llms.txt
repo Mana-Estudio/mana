@@ -59,6 +59,8 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 
 ## Blog
 
+- [Marketing digital para arquitectos: cómo pasar tu obra de Instagram a Google](https://www.manaestudio.ar/blog/marketing-digital-para-arquitectos/): Marketing digital para arquitectos con obra en Instagram y sin web: cómo pasarla a Google. Ejemplo: la propuesta que armamos para Estudio R, de Adrogué.
+- [Marketing para constructoras que les venden a empresas, desarrolladoras y al Estado](https://www.manaestudio.ar/blog/marketing-para-constructoras/): Marketing para constructoras de obra grande: comitentes con nombre, servicios con página propia y obras por escala. Ejemplo: la propuesta para Lanusse.
 - [Cómo conseguir clientes para arquitectos que tramitan planos municipales](https://www.manaestudio.ar/blog/como-conseguir-clientes-para-arquitectos/): Cómo conseguir clientes siendo arquitecto de trámites: planos, regularización y apto crédito. Ejemplo: la propuesta que armamos para A+L Arquitectas.
 - [Portafolio de arquitectura web: cómo mostrar locales y oficinas a quien contrata para una empresa](https://www.manaestudio.ar/blog/portafolio-arquitectura-web/): Cómo armar un portafolio de arquitectura web para obra comercial y corporativa. Ejemplo: la propuesta que armamos para ARP Arquitectos, de Córdoba.
 - [Página web para un estudio de arquitectura con trayectoria: cómo ordenar 40 años de obra](https://www.manaestudio.ar/blog/pagina-web-estudio-de-arquitectura/): Cómo armar la página web de un estudio de arquitectura con muchas obras y varios servicios. Ejemplo: la propuesta que armamos para Estudio Matone.
@@ -68,6 +70,8 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 
 ## Proyectos
 
+- [Constructora Lanusse](https://www.manaestudio.ar/proyectos/lanusse/): Rediseño de web, Construcción. Web nueva para una constructora familiar de Buenos Aires con más de 40 años: sus comitentes con nombre, las obras ordenadas por tamaño y la restauración patrimonial como servicio propio.
+- [Estudio R](https://www.manaestudio.ar/proyectos/estudio-r/): Web nueva, Arquitectura. Web para un estudio de arquitectura de Adrogué que mostraba su obra solo en Instagram: siete obras con ficha, un mapa de dónde trabaja y un presupuesto por pasos que termina en WhatsApp.
 - [ARP Arquitectos](https://www.manaestudio.ar/proyectos/arp-arquitectos/): Web corporativa, Arquitectura. Web nueva para un estudio de arquitectura comercial y corporativa de Córdoba: un archivo de obras con filtros y mapa, fichas con cajetín técnico y un presupuesto en cuatro pasos pensado para empresas.
 - [A+L Arquitectas](https://www.manaestudio.ar/proyectos/al-arquitectura/): Web nueva, Arquitectura. Web nueva para dos arquitectas de zona sur que tramitan planos municipales: siete páginas, un test que te dice qué trámite necesitás y una página propia para Almirante Brown.
 - [Estudio Matone](https://www.manaestudio.ar/proyectos/estudio-matone/): Rediseño de web, Arquitectura. Web nueva para un estudio de arquitectura de Adrogué que proyecta y construye desde 1981: obras con ficha técnica, un mapa de la zona sur a la costa y un presupuesto en seis pasos.
