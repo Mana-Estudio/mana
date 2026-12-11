@@ -9,7 +9,7 @@
 //   posteos/02-servicios.jpg   las seis ilustraciones juntas
 //   <slug>/posteos/            un carrusel por servicio: portada (su ilustración), para quién es, qué incluye y cómo
 //                              trabajamos (en la tienda: qué incluye y la gestión)
-// y un posteos.json en cada carpeta, para el banco de imágenes del manual de marca. Los textos para acompañarlos
+// y un posteos.json en cada carpeta, para el banco de posteos del admin (se suben con `npm --prefix ../mana-admin run banco`). Los textos para acompañarlos
 // están en redes/servicios/textos.md (a mano).
 
 import { chromium } from 'playwright-core';

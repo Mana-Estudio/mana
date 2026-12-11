@@ -10,7 +10,7 @@
 //   04-antes-ahora.jpg   la web vieja arriba y la nuestra abajo (si hay antes)
 //   seccion-NN.jpg       cada sección grande de la home (hasta 6)
 //   pagina-NN.jpg        otras páginas del sitio (hasta 3)
-// y redes/<slug>/posteos.json con la lista, para el banco de imágenes del manual de marca.
+// y redes/<slug>/posteos.json con la lista, para el banco de posteos del admin (se suben con `npm --prefix ../mana-admin run banco`).
 
 import { chromium } from 'playwright-core';
 import { readFileSync, existsSync, readdirSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';

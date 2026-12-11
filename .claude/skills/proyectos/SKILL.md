@@ -116,7 +116,16 @@ los posteos de 1080×1350 en la marca de Maná: portada (compu y celular), inici
 antes), hasta 6 secciones y 3 páginas. `node herramientas/proyectos/redes.mjs` saca las capturas de todos los
 proyectos de una vez. `redes/` no se publica en el sitio (está en `.vercelignore` y `.assetsignore`). Miralos igual
 que las capturas: una sección vacía, cortada o tapada por un cartel se borra de `redes/<slug>/secciones/` y se vuelve
-a correr `posteos.mjs`. Después, el banco de imágenes del manual de marca se actualiza con los posteos nuevos.
+a correr `posteos.mjs`. Después se suben al banco de posteos del admin (admin.manaestudio.ar › Marca › Banco de
+posteos), que es donde la community manager busca todo el material:
+
+```
+npm --prefix ../mana-admin run banco -- <slug>
+```
+
+Sube solo lo nuevo o lo que cambió y liga el grupo al cliente del admin con el mismo nombre (si no existe, queda sin
+cliente y se liga desde «Editar» en el banco). Los posteos ya no van al artifact del manual de marca: el manual
+también vive en el admin.
 
 Para que la tarjeta de la home no tenga una mala primera impresión, el `home` de la ficha puede ser una captura más
 cuidada que ya exista en `assets/img/proyectos/` (por ejemplo `ribbly-1.webp`).
