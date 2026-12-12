@@ -1,7 +1,7 @@
 {
   "org": "Mana-Estudio",
   "sitio": "https://www.manaestudio.ar",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "notasDesde": "2026-12-06",
   "ignorar": [
     "mana",
@@ -11,6 +11,178 @@
     "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "pra-arquitectura",
+      "nombre": "PRA Estudio de Arquitectura",
+      "tipo": "Rediseño de web",
+      "rubro": "Arquitectura",
+      "lugar": "Adrogué",
+      "fecha": "2026-12-12",
+      "url": "https://pra-arquitectura.manaestudio.ar/",
+      "repo": "Mana-Estudio/pra-arquitectura",
+      "color": "#EEECE7",
+      "resumen": "Web nueva para un estudio de Adrogué que proyecta, dirige y construye: cada obra dice si es render o está terminada, las remodelaciones tienen su página y el presupuesto se pide en pasos.",
+      "cliente": "Estudio de arquitectura de Adrogué, en Almirante Brown. Hace el proyecto, la dirección y la construcción de casas, remodelaciones y locales, con más de 50 proyectos y 10.000 m² entre obras residenciales y emprendimientos.",
+      "antes": {
+        "url": "https://www.praestudiodearquitectura.com.ar/",
+        "texto": "Una plantilla Bootstrap con una página por obra y los recorridos en video en YouTube. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/pra-arquitectura/antes-home.webp",
+        "completa": "/assets/img/proyectos/pra-arquitectura/antes-completa.webp"
+      },
+      "problemas": [
+        "Los renders y las obras construidas se mostraban igual: no se sabía cuáles de las 7 ya existían.",
+        "En Google la portada se llamaba solo «PRA», sin descripción, y ninguna página nombraba juntos el servicio y la zona.",
+        "Cuatro de sus 7 obras son remodelaciones, pero la web no tenía una página para quien busca remodelar.",
+        "Para consultar había un mail y un WhatsApp con un texto genérico: la persona tenía que explicar su obra desde cero.",
+        "Las fichas contaban bien cada trabajo, pero sin una lista de datos: tipo de obra, estado, año o servicio.",
+        "Las obras estaban en un menú desplegable, sin un listado para verlas juntas ni filtros."
+      ],
+      "soluciones": [
+        "Cada obra lleva su estado a la vista: render, en obra o terminada.",
+        "Un título por página con lo que hacen y dónde, como «Estudio de arquitectura en Adrogué».",
+        "Una página de remodelaciones en Adrogué y Almirante Brown, con las cuatro obras, qué incluye el trabajo y las preguntas de quien va a remodelar.",
+        "Un presupuesto de cinco preguntas (qué obra es, qué servicio, metros, zona y plazo) que abre WhatsApp o el mail con todo escrito.",
+        "Una ficha técnica por obra, con el relato, los recorridos en video y un botón para pedir algo parecido.",
+        "Un listado con filtros por tipo de obra y por estado, y un antes y después que se arrastra en la barbería The Carelli."
+      ],
+      "funcionalidades": [
+        "Obras con filtros",
+        "Render u obra, aclarado",
+        "Antes y después",
+        "Página de remodelaciones",
+        "Presupuesto por pasos",
+        "Recorridos en video"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/pra-arquitectura/home.webp",
+        "completa": "/assets/img/proyectos/pra-arquitectura/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/pra-arquitectura/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Architecture",
+        "lugar": "Adrogué",
+        "resumen": "New website for an Adrogué studio that designs, supervises and builds: every project says whether it is a render or a finished job, renovations have their own page and quotes are requested step by step.",
+        "cliente": "Architecture studio in Adrogué, Almirante Brown (Greater Buenos Aires). It handles the design, site supervision and construction of houses, renovations and retail spaces, with over 50 projects and 10,000 m² across residential work and developments.",
+        "antes": "A Bootstrap template with one page per project and video tours on YouTube. This is how it looked in December 2026.",
+        "problemas": [
+          "Renders and completed projects were shown the same way: there was no telling which of the 7 had actually been built.",
+          "On Google the home page was titled just “PRA”, with no description, and no page named the service and the area together.",
+          "Four of its 7 projects are renovations, but the site had no page for people looking to renovate.",
+          "The only ways to get in touch were an email and a WhatsApp link with a generic text: people had to explain their project from scratch.",
+          "Project pages told the story of each job well, but without a list of facts: type of work, status, year or service.",
+          "Projects sat in a drop-down menu, with no list to see them together and no filters."
+        ],
+        "soluciones": [
+          "Every project shows its status up front: render, under construction or finished.",
+          "One title per page with what they do and where, such as “Architecture studio in Adrogué”.",
+          "A page for renovations in Adrogué and Almirante Brown, with the four projects, what the work includes and the questions people ask before renovating.",
+          "A five-question quote request (type of project, service, size, area and timing) that opens WhatsApp or email with everything already written.",
+          "A fact sheet per project, with its story, the video tours and a button to ask for something similar.",
+          "A list with filters by type of work and by status, and a draggable before and after of The Carelli barbershop."
+        ],
+        "funcionalidades": [
+          "Projects with filters",
+          "Render or built, clearly labeled",
+          "Before and after",
+          "Renovations page",
+          "Step-by-step quote",
+          "Video tours"
+        ]
+      }
+    },
+    {
+      "slug": "ultrasip",
+      "nombre": "Ultrasip Casas",
+      "tipo": "Web + cotizador",
+      "rubro": "Construcción",
+      "lugar": "Concepción del Uruguay, Entre Ríos",
+      "fecha": "2026-12-12",
+      "url": "https://ultrasip.manaestudio.ar/",
+      "repo": "Mana-Estudio/ultrasip",
+      "color": "#FFF3D1",
+      "resumen": "Web nueva para una empresa entrerriana de casas con paneles SIP: una casa dibujada que crece de 43 a 115 m² al bajar, un catálogo que se compara y un cotizador que termina en WhatsApp.",
+      "cliente": "Empresa de Concepción del Uruguay (Entre Ríos) que diseña, fabrica y monta casas con paneles SIP. Su producto es el Sistema RAÍZ, una casa que se amplía por etapas sin demoler, y también vende el kit de paneles con los planos de montaje.",
+      "antes": {
+        "url": "https://ultrasipcasas.com.ar/",
+        "texto": "Un sitio armado con el constructor de Hostinger, con el negro y amarillo de la marca. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/ultrasip/antes-home.webp",
+        "completa": "/assets/img/proyectos/ultrasip/antes-completa.webp"
+      },
+      "problemas": [
+        "El catálogo era una grilla de 53 imágenes sin nombre: para saber los metros de una casa había que abrir la planta y hacer zoom.",
+        "El Sistema RAÍZ, lo que los distingue, estaba explicado en un texto largo y sin medidas.",
+        "La descripción para Google hablaba del «fondo negro y letras blancas y amarillas» de la web, y el título no decía dónde trabajan.",
+        "Quedaban publicadas seis páginas de ejemplo del constructor de webs, con un precio de muestra y un botón de «Agregar al carrito».",
+        "El formulario pedía nombre, apellido, mail y mensaje, sin preguntar qué modelo, si hay terreno ni en qué zona.",
+        "Las fotos reales del taller y del montaje estaban mezcladas con renders y publicaciones de redes."
+      ],
+      "soluciones": [
+        "Seis modelos con nombre, filtros por dormitorios y etapa, una tabla para compararlos y una ficha con la planta de cada uno.",
+        "Una casa dibujada que se arma al bajar, de Origen a Evolución y Plena, con los metros de cada etapa.",
+        "Un título por página con el producto y la zona, como «Casas con paneles SIP en Entre Ríos», y una página para Concepción del Uruguay.",
+        "Solo páginas propias: modelos, sistema, paneles y kit, empresa, cotizador y contacto.",
+        "Un cotizador de cinco preguntas (modelo, kit o montaje, terreno, zona y plazo) que abre WhatsApp con el pedido escrito.",
+        "Las fotos del taller van juntas, en blanco y negro, y cada render está marcado como ilustrativo."
+      ],
+      "funcionalidades": [
+        "Catálogo con filtros",
+        "Comparador de modelos",
+        "Casa que crece al bajar",
+        "Ficha con planta",
+        "Cotizador a WhatsApp",
+        "Barra fija en el celular"
+      ],
+      "stack": [
+        "Astro",
+        "Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/ultrasip/home.webp",
+        "completa": "/assets/img/proyectos/ultrasip/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/ultrasip/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website + quote builder",
+        "rubro": "Construction",
+        "lugar": "Concepción del Uruguay, Entre Ríos",
+        "resumen": "New website for a company in Entre Ríos, Argentina, that builds homes with SIP panels: a drawn house that grows from 43 to 115 m² as you scroll, a catalog you can compare and a quote builder that ends in WhatsApp.",
+        "cliente": "Company from Concepción del Uruguay (Entre Ríos, Argentina) that designs, manufactures and assembles homes with SIP panels. Its product is the RAÍZ System, a house that is extended in stages without demolition, and it also sells the panel kit with assembly plans.",
+        "antes": "A site made with Hostinger’s website builder, in the brand’s black and yellow. This is how it looked in December 2026.",
+        "problemas": [
+          "The catalog was a grid of 53 unnamed images: to find out the size of a house you had to open the floor plan and zoom in.",
+          "The RAÍZ System, what sets them apart, was explained in a long text with no measurements.",
+          "The description for Google talked about the site’s “black background and white and yellow letters”, and the title didn’t say where they work.",
+          "Six sample pages from the website builder were still live, with a placeholder price and an “Add to cart” button.",
+          "The form asked for first name, last name, email and message, without asking which model, whether there is a plot or in what area.",
+          "Real photos of the workshop and the assembly were mixed in with renders and social media posts."
+        ],
+        "soluciones": [
+          "Six named models, filters by bedrooms and stage, a table to compare them and a page with the floor plan of each one.",
+          "A drawn house that builds itself as you scroll, from Origen to Evolución and Plena, with the size of each stage.",
+          "One title per page with the product and the area, such as “Homes with SIP panels in Entre Ríos”, and a page for Concepción del Uruguay.",
+          "Only pages of their own: models, system, panels and kit, company, quote builder and contact.",
+          "A five-question quote builder (model, kit or assembly, plot, area and timing) that opens WhatsApp with the request already written.",
+          "Workshop photos are shown together, in black and white, and every render is labeled as illustrative."
+        ],
+        "funcionalidades": [
+          "Catalog with filters",
+          "Model comparison",
+          "House that grows as you scroll",
+          "Model page with floor plan",
+          "Quote builder to WhatsApp",
+          "Fixed bar on mobile"
+        ]
+      }
+    },
     {
       "slug": "lanusse",
       "nombre": "Constructora Lanusse",
