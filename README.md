@@ -17,6 +17,7 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 - `assets/js/contacto.js` — WhatsApp, Instagram y email de Maná, el botón flotante y el menú del celular (abajo)
 - `assets/js/hablemos.js` — el formulario de contacto "Hablemos" (abajo)
 - `assets/js/micro.js` — microinteracciones (abajo)
+- `assets/js/medir.js` — Google Analytics y sus eventos (abajo)
 - `legal/` — aviso legal, privacidad, cookies y botón de arrepentimiento; `assets/js/legal.js` — el aviso de cookies (abajo)
 - `assets/js/catalogo.js`, `rubros.js`, `rubro.js`, `vitrina.js`, `mockup.js` — los rubros (abajo)
 
@@ -219,6 +220,16 @@ reflejo, los retratos tienen profundidad, "Hablemos." se agranda letra por letra
 que abre el formulario, el encabezado se achica al bajar y el logo del pie se sacude. Con "reducir movimiento" no corre
 nada, y lo que sigue al mouse solo corre con mouse.
 
+## Medición (Google)
+
+- **Search Console:** propiedad de dominio `manaestudio.ar`, verificada por DNS (Cloudflare), con `https://www.manaestudio.ar/sitemap.xml`.
+- **Google Analytics:** propiedad `manaestudio.ar` (cuenta "Stack Mana"), ID `G-MGFPZB2CT9`, en `assets/js/medir.js`. Se carga solo
+  si la persona acepta la analítica en el aviso de cookies, y solo en manaestudio.ar (ni en local ni en las vistas previas).
+- **Eventos:** `generate_lead` (consulta enviada por Hablemos), `abrir_formulario`, `clic_whatsapp`, `clic_email`,
+  `clic_instagram`; los clics llevan `lugar` (botón flotante, menú, formulario, pie…) y los del formulario, `proyecto`.
+- **No prender** en Analytics "Clics de salida" ni "Interacciones con formularios": los links de WhatsApp y email que arman
+  Hablemos y el botón de arrepentimiento llevan nombre, email o DNI en la dirección, y Google los recibiría.
+
 ## Legal (Argentina)
 
 Páginas en `/legal/`, enlazadas desde el pie de todas las páginas junto con la leyenda de la AAIP (Resolución AAIP 14/2018):
@@ -227,11 +238,11 @@ Páginas en `/legal/`, enlazadas desde el pie de todas las páginas junto con la
 | --- | --- |
 | `/legal/aviso-legal/` | Titular, atención de consultas y reclamos (Disposición 954/2025, art. 6), uso del sitio, propiedad intelectual, consumidores, ley y jurisdicción |
 | `/legal/privacidad/` | Ley 25.326: responsable, datos, finalidad, consentimiento, proveedores, transferencia a Brasil/EE. UU., plazos, derechos |
-| `/legal/cookies/` | Lo que se guarda en el navegador (una sola cookie, la del idioma) y el panel para cambiar la elección |
+| `/legal/cookies/` | Lo que se guarda en el navegador (la cookie del idioma y, si se aceptan, las de Google Analytics) y el panel para cambiar la elección |
 | `/legal/arrepentimiento/` | Botón de arrepentimiento y de baja (Disposición 954/2025): arma la solicitud con un código y la manda por email o WhatsApp |
 
 - **Aviso de cookies** (`legal.js`): sale una vez por navegador (y de nuevo al año). "Solo lo necesario" o "Aceptar";
-  lo único opcional es el borrador de Hablemos. "Preferencias de cookies", en el pie, lo vuelve a abrir. Si se suma algo
+  lo opcional es el borrador de Hablemos (`preferencias`) y Google Analytics (`analitica`). "Preferencias de cookies", en el pie, lo vuelve a abrir. Si se suma algo
   que guarde datos o mida visitas, va en la tabla de `/legal/cookies/`, con su categoría en `OPTIONAL` y subiendo
   `VERSION` en `legal.js`, y no se activa hasta que lo acepten (`window.ManaConsent.allows('categoria')`).
 - **Datos del titular (falta completar)**: el nombre y apellido o razón social, el CUIT y el domicilio legal van en

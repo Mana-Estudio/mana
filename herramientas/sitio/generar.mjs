@@ -61,7 +61,7 @@ ${extraHead}<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.wo
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('css/styles.css')}">
 <script src="${asset('js/i18n.js')}"></script>
-${['gsap.min.js', 'ScrollTrigger.min.js', 'motion.min.js', 'main.js', 'legal.js', 'contacto.js', 'hablemos.js', 'micro.js'].map((j) => `<script src="${asset(`js/${j}`)}" defer></script>`).join('\n')}
+${['gsap.min.js', 'ScrollTrigger.min.js', 'motion.min.js', 'main.js', 'legal.js', 'medir.js', 'contacto.js', 'hablemos.js', 'micro.js'].map((j) => `<script src="${asset(`js/${j}`)}" defer></script>`).join('\n')}
 ${schema ? ld(...schema) : ''}
 </head>
 <body${waTexto ? ` data-wa="${esc(waTexto)}"` : ''}${proyecto ? ` data-tipo="${proyecto}"` : ''}>

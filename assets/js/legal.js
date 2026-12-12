@@ -1,15 +1,15 @@
 // Legal: the cookie notice and its preferences (every page), the preferences panel on /legal/cookies/, the table of
-// contents of the legal pages and the "botón de arrepentimiento" form. The site sets no cookies and has no analytics:
-// what it keeps in the browser is listed on /legal/cookies/. Only "preferencias" (the Hablemos draft) needs a yes, and
-// hablemos.js asks window.ManaConsent before saving anything. A new kind of storage or a tracker goes in that table,
-// gets its own category here and bumps VERSION, so everyone is asked again.
+// contents of the legal pages and the "botón de arrepentimiento" form. What the site keeps in the browser is listed on
+// /legal/cookies/. Two categories need a yes: "preferencias" (the Hablemos draft, hablemos.js) and "analitica" (Google
+// Analytics, medir.js), and both scripts ask window.ManaConsent first. A new kind of storage or a tracker goes in that
+// table, gets its own category here and bumps VERSION, so everyone is asked again.
 (function () {
   'use strict';
 
   const KEY = 'mana:consent';
-  const VERSION = 1;
+  const VERSION = 2;
   const MAX_MS = 365 * 24 * 3600 * 1000; // a choice is asked again after a year
-  const OPTIONAL = { preferencias: ['mana:hablemos'] }; // what each optional category stores, removed when it's turned off
+  const OPTIONAL = { preferencias: ['mana:hablemos'], analitica: [] }; // what each optional category stores, removed when it's turned off (medir.js removes the Analytics cookies)
   const root = document.querySelector('[data-mana-root]') || document.body;
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const EASE = 'cubic-bezier(.16,1,.3,1)';
@@ -25,8 +25,13 @@
   }
   let choice = read();
 
-  function decide(preferencias) {
-    choice = { v: VERSION, preferencias: !!preferencias, t: Date.now() };
+  // true or false for everything, or { categoria: bool } to change only that one.
+  function decide(que) {
+    const next = { v: VERSION, t: Date.now() };
+    Object.keys(OPTIONAL).forEach((cat) => {
+      next[cat] = typeof que === 'object' ? !!(cat in que ? que[cat] : choice && choice[cat]) : !!que;
+    });
+    choice = next;
     try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) { /* private mode: asked again next visit */ }
     Object.keys(OPTIONAL).forEach((cat) => {
       if (!choice[cat]) OPTIONAL[cat].forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* nothing kept */ } });
@@ -34,6 +39,9 @@
     document.dispatchEvent(new CustomEvent('mana:consent', { detail: { ...choice } }));
     paintPanels();
   }
+
+  const all = () => !!choice && Object.keys(OPTIONAL).every((cat) => choice[cat]);
+  const some = () => !!choice && Object.keys(OPTIONAL).some((cat) => choice[cat]);
 
   window.ManaConsent = {
     allows: (cat) => cat === 'necesarias' || !!(choice && choice[cat]),
@@ -52,9 +60,9 @@
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', L('Aviso de cookies', 'Cookie notice'));
     box.innerHTML = `
-      <p class="ck-t d"><i aria-hidden="true"></i>${L('Sin cookies de seguimiento', 'No tracking cookies')}</p>
-      <p class="ck-p">${L('No usamos cookies de publicidad ni de analítica. Guardamos en tu navegador solo lo necesario para que el sitio funcione y, si aceptás, el borrador del formulario “Hablemos” para que no pierdas lo que escribiste.',
-    'We don’t use advertising or analytics cookies. We only keep what the site needs to work in your browser and, if you agree, a draft of the “Let’s talk” form so you don’t lose what you wrote.')} <a href="/legal/cookies/"${L('', ' hreflang="es"')}>${L('Política de cookies', 'Cookie policy (in Spanish)')}</a></p>
+      <p class="ck-t d"><i aria-hidden="true"></i>${L('¿Nos dejás medir las visitas?', 'Can we measure visits?')}</p>
+      <p class="ck-p">${L('Si aceptás, usamos Google Analytics para saber qué páginas se visitan y desde dónde llegan, y guardamos el borrador del formulario “Hablemos” en tu navegador. No usamos cookies de publicidad ni le mandamos a Google lo que escribís.',
+    'If you accept, we use Google Analytics to see which pages get visited and where visitors come from, and we keep a draft of the “Let’s talk” form in your browser. We don’t use advertising cookies or send Google what you write.')} <a href="/legal/cookies/"${L('', ' hreflang="es"')}>${L('Política de cookies', 'Cookie policy (in Spanish)')}</a></p>
       <p class="ck-now mono" data-ck-now hidden></p>
       <div class="ck-a">
         <button type="button" class="ck-no" data-ck="no">${L('Solo lo necesario', 'Only what’s needed')}</button>
@@ -76,7 +84,7 @@
     build();
     const now = box.querySelector('[data-ck-now]');
     now.hidden = !choice;
-    if (choice) now.textContent = choice.preferencias ? L('Ahora: aceptaste todo', 'Now: you accepted everything') : L('Ahora: solo lo necesario', 'Now: only what’s needed');
+    if (choice) now.textContent = all() ? L('Ahora: aceptaste todo', 'Now: you accepted everything') : some() ? L('Ahora: aceptaste una parte', 'Now: you accepted some of it') : L('Ahora: solo lo necesario', 'Now: only what’s needed');
     if (asked) lastFocus = document.activeElement;
     const wasOpen = !box.hidden && !closing;
     clearTimeout(closing);
@@ -84,7 +92,7 @@
     box.getAnimations().forEach((a) => a.cancel());
     box.hidden = false;
     if (!wasOpen) anim(box, [{ opacity: 0, transform: 'translateY(24px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 700 });
-    if (asked) box.querySelector(choice && choice.preferencias ? '.ck-yes' : '.ck-no').focus({ preventScroll: true });
+    if (asked) box.querySelector(all() ? '.ck-yes' : '.ck-no').focus({ preventScroll: true });
   }
   function hide() {
     if (!box || box.hidden || closing) return;
@@ -111,13 +119,13 @@
   function paintPanels() {
     document.querySelectorAll('[data-consent-switch]').forEach((s) => s.setAttribute('aria-checked', String(!!(choice && choice[s.dataset.consentSwitch]))));
     document.querySelectorAll('[data-consent-status]').forEach((p) => {
-      p.textContent = !choice ? 'Todavía no elegiste: no guardamos el borrador.' : choice.preferencias ? 'Guardamos el borrador del formulario.' : 'Solo lo necesario: no guardamos el borrador.';
+      p.textContent = !choice ? 'Todavía no elegiste: por ahora, solo lo necesario.' : all() ? 'Aceptaste todo.' : choice.analitica ? 'Medimos tus visitas. No guardamos el borrador.' : choice.preferencias ? 'Guardamos el borrador. No medimos tus visitas.' : 'Solo lo necesario.';
     });
   }
   document.addEventListener('click', (e) => {
     const s = e.target.closest('[data-consent-switch]');
     if (!s) return;
-    decide(s.getAttribute('aria-checked') !== 'true');
+    decide({ [s.dataset.consentSwitch]: s.getAttribute('aria-checked') !== 'true' });
     hide();
   });
 

@@ -11,7 +11,7 @@
   const RADAR = 'https://radar-panel-sandy.vercel.app';
   const DRAFT_KEY = 'mana:hablemos';
   const DRAFT_MAX_MS = 14 * 24 * 3600 * 1000;
-  const PRIVACIDAD = '2026-12-08'; // the version of /legal/privacidad/ the box accepts: a new version goes here too
+  const PRIVACIDAD = '2026-12-11'; // the version of /legal/privacidad/ the box accepts: a new version goes here too
   const root = document.querySelector('[data-mana-root]') || document.body;
   const mq = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
   const reduced = mq('(prefers-reduced-motion: reduce)');
@@ -690,6 +690,7 @@
       // 400 is something to fix in the form; anything else (403, 5xx) is ours and goes to WhatsApp or email.
       if (!r.ok || !data.ok) throw Object.assign(new Error(EN ? 'We couldn’t send your inquiry. Please try again in a moment.' : data.error || 'No pudimos enviar tu consulta. Probá de nuevo en un momento.'), { form: r.status === 400 });
       sent = true;
+      avisar('enviado');
       clearDraft();
       busy = false;
       await render(1);
@@ -982,6 +983,11 @@
     if (g && g.ticker) { if (on) g.ticker.sleep(); else g.ticker.wake(); }
   }
 
+  // For medir.js: what happened and the kind of project, nothing the person typed.
+  function avisar(que) {
+    document.dispatchEvent(new CustomEvent('mana:hablemos', { detail: { que, proyecto: S.proyecto } }));
+  }
+
   function open(trigger, preset) {
     if (isOpen) return;
     build();
@@ -1006,6 +1012,7 @@
     started = started || Date.now();
     fromReview = false;
     isOpen = true;
+    avisar('abierto');
     lastFocus = trigger || document.activeElement;
     el.hidden = false;
     lockPage(true);

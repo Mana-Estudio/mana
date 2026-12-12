@@ -130,6 +130,7 @@ ${compartir({ ruta, titulo, descripcion, en: EN, ingles: true, imagen: imagen ||
 <script src="${asset('js/motion.min.js')}" defer></script>
 <script src="${asset('js/main.js')}" defer></script>
 <script src="${asset('js/legal.js')}" defer></script>
+<script src="${asset('js/medir.js')}" defer></script>
 <script src="${asset('js/contacto.js')}" defer></script>
 <script src="${asset('js/hablemos.js')}" defer></script>
 <script src="${asset('js/micro.js')}" defer></script>
