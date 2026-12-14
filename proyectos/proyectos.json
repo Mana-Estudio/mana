@@ -12,6 +12,180 @@
   ],
   "proyectos": [
     {
+      "slug": "duero",
+      "nombre": "Industrias Duero",
+      "tipo": "Rediseño de web",
+      "rubro": "Industria",
+      "lugar": "Madrid",
+      "fecha": "2026-12-14",
+      "url": "https://duero.manaestudio.ar/",
+      "repo": "Mana-Estudio/duero",
+      "color": "#E8ECF2",
+      "resumen": "Web nueva para un fabricante español de barreras de seguridad vial: un catálogo que se filtra por nivel de contención y un ensayo de choque animado que explica cada dato de la ficha.",
+      "cliente": "Fabricante de barreras metálicas, pretiles, atenuadores, estructuras de acero y tubos, con galvanizado propio. Trabaja desde 1952, tiene centros de producción en Madrid, Valencia y Toledo, más de 200 personas y producto instalado en 93 países.",
+      "antes": {
+        "url": "https://industriasduero.com/",
+        "texto": "Un WordPress con Elementor y 111 productos cargados. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/duero/antes-home.webp",
+        "completa": "/assets/img/proyectos/duero/antes-completa.webp"
+      },
+      "problemas": [
+        "La portada descargaba un video de 122 MB en cada visita.",
+        "Los 111 productos no se podían filtrar por nivel de contención ni por norma: había que abrir ficha por ficha.",
+        "Cada ficha se titulaba solo con el código interno, como «BLIDH1C4».",
+        "Los datos técnicos estaban completos, pero nada explicaba qué quiere decir «H1 W5 A».",
+        "El formulario era el mismo para todos: no preguntaba producto, cantidad ni país de la obra.",
+        "Las certificaciones quedaban dentro de submenús, lejos de la portada."
+      ],
+      "soluciones": [
+        "Una portada sin video, con lo que fabrican, las normas y las tres plantas en la primera pantalla.",
+        "Catálogo con filtros por tipo, nivel (N2, H1, H2, H4 y TL3) y norma CE o MASH, con doce sistemas de muestra.",
+        "Fichas con un nombre que se entiende, «Barrera metálica simple H1 W5», y el código al lado.",
+        "Un ensayo de choque que avanza al bajar: un camión golpea la barrera y se ve qué miden la deflexión, la anchura de trabajo y la severidad.",
+        "Presupuesto en cinco pasos que prepara el correo para Comercial España o para Exportación, según dónde sea la obra.",
+        "Las ISO, el marcado CE y la EN 1090 EXC3 juntas en la portada, con quién las emite."
+      ],
+      "funcionalidades": [
+        "Filtros por nivel y norma",
+        "Ensayo de choque animado",
+        "Ficha técnica por sistema",
+        "Presupuesto en cinco pasos",
+        "Guía para leer una barrera",
+        "Entradas por tipo de cliente"
+      ],
+      "stack": [
+        "Astro",
+        "Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/duero/home.webp",
+        "completa": "/assets/img/proyectos/duero/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/duero/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Industrial",
+        "lugar": "Madrid",
+        "resumen": "New website for a Spanish manufacturer of road safety barriers: a catalog you can filter by containment level and an animated crash test that explains every figure on the spec sheet.",
+        "cliente": "Manufacturer of steel barriers, bridge parapets, crash cushions, steel structures and tubes, with in-house galvanizing. Operating since 1952, with production sites in Madrid, Valencia and Toledo, more than 200 people and products installed in 93 countries.",
+        "antes": "A WordPress site built with Elementor, with 111 products. This is how it looked in December 2026.",
+        "problemas": [
+          "The home page downloaded a 122 MB video on every visit.",
+          "The 111 products could not be filtered by containment level or standard: you had to open them one by one.",
+          "Each product page was titled with just the internal code, such as “BLIDH1C4”.",
+          "The technical data was complete, but nothing explained what “H1 W5 A” means.",
+          "Everyone got the same form: it didn’t ask for product, quantity or the country of the project.",
+          "Certifications sat inside submenus, far from the home page."
+        ],
+        "soluciones": [
+          "A home page without video, with what they make, the standards and the three plants on the first screen.",
+          "A catalog with filters by type, level (N2, H1, H2, H4 and TL3) and CE or MASH standard, with twelve sample systems.",
+          "Product pages with a name people understand, “Single steel barrier H1 W5”, with the code next to it.",
+          "A crash test that plays as you scroll: a truck hits the barrier and you see what deflection, working width and severity measure.",
+          "A five-step quote request that prepares the email for the Spanish sales team or for Exports, depending on where the project is.",
+          "ISO certificates, CE marking and EN 1090 EXC3 together on the home page, with who issues them."
+        ],
+        "funcionalidades": [
+          "Filters by level and standard",
+          "Animated crash test",
+          "Spec sheet per system",
+          "Five-step quote request",
+          "Guide to reading a barrier",
+          "Paths by type of client"
+        ]
+      }
+    },
+    {
+      "slug": "arq-guevara",
+      "nombre": "Gustavo Guevara Arquitecto",
+      "tipo": "Rediseño de web",
+      "rubro": "Arquitectura",
+      "lugar": "Belgrano, Buenos Aires",
+      "fecha": "2026-12-14",
+      "url": "https://arq-guevara.manaestudio.ar/",
+      "repo": "Mana-Estudio/arq-guevara",
+      "color": "#EEEDE9",
+      "resumen": "Web nueva para un arquitecto de Belgrano en obra desde 1977: su trayectoria contada año por año, los premios con su diploma y una ficha para cada obra.",
+      "cliente": "Arquitecto en Belgrano, Ciudad de Buenos Aires. Hace reformas, oficinas, locales, sucursales bancarias, dirección de obra y estudios de factibilidad. También pinta y expone.",
+      "antes": {
+        "url": "https://arqguevara.com.ar/",
+        "texto": "Un WordPress con una plantilla de 2015. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/arq-guevara/antes-home.webp",
+        "completa": "/assets/img/proyectos/arq-guevara/antes-completa.webp"
+      },
+      "problemas": [
+        "No tenía versión para celular: en el teléfono se veía la web de escritorio achicada.",
+        "Las obras eran unas 150 miniaturas en una sola página, sin año, zona ni descripción.",
+        "Las 38 sucursales nuevas y las 26 remodelaciones para el Banco del Buen Ayre estaban en el CV, lejos de la portada.",
+        "El Primer Premio de Arquitectura de la Ciudad era un renglón de la portada; el diploma y las notas de prensa, una página dentro de un submenú.",
+        "Ninguna página decía «arquitecto en Belgrano», y la portada no tenía título principal.",
+        "Los teléfonos no se podían tocar para llamar."
+      ],
+      "soluciones": [
+        "Diseño pensado primero para el celular, con WhatsApp, llamar y presupuesto en una barra fija.",
+        "Siete obras con página propia, filtros por tipo y una aclaración de qué es foto y qué es render.",
+        "Una línea de tiempo que se recorre de costado al bajar, de 1977 a hoy, con las cifras del banco en grande.",
+        "Los diplomas en la portada, para ampliar, y los recortes de prensa en la página del estudio.",
+        "La profesión y el barrio en la primera pantalla, y una página para quien busca arquitecto en Belgrano.",
+        "Cinco servicios con qué incluye cada uno, sus obras y preguntas frecuentes.",
+        "Presupuesto por pasos que sale escrito por WhatsApp o por mail."
+      ],
+      "funcionalidades": [
+        "Trayectoria año por año",
+        "Premios y prensa ampliables",
+        "Filtros por tipo de obra",
+        "Ficha por obra",
+        "Presupuesto por pasos",
+        "Página de pintura"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/arq-guevara/home.webp",
+        "completa": "/assets/img/proyectos/arq-guevara/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/arq-guevara/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Architecture",
+        "lugar": "Belgrano, Buenos Aires",
+        "resumen": "New website for an architect in Belgrano who has been on site since 1977: his career told year by year, the awards with their diplomas and a page for each project.",
+        "cliente": "Architect in Belgrano, City of Buenos Aires. He does renovations, offices, shops, bank branches, construction management and feasibility studies. He also paints and exhibits.",
+        "antes": "A WordPress site on a 2015 template. This is how it looked in December 2026.",
+        "problemas": [
+          "There was no mobile version: phones showed the desktop site shrunk down.",
+          "The projects were about 150 thumbnails on a single page, with no year, area or description.",
+          "The 38 new branches and 26 remodels for Banco del Buen Ayre were in the résumé, far from the home page.",
+          "The City’s First Prize for Architecture was one line on the home page; the diploma and press coverage sat on a page inside a submenu.",
+          "No page said “architect in Belgrano”, and the home page had no main heading.",
+          "Phone numbers could not be tapped to call."
+        ],
+        "soluciones": [
+          "A mobile-first design, with WhatsApp, call and quote in a fixed bar.",
+          "Seven projects with their own page, filters by type and a note on what is a photo and what is a render.",
+          "A timeline that moves sideways as you scroll, from 1977 to today, with the bank figures in large type.",
+          "Diplomas on the home page, ready to enlarge, and press clippings on the studio page.",
+          "The profession and the neighborhood on the first screen, plus a page for people looking for an architect in Belgrano.",
+          "Five services with what each includes, related projects and frequently asked questions.",
+          "A step-by-step quote request that goes out ready-written by WhatsApp or email."
+        ],
+        "funcionalidades": [
+          "Career year by year",
+          "Awards and press you can enlarge",
+          "Filters by type of project",
+          "Page per project",
+          "Step-by-step quote request",
+          "Painting page"
+        ]
+      }
+    },
+    {
       "slug": "zonis",
       "nombre": "Zonis",
       "tipo": "Rediseño de web",
