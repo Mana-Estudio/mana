@@ -1,7 +1,7 @@
 {
   "org": "Mana-Estudio",
   "sitio": "https://www.manaestudio.ar",
-  "actualizado": "2026-12-12",
+  "actualizado": "2026-12-14",
   "notasDesde": "2026-12-06",
   "ignorar": [
     "mana",
@@ -11,6 +11,94 @@
     "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "zonis",
+      "nombre": "Zonis",
+      "tipo": "Rediseño de web",
+      "rubro": "Construcción",
+      "lugar": "Buenos Aires",
+      "fecha": "2026-12-14",
+      "destacado": true,
+      "url": "https://zonis.manaestudio.ar/",
+      "repo": "Mana-Estudio/zonis",
+      "color": "#ECEDF4",
+      "resumen": "Web nueva para una constructora ferroviaria de Buenos Aires: una vía que se arma capa por capa al bajar, obras con ficha técnica y caminos separados para cotizar, trabajar o ser proveedor.",
+      "cliente": "Empresa constructora de la Ciudad de Buenos Aires, desde 1974. Hace vías, catenaria, señalamiento, obra civil e hidráulica, y fabrica durmientes de hormigón en Ezeiza. Trabajó para Subterráneos de Buenos Aires, ADIF, Trenes Argentinos y la Cámara de Diputados.",
+      "antes": {
+        "url": "https://zonis.com.ar/",
+        "texto": "Un WordPress con 27 obras cargadas, la más reciente de 2018. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/zonis/antes-home.webp"
+      },
+      "problemas": [
+        "La portada abría con «Experiencia y compromiso en servicios para la construcción»: no decía que hacen obras ferroviarias.",
+        "Las cifras estaban, pero costaba leerlas: «6750000» toneladas de balasto, sin puntos ni contexto.",
+        "Para cotizar había un formulario de nombre, mail, asunto y mensaje, y las fichas de obra terminaban sin un botón.",
+        "Los clientes eran una lista de texto en una página aparte, lejos de la portada.",
+        "Vías, catenaria y señalamiento no tenían página propia: solo la fábrica de durmientes.",
+        "Ningún teléfono se podía tocar para llamar desde el celular."
+      ],
+      "soluciones": [
+        "El primer título dice «Obras ferroviarias en toda la Argentina», con los 3.000 km de vía y los 52 años debajo.",
+        "Una vía en perspectiva que se construye en seis pasos mientras bajás: suelo, balasto, durmientes, rieles, nivelación y catenaria, con las cantidades reales de la empresa al lado.",
+        "Cotización en cinco pasos (tipo de obra, quién la encarga, lugar y tamaño, etapa y datos), con lugar para el enlace al pliego.",
+        "Doce clientes con nombre en la portada, al lado de las cifras.",
+        "Una página de obras ferroviarias con preguntas frecuentes y seis obras de muestra con comitente, kilómetros, trocha y velocidad de diseño.",
+        "En el celular, una barra fija para llamar, escribir o cotizar.",
+        "Una página de empleo y otra entrada para proveedores, cada una con su formulario."
+      ],
+      "funcionalidades": [
+        "La vía, capa por capa",
+        "Filtros por tipo de obra",
+        "Ficha técnica por obra",
+        "Cotización en cinco pasos",
+        "Empleo y proveedores",
+        "Página de la fábrica"
+      ],
+      "stack": [
+        "Astro",
+        "Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/zonis/home.webp",
+        "completa": "/assets/img/proyectos/zonis/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/zonis/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Construction",
+        "lugar": "Buenos Aires",
+        "resumen": "New website for a railway construction company in Buenos Aires: a track that builds itself layer by layer as you scroll, projects with spec sheets and separate paths to get a quote, apply for a job or become a supplier.",
+        "cliente": "Construction company in the City of Buenos Aires, founded in 1974. It builds railway tracks, overhead lines, signaling, civil and hydraulic works, and makes concrete sleepers in Ezeiza. It has worked for the Buenos Aires Underground (SBASE), ADIF, Trenes Argentinos and the Argentine Chamber of Deputies.",
+        "antes": "A WordPress site with 27 projects, the most recent from 2018. This is how it looked in December 2026.",
+        "problemas": [
+          "The home page opened with “Experience and commitment in construction services”: it never said they build railways.",
+          "The figures were there but hard to read: “6750000” tons of ballast, with no separators or context.",
+          "Quotes went through a form with name, email, subject and message, and project pages ended without a button.",
+          "Clients were a plain text list on a separate page, far from the home page.",
+          "Tracks, overhead lines and signaling had no page of their own: only the sleeper factory did.",
+          "No phone number could be tapped to call from a mobile."
+        ],
+        "soluciones": [
+          "The first headline reads “Railway works across Argentina”, with the 3,000 km of track and 52 years right below.",
+          "A track in perspective that gets built in six steps as you scroll: earthworks, ballast, sleepers, rails, leveling and overhead line, with the company’s real figures alongside.",
+          "A five-step quote request (type of work, who commissions it, place and size, stage and contact details), with room for a link to the tender documents.",
+          "Twelve named clients on the home page, next to the figures.",
+          "A railway works page with frequently asked questions, and six sample projects with client, kilometers, gauge and design speed.",
+          "On mobile, a fixed bar to call, write or request a quote.",
+          "A jobs page with a separate entry for suppliers, each with its own form."
+        ],
+        "funcionalidades": [
+          "The track, layer by layer",
+          "Filters by type of work",
+          "Spec sheet per project",
+          "Five-step quote request",
+          "Jobs and suppliers",
+          "Factory page"
+        ]
+      }
+    },
     {
       "slug": "pra-arquitectura",
       "nombre": "PRA Estudio de Arquitectura",

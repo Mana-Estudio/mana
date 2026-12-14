@@ -59,6 +59,8 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 
 ## Blog
 
+- [Cómo crear una página web para una empresa constructora, paso a paso](https://www.manaestudio.ar/blog/crear-pagina-web-empresa-constructora/): Cómo crear la página web de una empresa constructora en seis pasos, de la planilla de obras al dominio, con la propuesta que armamos para COSUD.
+- [Página web «Trabajá con nosotros»: qué poner si tu empresa contrata gente de oficio](https://www.manaestudio.ar/blog/pagina-web-trabaja-con-nosotros/): Qué poner en la página web «Trabajá con nosotros» para recibir postulaciones que sirvan, con un ejemplo: la propuesta que armamos para Zonis.
 - [Página web de casas prefabricadas: cómo armar un catálogo que se pueda comparar](https://www.manaestudio.ar/blog/pagina-web-casas-prefabricadas/): Cómo armar la página web de una empresa de casas prefabricadas: modelos con m², qué incluye el kit y cotizador. Con un ejemplo de Entre Ríos.
 - [Página web de remodelaciones: cómo mostrar el antes, la obra y el después](https://www.manaestudio.ar/blog/pagina-web-de-remodelaciones/): Qué poner en la página web de una empresa de remodelaciones: antes y después, ficha de obra y presupuesto. Con un ejemplo de Adrogué.
 - [Marketing digital para arquitectos: cómo pasar tu obra de Instagram a Google](https://www.manaestudio.ar/blog/marketing-digital-para-arquitectos/): Marketing digital para arquitectos con obra en Instagram y sin web: cómo pasarla a Google. Ejemplo: la propuesta que armamos para Estudio R, de Adrogué.
@@ -72,6 +74,7 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 
 ## Proyectos
 
+- [Zonis](https://www.manaestudio.ar/proyectos/zonis/): Rediseño de web, Construcción. Web nueva para una constructora ferroviaria de Buenos Aires: una vía que se arma capa por capa al bajar, obras con ficha técnica y caminos separados para cotizar, trabajar o ser proveedor.
 - [PRA Estudio de Arquitectura](https://www.manaestudio.ar/proyectos/pra-arquitectura/): Rediseño de web, Arquitectura. Web nueva para un estudio de Adrogué que proyecta, dirige y construye: cada obra dice si es render o está terminada, las remodelaciones tienen su página y el presupuesto se pide en pasos.
 - [Ultrasip Casas](https://www.manaestudio.ar/proyectos/ultrasip/): Web + cotizador, Construcción. Web nueva para una empresa entrerriana de casas con paneles SIP: una casa dibujada que crece de 43 a 115 m² al bajar, un catálogo que se compara y un cotizador que termina en WhatsApp.
 - [Constructora Lanusse](https://www.manaestudio.ar/proyectos/lanusse/): Rediseño de web, Construcción. Web nueva para una constructora familiar de Buenos Aires con más de 40 años: sus comitentes con nombre, las obras ordenadas por tamaño y la restauración patrimonial como servicio propio.
