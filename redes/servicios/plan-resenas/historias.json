@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Gancho",
+    "archivo": "historias/01-gancho.jpg"
+  },
+  {
+    "tipo": "Después te la dejo",
+    "archivo": "historias/02-despues-te-la-dejo.jpg"
+  },
+  {
+    "tipo": "Pregunta",
+    "archivo": "historias/03-pregunta.jpg"
+  },
+  {
+    "tipo": "El pedido sale solo",
+    "archivo": "historias/04-el-pedido-sale-solo.jpg"
+  },
+  {
+    "tipo": "Cierre",
+    "archivo": "historias/05-cierre.jpg"
+  }
+]

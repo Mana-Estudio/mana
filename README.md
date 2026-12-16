@@ -110,6 +110,7 @@ node herramientas/proyectos/generar.mjs
 | `redes.mjs [slug ...]` | Lo mismo para todos los proyectos (o los que se pasen), de a 3 |
 | `posteos.mjs [slug ...]` | Arma los posteos de Instagram (1080×1350) en la marca de Maná, en `redes/<slug>/posteos/` |
 | `posteos-servicios.mjs` | Los posteos de los servicios que rodean a la web (1080×1350), con las ilustraciones del sitio y el texto de `/servicios/`, en `redes/servicios/`. Los textos para Instagram están en `redes/servicios/textos.md` |
+| `plan-mensual.mjs [serie ...]` | Las imágenes del plan mensual: ocho series con 5 posteos (1080×1350) y 5 historias (1080×1920) cada una (el plan completo lleva 10 informativas y su portada, para una destacada del perfil), en `redes/servicios/plan-*/`, y sus textos en `redes/servicios/textos-plan-mensual.md`. Los textos se cambian en el mismo archivo; las maquetas están en `plan-mensual-maquetas.mjs` |
 
 `redes/` es material para la community manager: no se publica en el sitio (`.vercelignore`, `.assetsignore`).
 

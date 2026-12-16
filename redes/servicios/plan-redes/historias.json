@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Gancho",
+    "archivo": "historias/01-gancho.jpg"
+  },
+  {
+    "tipo": "Falta tiempo",
+    "archivo": "historias/02-falta-tiempo.jpg"
+  },
+  {
+    "tipo": "Pregunta",
+    "archivo": "historias/03-pregunta.jpg"
+  },
+  {
+    "tipo": "Nos ocupamos",
+    "archivo": "historias/04-nos-ocupamos.jpg"
+  },
+  {
+    "tipo": "Cierre",
+    "archivo": "historias/05-cierre.jpg"
+  }
+]

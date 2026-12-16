@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Gancho",
+    "archivo": "historias/01-gancho.jpg"
+  },
+  {
+    "tipo": "No se puede acceder",
+    "archivo": "historias/02-no-se-puede-acceder.jpg"
+  },
+  {
+    "tipo": "Pregunta",
+    "archivo": "historias/03-pregunta.jpg"
+  },
+  {
+    "tipo": "Web con el plan",
+    "archivo": "historias/04-web-con-el-plan.jpg"
+  },
+  {
+    "tipo": "Cierre",
+    "archivo": "historias/05-cierre.jpg"
+  }
+]

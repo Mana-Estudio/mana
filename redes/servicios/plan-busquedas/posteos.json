@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Por lo que hacés",
+    "archivo": "posteos/01-por-lo-que-haces.jpg"
+  },
+  {
+    "tipo": "Una página por servicio",
+    "archivo": "posteos/02-una-pagina-por-servicio.jpg"
+  },
+  {
+    "tipo": "El primer lugar",
+    "archivo": "posteos/03-el-primer-lugar.jpg"
+  },
+  {
+    "tipo": "Una nota por mes",
+    "archivo": "posteos/04-una-nota-por-mes.jpg"
+  },
+  {
+    "tipo": "Esto tarda",
+    "archivo": "posteos/05-esto-tarda.jpg"
+  }
+]

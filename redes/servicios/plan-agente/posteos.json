@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Cerraste a las 19",
+    "archivo": "posteos/01-cerraste-a-las-19.jpg"
+  },
+  {
+    "tipo": "Cuántas veces hoy",
+    "archivo": "posteos/02-cuantas-veces-hoy.jpg"
+  },
+  {
+    "tipo": "Qué hace y qué no",
+    "archivo": "posteos/03-que-hace-y-que-no.jpg"
+  },
+  {
+    "tipo": "Te avisa",
+    "archivo": "posteos/04-te-avisa.jpg"
+  },
+  {
+    "tipo": "Una charla entera",
+    "archivo": "posteos/05-una-charla-entera.jpg"
+  }
+]

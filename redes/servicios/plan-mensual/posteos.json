@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Todo en una cuota",
+    "archivo": "posteos/01-todo-en-una-cuota.jpg"
+  },
+  {
+    "tipo": "Cinco contactos",
+    "archivo": "posteos/02-cinco-contactos.jpg"
+  },
+  {
+    "tipo": "Qué incluye",
+    "archivo": "posteos/03-que-incluye.jpg"
+  },
+  {
+    "tipo": "Los primeros días",
+    "archivo": "posteos/04-los-primeros-dias.jpg"
+  },
+  {
+    "tipo": "El informe",
+    "archivo": "posteos/05-el-informe.jpg"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Los que están cerca",
+    "archivo": "posteos/01-los-que-estan-cerca.jpg"
+  },
+  {
+    "tipo": "Antes y después",
+    "archivo": "posteos/02-antes-y-despues.jpg"
+  },
+  {
+    "tipo": "Cinco cosas para mirar",
+    "archivo": "posteos/03-cinco-cosas-para-mirar.jpg"
+  },
+  {
+    "tipo": "Feriados",
+    "archivo": "posteos/04-feriados.jpg"
+  },
+  {
+    "tipo": "Qué hacemos",
+    "archivo": "posteos/05-que-hacemos.jpg"
+  }
+]

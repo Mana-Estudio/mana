@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Google no lo sabe",
+    "archivo": "posteos/01-google-no-lo-sabe.jpg"
+  },
+  {
+    "tipo": "El QR",
+    "archivo": "posteos/02-el-qr.jpg"
+  },
+  {
+    "tipo": "Se piden",
+    "archivo": "posteos/03-se-piden.jpg"
+  },
+  {
+    "tipo": "Contestar una mala",
+    "archivo": "posteos/04-contestar-una-mala.jpg"
+  },
+  {
+    "tipo": "El mejor momento",
+    "archivo": "posteos/05-el-mejor-momento.jpg"
+  }
+]
