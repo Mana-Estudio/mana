@@ -8,6 +8,7 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 - `proyectos/` — el archivo de proyectos (`/proyectos/`) y una ficha por proyecto, generados desde
   `proyectos/proyectos.json` por `herramientas/proyectos/` (abajo); `assets/js/proyectos.js` — su filtro por rubro (también con `?rubro=` en la dirección) y su recorrido
 - `.claude/skills/proyectos/` — la skill `/proyectos`, que publica cada cliente terminado con su ficha y su nota (abajo)
+- `.claude/skills/blog-servicios/` — la skill `/blog-servicios`, que publica una nota por día sobre los servicios de alrededor de la web (abajo)
 - `assets/css/styles.css` — estilos
 - `assets/js/main.js` — animaciones (GSAP + Motion)
 - `assets/js/hero.js` — el hero y los proyectos destacados de "Qué hacemos" (abajo)
@@ -38,8 +39,9 @@ después de tocar una página en español, un texto, un CSS o un JS (los assets 
 | `servicios.mjs` | El contenido de cada página de `/servicios/<slug>/` |
 | `alrededor.mjs` | Los servicios que rodean a la web: sus ilustraciones (HTML y CSS, clases `.ms-`), el recorrido del cliente (`.jr`), las tarjetas (`.sx-`) y el bloque de la home (`<!-- marco:alrededor -->`) |
 | `blog/<slug>.html` | Una nota: arriba, un comentario con sus datos en JSON; abajo, el HTML |
-| `notas.mjs` | Lee las notas y revisa las de caso (abajo): si una no pasa, no se genera nada |
-| `busquedas.mjs <rubro>` | Qué completa Google para la web de un rubro, para elegir la búsqueda de una nota |
+| `notas.mjs` | Lee las notas y revisa las de caso y las de servicio (abajo): si una no pasa, no se genera nada |
+| `busquedas.mjs <rubro>` | Qué completa Google para la web de un rubro, para elegir la búsqueda de una nota (con `--tal-cual`, para cualquier frase) |
+| `turno.mjs [--json]` | Qué nota de servicio toca hoy: el servicio, el ángulo (general o por rubro), las semillas para buscar y las notas que ya tiene |
 | `marco.mjs` | Lo que se repite en todas las páginas: menú, pie, tarjeta para compartir y datos de schema.org |
 | `generar.mjs` | Arma `/servicios/`, `/blog/`, `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` y el RSS, y pone al día las páginas a mano |
 | `imagenes.mjs` | La imagen para compartir, el logo, los íconos y los posteos de la home (`assets/img/marca/`) |
@@ -51,6 +53,10 @@ después de tocar una página en español, un texto, un CSS o un JS (los assets 
   capturas (`{{home|…}}`, `{{celular|…}}`, `{{antes-despues|…}}`) y sale en el blog en «Webs por rubro, explicadas». Si no
   tiene `"contratado": true`, aclara arriba que es una propuesta y no el sitio oficial. Cómo se escriben:
   `.claude/skills/proyectos/references/nota.md`.
+- **Notas de servicio:** con `"servicio": "<slug>"` (uno de los cinco de alrededor) la nota responde una búsqueda sobre
+  ese servicio y lleva a su página. Sale en el blog en «Google, redes y WhatsApp» y en la página del servicio, en «Del
+  blog». Pasa por la misma revisión que las de caso, más: sin promesas, sin precios nuestros, sin casos de clientes y sin
+  copiar la página del servicio. Las escribe `/blog-servicios`, una por día, rotando los servicios.
 - **En las páginas a mano** (`index.html`, `rubros/`, `legal/`), lo que está entre `<!-- marco:x -->` y `<!-- /marco:x -->`
   lo escribe el generador. Lo que está entre `<!-- solo-es -->` no pasa a inglés.
 - **La web primero, y lo que la rodea:** los servicios con `grupo: 'alrededor'` (perfil de Google, redes, contenido,
