@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "El turno vacío",
+    "archivo": "posteos/01-el-turno-vacio.jpg"
+  },
+  {
+    "tipo": "Un mensaje el día antes",
+    "archivo": "posteos/02-un-mensaje-el-dia-antes.jpg"
+  },
+  {
+    "tipo": "Si no puede venir",
+    "archivo": "posteos/03-si-no-puede-venir.jpg"
+  },
+  {
+    "tipo": "Cómo funciona",
+    "archivo": "posteos/04-como-funciona.jpg"
+  },
+  {
+    "tipo": "La cuenta",
+    "archivo": "posteos/05-la-cuenta.jpg"
+  }
+]

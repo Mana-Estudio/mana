@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "La cuenta quieta",
+    "archivo": "posteos/01-la-cuenta-quieta.jpg"
+  },
+  {
+    "tipo": "El mes",
+    "archivo": "posteos/02-el-mes.jpg"
+  },
+  {
+    "tipo": "Una visita",
+    "archivo": "posteos/03-una-visita.jpg"
+  },
+  {
+    "tipo": "Vos aprobás",
+    "archivo": "posteos/04-vos-aprobas.jpg"
+  },
+  {
+    "tipo": "Cinco ideas",
+    "archivo": "posteos/05-cinco-ideas.jpg"
+  }
+]

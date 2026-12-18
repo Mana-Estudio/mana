@@ -34,12 +34,18 @@ const dos = (n) => String(n).padStart(2, '0');
 const fechaLarga = (iso) => new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
 const sinEsc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-// Las notas se leen y se revisan antes de escribir nada: si una de caso no pasa, el sitio queda como estaba.
+// Las notas se leen y se revisan antes de escribir nada: si una de caso o de servicio no pasa, el sitio queda como estaba.
 const entradas = await leerNotas();
-const problemas = revisarNotas(entradas, { proyecto, servicios: Object.keys(RUTAS_EN).filter((r) => r !== '/servicios/') });
+const problemas = revisarNotas(entradas, { proyecto, servicios: Object.keys(RUTAS_EN).filter((r) => r !== '/servicios/'), paginas: PAGINAS });
 if (problemas.length) {
   console.error(`No se generó nada. Para corregir en las notas (herramientas/sitio/blog/):\n${problemas.map((x) => `  - ${x}`).join('\n')}`);
   process.exit(1);
+}
+// Las notas de servicio de cada página de /servicios/, de la más nueva a la más vieja (leerNotas ya las ordena).
+const notasDe = (slug) => entradas.filter((e) => e.servicio === slug);
+for (const e of entradas.filter((x) => x.servicio)) {
+  e.serv = SERVICIOS.find((s) => s.slug === e.servicio);
+  e.hablemos = e.hablemos || e.serv.hablemos;
 }
 
 async function escribir(rel, html) {
@@ -223,7 +229,11 @@ ${(await Promise.all(proyectosDe.map((slug) => tarjeta(slug, en)))).join('\n')}
 <h2 class="d" id="sv-faq-t">${x.faq}</h2>
 ${preguntas(g.faq)}
 </section>
-<nav class="wrap sv-otros" aria-label="${x.otros}">
+${!en && s && notasDe(s.slug).length ? `<nav class="wrap sv-otros" aria-label="Notas del blog: ${esc(s.es.nombre)}">
+<p class="mono lbl">Del blog</p>
+<ul>${notasDe(s.slug).slice(0, 3).map((e) => `<li><a href="${e.ruta}"><b class="d">${esc(e.h1)}</b><span>${esc(e.bajada)}</span></a></li>`).join('')}</ul>
+</nav>
+` : ''}<nav class="wrap sv-otros" aria-label="${x.otros}">
 <p class="mono lbl">${s && !s.grupo ? x.otros : x.relacionados}</p>
 <ul>${otros.map((o) => `<li><a href="${servicioUrl(o, en)}"><b class="d">${esc(o[L('es', 'en')].nombre)}</b><span>${esc(o[L('es', 'en')].resumen)}</span></a></li>`).join('')}</ul>
 </nav>
@@ -368,13 +378,18 @@ for (const e of entradas) {
   e.minutos = Math.max(1, Math.round(e.palabras / 220));
   e.indice = [...e.html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((x) => [x[1], sinHtml(x[2])]);
 }
-const guias = entradas.filter((e) => !e.caso);
+const guias = entradas.filter((e) => !e.caso && !e.serv);
+const deServicio = entradas.filter((e) => e.serv);
 const casos = entradas.filter((e) => e.caso);
 
 for (const e of entradas) {
-  // Una guía y los casos del mismo rubro primero; después, los más nuevos.
+  // Una guía y los casos del mismo rubro primero; después, los más nuevos. En una de servicio: las del mismo servicio,
+  // una guía y las de los otros servicios.
   const mismoRubro = (o) => (e.caso && o.caso && o.caso.rubro === e.caso.rubro ? 0 : 1);
-  const otras = [...guias.filter((o) => o !== e).slice(0, 1), ...casos.filter((o) => o !== e).sort((a, b) => mismoRubro(a) - mismoRubro(b)), ...guias.filter((o) => o !== e).slice(1)].slice(0, 3);
+  const otras = (e.serv
+    ? [...deServicio.filter((o) => o !== e && o.servicio === e.servicio), ...guias.slice(0, 1), ...deServicio.filter((o) => o.servicio !== e.servicio), ...casos]
+    : [...guias.filter((o) => o !== e).slice(0, 1), ...casos.filter((o) => o !== e).sort((a, b) => mismoRubro(a) - mismoRubro(b)), ...guias.filter((o) => o !== e).slice(1), ...deServicio]).slice(0, 3);
+  const waNota = e.serv ? `Hola Maná, leí “${e.h1}” y ${PAGINAS[e.servicio].wa.replace(/^Hola Maná, /, '')}` : `Hola Maná, leí “${e.h1}” y quiero contarles de mi negocio.`;
   const partes = e.indice.concat(e.faq ? [['preguntas-frecuentes', 'Preguntas frecuentes']] : []);
   const cuerpo = `
 <article class="wrap lg bl">
@@ -398,15 +413,17 @@ ${e.faq ? `<h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>\n${preguntas(
 </div>
 ${otras.length ? `<nav class="sv-otros" aria-label="Más notas"><p class="mono lbl">Más notas</p><ul>${otras.map((o) => `<li><a href="${o.ruta}"><b class="d">${esc(o.h1)}</b><span>${esc(o.bajada)}</span></a></li>`).join('')}</ul></nav>` : ''}
 </article>
-${cierre(e.cta || 'Contanos de qué es tu negocio y te decimos qué te conviene.', e.hablemos || 'nose', `Hola Maná, leí “${e.h1}” y quiero contarles de mi negocio.`)}`;
+${cierre(e.cta || 'Contanos de qué es tu negocio y te decimos qué te conviene.', e.hablemos || 'nose', waNota)}`;
   await escribir(`blog/${e.slug}/index.html`, pagina({
     titulo: e.titulo, descripcion: e.descripcion, ruta: e.ruta, actual: 'blog', tipo: 'article', imagen: e.imagen, cuerpo,
+    ...(e.serv ? { waTexto: waNota, proyecto: e.hablemos } : {}),
     extraHead: `<meta property="article:published_time" content="${e.fecha}">\n<meta property="article:modified_time" content="${e.actualizado || e.fecha}">\n`,
     schema: [
       {
         '@type': 'BlogPosting', '@id': `${SITIO}${e.ruta}#nota`, headline: e.h1, description: e.descripcion, datePublished: e.fecha, dateModified: e.actualizado || e.fecha,
         author: ORG, publisher: ORG, inLanguage: 'es-AR', mainEntityOfPage: SITIO + e.ruta, image: SITIO + (e.imagen || '/assets/img/marca/compartir.jpg'), articleSection: e.tema, wordCount: e.palabras,
         ...(e.caso ? { about: { '@type': 'Organization', name: e.caso.nombre }, mentions: { '@type': 'CreativeWork', name: `Web de ${e.caso.nombre}`, url: `${SITIO}/proyectos/${e.caso.slug}/`, creator: ORG } } : {}),
+        ...(e.serv ? { about: { '@type': 'Service', name: e.serv.es.nombre, url: `${SITIO}/servicios/${e.serv.slug}/`, provider: ORG } } : {}),
       },
       organizacion(), ...(e.faq ? [faqLd(e.faq)] : []), migasLd([['Maná', '/'], ['Blog', '/blog/'], [e.h1, e.ruta]]),
     ],
@@ -423,8 +440,8 @@ await escribir('blog/index.html', pagina({
 <h1 class="d sv-title">${palabras('Antes de hacer tu web, leé esto')}</h1>
 <div class="rh-foot"><p class="rh-lead" data-g="fade">Precios, presupuestos y Google explicados por quienes hacen las webs, y qué tiene que tener la tuya según tu rubro, con ejemplos que podés recorrer.</p></div>
 </section>
-${[['Guías', guias], ['Webs por rubro, explicadas', casos]].filter(([, l]) => l.length).map(([t, l]) => `<section class="wrap sv-index bl-index" aria-label="${t}">
-${casos.length ? `<h2 class="d">${t}</h2>\n` : ''}<ol>${l.map((e) => `<li data-m="reveal"><a href="${e.ruta}"><span class="mono">${esc(e.tema)}</span><span class="sv-index-t"><b class="d">${esc(e.h1)}</b><span>${esc(e.bajada)}</span><small class="mono"><time datetime="${e.fecha}">${fechaLarga(e.fecha)}</time> · ${e.minutos} min</small></span><span class="arrow">${FLECHA_DIAG}</span></a></li>`).join('')}</ol>
+${[['Guías', guias], ['Google, redes y WhatsApp', deServicio], ['Webs por rubro, explicadas', casos]].filter(([, l]) => l.length).map(([t, l], _, grupos) => `<section class="wrap sv-index bl-index" aria-label="${t}">
+${grupos.length > 1 ? `<h2 class="d">${t}</h2>\n` : ''}<ol>${l.map((e) => `<li data-m="reveal"><a href="${e.ruta}"><span class="mono">${esc(e.tema)}</span><span class="sv-index-t"><b class="d">${esc(e.h1)}</b><span>${esc(e.bajada)}</span><small class="mono"><time datetime="${e.fecha}">${fechaLarga(e.fecha)}</time> · ${e.minutos} min</small></span><span class="arrow">${FLECHA_DIAG}</span></a></li>`).join('')}</ol>
 </section>`).join('\n')}
 ${cierre('¿Tenés una duda sobre tu web? Preguntanos.', 'nose', 'Hola Maná, tengo una duda sobre mi web.', { texto: 'Escribinos' })}`,
   schema: [{ '@type': 'Blog', '@id': `${SITIO}/blog/#blog`, name: 'Blog de Maná', url: `${SITIO}/blog/`, publisher: ORG, inLanguage: 'es-AR', blogPost: entradas.map((e) => ({ '@type': 'BlogPosting', headline: e.h1, url: SITIO + e.ruta, datePublished: e.fecha })) }, organizacion(), migasLd([['Maná', '/'], ['Blog', '/blog/']])],

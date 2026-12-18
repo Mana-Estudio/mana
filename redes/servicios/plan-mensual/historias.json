@@ -1,0 +1,46 @@
+[
+  {
+    "tipo": "Historia: Qué incluye",
+    "archivo": "historias/01-que-incluye.jpg"
+  },
+  {
+    "tipo": "Historia: Página web",
+    "archivo": "historias/02-pagina-web.jpg"
+  },
+  {
+    "tipo": "Historia: Perfil de Google",
+    "archivo": "historias/03-perfil-de-google.jpg"
+  },
+  {
+    "tipo": "Historia: Aparecer en Google",
+    "archivo": "historias/04-aparecer-en-google.jpg"
+  },
+  {
+    "tipo": "Historia: Reseñas",
+    "archivo": "historias/05-resenas.jpg"
+  },
+  {
+    "tipo": "Historia: Redes",
+    "archivo": "historias/06-redes.jpg"
+  },
+  {
+    "tipo": "Historia: Agente 24/7",
+    "archivo": "historias/07-agente-24-7.jpg"
+  },
+  {
+    "tipo": "Historia: Recordatorio de turnos",
+    "archivo": "historias/08-recordatorio-de-turnos.jpg"
+  },
+  {
+    "tipo": "Historia: Cómo funciona",
+    "archivo": "historias/09-como-funciona.jpg"
+  },
+  {
+    "tipo": "Historia: Cómo empezar",
+    "archivo": "historias/10-como-empezar.jpg"
+  },
+  {
+    "tipo": "Destacada: portada",
+    "archivo": "historias/portada.jpg"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Gancho",
+    "archivo": "historias/01-gancho.jpg"
+  },
+  {
+    "tipo": "Se olvidó",
+    "archivo": "historias/02-se-olvido.jpg"
+  },
+  {
+    "tipo": "Pregunta",
+    "archivo": "historias/03-pregunta.jpg"
+  },
+  {
+    "tipo": "El recordatorio",
+    "archivo": "historias/04-el-recordatorio.jpg"
+  },
+  {
+    "tipo": "Cierre",
+    "archivo": "historias/05-cierre.jpg"
+  }
+]

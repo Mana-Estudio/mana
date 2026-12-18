@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Web incluida",
+    "archivo": "posteos/01-web-incluida.jpg"
+  },
+  {
+    "tipo": "No es gratis",
+    "archivo": "posteos/02-no-es-gratis.jpg"
+  },
+  {
+    "tipo": "Primero el celular",
+    "archivo": "posteos/03-primero-el-celular.jpg"
+  },
+  {
+    "tipo": "Qué trae",
+    "archivo": "posteos/04-que-trae.jpg"
+  },
+  {
+    "tipo": "Cambios",
+    "archivo": "posteos/05-cambios.jpg"
+  }
+]

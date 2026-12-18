@@ -1,0 +1,22 @@
+[
+  {
+    "tipo": "Gancho",
+    "archivo": "historias/01-gancho.jpg"
+  },
+  {
+    "tipo": "Qué ves",
+    "archivo": "historias/02-que-ves.jpg"
+  },
+  {
+    "tipo": "Pregunta",
+    "archivo": "historias/03-pregunta.jpg"
+  },
+  {
+    "tipo": "La primera semana",
+    "archivo": "historias/04-la-primera-semana.jpg"
+  },
+  {
+    "tipo": "Cierre",
+    "archivo": "historias/05-cierre.jpg"
+  }
+]
