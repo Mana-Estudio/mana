@@ -37,8 +37,8 @@
     var ruta = location.pathname.replace(/^\/en(?=\/|$)/, '');
     var tema = h1 ? h1.textContent.replace(/\s+/g, ' ').trim().replace(/[.:]+$/, '') : '';
     if (/^\/proyectos\/[^/]+/.test(ruta) && tema) return L('Hola Maná, vi el proyecto ' + tema + ' y quiero una web así.', 'Hi Maná, I saw the ' + tema + ' project and I’d like a website like that.');
-    if (/^\/blog\/[^/]+/.test(ruta) && tema) return 'Hola Maná, leí “' + tema + '” y quiero cotizar una web.';
-    return L('Hola Maná, quiero cotizar una web.', 'Hi Maná, I’d like a quote for a website.');
+    if (/^\/blog\/[^/]+/.test(ruta) && tema) return 'Hola Maná, leí “' + tema + '” y quiero contarles de mi negocio.';
+    return L('Hola Maná, quiero contarles de mi negocio.', 'Hi Maná, I’d like to tell you about my business.');
   }
 
   var ICO = {
@@ -52,7 +52,7 @@
   var raiz = document.querySelector('[data-mana-root]') || document.body;
 
   /* ---------- botón flotante ---------- */
-  // Un toque abre las tres vías (WhatsApp, Instagram y la cotización). Sin JS quedan los links del contacto y del pie.
+  // Un toque abre las tres vías (WhatsApp, Instagram y el formulario). Sin JS quedan los links del contacto y del pie.
   function flotante() {
     var box = document.createElement('div');
     box.className = 'fl';
@@ -61,9 +61,9 @@
       + '<p class="fl-s">' + L('Te respondemos en menos de 24 horas hábiles.', 'We reply within one business day.') + '</p>'
       + '<a class="fl-op fl-op--wa" data-via="whatsapp" target="_blank" rel="noopener" href="' + C.wa() + '"><span class="fl-i">' + ICO.wa + '</span><span><b>WhatsApp</b><small>' + L('Escribinos ahora', 'Message us now') + '</small></span></a>'
       + '<a class="fl-op fl-op--ig" data-via="instagram" target="_blank" rel="noopener" href="' + C.dm + '"><span class="fl-i">' + ICO.ig + '</span><span><b>Instagram</b><small>@' + INSTAGRAM + '</small></span></a>'
-      + '<button type="button" class="fl-op" data-hablemos="' + (document.body.getAttribute('data-tipo') || '') + '"><span class="fl-i">' + ICO.form + '</span><span><b>' + L('Pedir cotización', 'Get a quote') + '</b><small>' + L('5 pasos, 2 minutos', '5 steps, 2 minutes') + '</small></span></button>'
+      + '<button type="button" class="fl-op" data-hablemos="' + (document.body.getAttribute('data-tipo') || '') + '"><span class="fl-i">' + ICO.form + '</span><span><b>' + L('Contanos de tu negocio', 'Tell us about your project') + '</b><small>' + L('5 pasos, 2 minutos', '5 steps, 2 minutes') + '</small></span></button>'
       + '</div>'
-      + '<button type="button" class="fl-btn" aria-expanded="false" aria-controls="fl-menu" aria-label="' + L('Hablá con nosotros', 'Talk to us') + '"><span class="fl-btn-i fl-btn-i--a">' + ICO.wa + '</span><span class="fl-btn-i fl-btn-i--x">' + ICO.x + '</span><span class="fl-btn-t">' + L('Cotizá tu web', 'Get a quote') + '</span></button>';
+      + '<button type="button" class="fl-btn" aria-expanded="false" aria-controls="fl-menu" aria-label="' + L('Hablá con nosotros', 'Talk to us') + '"><span class="fl-btn-i fl-btn-i--a">' + ICO.wa + '</span><span class="fl-btn-i fl-btn-i--x">' + ICO.x + '</span><span class="fl-btn-t">' + L('Escribinos', 'Message us') + '</span></button>';
     raiz.appendChild(box);
     var btn = box.querySelector('.fl-btn');
     var menu = box.querySelector('.fl-menu');

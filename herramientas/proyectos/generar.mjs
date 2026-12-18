@@ -16,8 +16,8 @@
 import { readFile, writeFile, mkdir, readdir, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { asset, nav, instagramCabecera, pieEnlaces, compartir, ld, migasLd, organizacion, ORG } from '../sitio/marco.mjs';
-import { SITIO, wa } from '../sitio/datos.mjs';
+import { asset, nav, instagramCabecera, pieEnlaces, compartir, ld, migasLd, organizacion, ORG, FIRMA } from '../sitio/marco.mjs';
+import { SITIO, SALUDO, wa } from '../sitio/datos.mjs';
 import { leerNotas } from '../sitio/notas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -82,6 +82,27 @@ let ESTADOS = ESTADOS_ES;
 const estadoDe = (p) => (ESTADOS[p.estado] ? p.estado : 'cliente');
 const meta = (p) => [tx(p, 'tipo'), tx(p, 'rubro')].filter(Boolean).join(' · ');
 const fichaUrl = (p) => sitio(`/proyectos/${p.slug}/`);
+// El título y la descripción de la ficha para los buscadores: hasta 60 y entre 110 y 155 caracteres. El resumen se usa tal
+// cual si entra; si es corto se completa, y si es largo se corta en el final de una frase o de una palabra.
+function tituloFicha(p) {
+  const opciones = [`${p.nombre}: ${meta(p)} | Maná`, `${p.nombre}: ${tx(p, 'tipo')} | Maná`, `${p.nombre} | Maná`];
+  return opciones.find((t) => t.length <= 60) || opciones[2];
+}
+function paraBuscador(p) {
+  let t = tx(p, 'resumen') || `${p.nombre}: ${meta(p)}.`;
+  if (!/[.!?]$/.test(t)) t += '.';
+  if (t.length < 110) {
+    const antes = p.antes ? L('Mirá cómo estaba, qué le faltaba y qué resolvimos.', 'See how it was, what it was missing and what we solved.') : L('Mirá la web, las funciones que lleva y cómo la resolvimos.', 'See the website, its features and how we solved it.');
+    const quien = `${[p.nombre, tx(p, 'lugar')].filter(Boolean).join(', ')}.`;
+    const base = t.includes(p.nombre) ? t : `${quien} ${t}`;
+    t = [`${base} ${antes}`, `${t} ${antes}`].find((x) => x.length <= 155) || t;
+  }
+  if (t.length > 155) {
+    const frase = t.slice(0, 155).match(/^[\s\S]{80,}[.!?](?=\s)/);
+    t = frase ? frase[0] : `${t.slice(0, 154).replace(/[\s,;:.]+\S*$/, '')}…`;
+  }
+  return t;
+}
 const movilSrc = (m) => (typeof m === 'string' ? m : m && m.src);
 // Una pantalla (de computadora o de celular): la captura, o el video de la web si hay (proyectos.js lo carga al verse).
 const pantalla = (img, video, poster) => (video
@@ -169,7 +190,7 @@ ${pieEnlaces({ en: EN })}
 <span class="mask"><span data-g="fl" class="acc-a">a<span class="acc" data-g="facc"></span></span></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: clamp(20px, 2.4vw, 36px); padding: 28px 0 24px; border-top: 1px solid #E3E7EC; font-size: 14px; color: #5A6472">
-<span>© 2026 Maná — ${L('Estudio de desarrollo web', 'Web development studio')}</span>
+<span>© 2026 ${FIRMA[L('es', 'en')]}</span>
 <span>Santiago &amp; Damián</span>
 <a href="#top" class="ulink" style="display: inline-flex; align-items: center; gap: 8px; color: #0D1117">${L('Volver arriba', 'Back to top')}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -203,8 +224,8 @@ const cierre = (titulo, mensaje) => `
 <section class="wrap pj-cta" aria-label="${L('Contacto', 'Contact')}">
 <div class="pj-cta-box" data-m="reveal">
 <p class="d pj-cta-t">${esc(titulo)}</p>
-<div class="sv-acts"><a href="${sitio('/#contacto')}" class="btn sv-btn" data-m="magnet" data-hablemos="cero">${L('Pedir cotización', 'Get a quote')}<span class="bi">${FLECHA}</span></a><a href="${esc(wa(mensaje || L('Hola Maná, quiero cotizar una web.', 'Hi Maná, I’d like a quote for a website.')))}" class="ulink sv-wa" target="_blank" rel="noopener">${L('Escribinos por WhatsApp', 'Message us on WhatsApp')}</a></div>
-</div>
+<div class="sv-acts"><a href="${sitio('/#contacto')}" class="btn sv-btn" data-m="magnet" data-hablemos="cero">${L('Pedir cotización', 'Get a quote')}<span class="bi">${FLECHA}</span></a><a href="${esc(wa(mensaje || SALUDO[L('es', 'en')]))}" class="ulink sv-wa" target="_blank" rel="noopener">${L('Escribinos por WhatsApp', 'Message us on WhatsApp')}</a></div>
+${EN ? '' : '<p class="pj-cta-n">¿Además necesitás Google, reseñas, redes y alguien que conteste? <a href="/plan-mensual/">Mirá el plan mensual</a>, con la web incluida.</p>\n'}</div>
 </section>
 `;
 
@@ -249,8 +270,8 @@ async function paginaIndice() {
   const items = [];
   for (const [i, p] of todos.entries()) items.push(await tarjeta(p, i, !!p.destacado));
 
-  const descripcion = L('Las webs que hicimos en Maná, cada una con su ficha: cómo estaba, qué le faltaba y qué resolvimos.', 'The websites we built at Maná, each with its own page: how it was, what it was missing and what we solved.');
-  return `${cabeza({ titulo: L('Proyectos de diseño web, con su antes y después | Maná', 'Web design projects, before and after | Maná'), descripcion, imagen: '', ruta: '/proyectos/', schema: [
+  const descripcion = L(`${total} webs de arquitectura, construcción, industria, salud y más rubros, cada una con su ficha: cómo estaba, qué le faltaba y qué resolvimos.`, `${total} websites for architecture, construction, manufacturing, healthcare and more, each with its own page: how it was and what we solved.`);
+  return `${cabeza({ titulo: L('Proyectos de diseño web, antes y después | Maná', 'Web design projects, before and after | Maná'), descripcion, imagen: '', ruta: '/proyectos/', schema: [
     { '@type': 'CollectionPage', name: L('Proyectos de Maná', 'Maná projects'), url: SITIO + sitio('/proyectos/'), inLanguage: L('es-AR', 'en'), publisher: ORG, mainEntity: { '@type': 'ItemList', numberOfItems: total, itemListElement: todos.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nombre, url: SITIO + fichaUrl(p) })) } },
     organizacion({ en: EN }), migasLd([['Maná', sitio('/')], [L('Proyectos', 'Projects'), sitio('/proyectos/')]]),
   ] })}
@@ -355,8 +376,8 @@ async function paginaFicha(p, i) {
 </figure>`
     : '';
 
-  const descripcion = tx(p, 'resumen') || `${p.nombre}: ${meta(p)}. ${L('Un proyecto de Maná.', 'A Maná project.')}`;
-  return `${cabeza({ titulo: `${p.nombre}: ${meta(p)} | Maná`, descripcion, imagen: c.home || '', ruta: `/proyectos/${p.slug}/`, schema: [
+  const descripcion = paraBuscador(p);
+  return `${cabeza({ titulo: tituloFicha(p), descripcion, imagen: c.home || '', ruta: `/proyectos/${p.slug}/`, schema: [
     { '@type': 'CreativeWork', name: p.nombre, description: descripcion, url: SITIO + fichaUrl(p), inLanguage: L('es-AR', 'en'), creator: ORG, ...(c.home ? { image: SITIO + c.home } : {}), ...(tx(p, 'rubro') ? { about: tx(p, 'rubro') } : {}) },
     organizacion({ en: EN }), migasLd([['Maná', sitio('/')], [L('Proyectos', 'Projects'), sitio('/proyectos/')], [p.nombre, fichaUrl(p)]]),
   ] })}

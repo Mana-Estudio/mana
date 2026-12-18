@@ -24,6 +24,18 @@ function setMeta(name, content) {
   m.setAttribute('content', content);
 }
 
+// One file serves every rubro (vercel.json), so its address for search engines is set here: /rubros/<clave>, without the
+// personalization of a client's link, and its twin in the other language.
+function setAddress(clave) {
+  const base = `${location.origin}`;
+  const es = `${base}/rubros/${clave}`;
+  const en = `${base}/en/rubros/${clave}`;
+  const add = (tag, attrs) => { const n = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); document.head.appendChild(n); };
+  add('link', { rel: 'canonical', href: I18N.en ? en : es });
+  [['es', es], ['en', en], ['x-default', es]].forEach(([hreflang, href]) => add('link', { rel: 'alternate', hreflang, href }));
+  add('meta', { property: 'og:url', content: I18N.en ? en : es });
+}
+
 function animateHero() {
   page.classList.remove('is-loading');
   const gsap = window.gsap;
@@ -57,9 +69,10 @@ function renderHero(rubro) {
     lead.textContent = I18N.en
       ? `${n === 1 ? 'A design made' : `${n} designs made`} for ${nombre}: what your clients look for before reaching out, one tap away. Tap any of them and browse it as if it were already your website.`
       : `${n === 1 ? 'Un diseño pensado' : `${n} diseños pensados`} para ${nombre}: lo que tus clientes buscan antes de escribirte, a un toque. Tocá cualquiera y recorrelo como si ya fuera tu web.`;
-    document.title = L(`Webs para ${nombre} — Maná`, `Websites for ${nombre} — Maná`);
+    document.title = L(`Páginas web para ${nombre} | Maná`, `Website design for ${nombre} | Maná`);
+    setAddress(rubro.clave);
   }
-  setMeta('description', lead.textContent);
+  setMeta('description', who.para ? lead.textContent : L(`Diseño de páginas web para ${nombre}: ejemplos para recorrer, lo que tus clientes buscan antes de escribirte y el pedido directo a tu WhatsApp.`, `Website design for ${nombre}: examples you can browse, what your clients look for and inquiries straight to your inbox.`));
 }
 
 function cardHtml(rubro, t, i) {

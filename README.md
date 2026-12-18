@@ -1,6 +1,7 @@
 # Maná
 
-Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), sin build.
+El sitio de Maná. Vende dos cosas: el **plan mensual** (web incluida, Google, reseñas, redes y un agente; solo para Argentina)
+y la **web sola**, para cualquier país. Sitio estático (HTML + CSS + JS), sin build.
 
 - `index.html` — la home
 - `rubros/index.html` — todos los rubros con diseños (`/rubros/`)
@@ -13,7 +14,8 @@ Landing del estudio de desarrollo web Maná. Sitio estático (HTML + CSS + JS), 
 - `assets/js/hero.js` — el hero y los proyectos destacados de "Qué hacemos" (abajo)
 - `assets/img/proyectos/` — imágenes reales de los proyectos: sueltas, las elegidas a mano (la figura y el logo de
   Polackio, las capturas de Ribbly); en `<slug>/`, las capturas de cada ficha
-- `servicios/`, `blog/`, `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` — generados por `herramientas/sitio/` (abajo)
+- `plan-mensual/`, `marketing-odontologico/`, `servicios/`, `en/services/`, `blog/`, `404.html`, `sitemap.xml`, `robots.txt`,
+  `llms.txt` — generados por `herramientas/sitio/` (abajo)
 - `assets/js/contacto.js` — WhatsApp, Instagram y email de Maná, el botón flotante y el menú del celular (abajo)
 - `assets/js/hablemos.js` — el formulario de contacto "Hablemos" (abajo)
 - `assets/js/micro.js` — microinteracciones (abajo)
@@ -34,15 +36,17 @@ después de tocar una página en español, un texto, un CSS o un JS (los assets 
 
 | Archivo | Qué tiene |
 | --- | --- |
-| `datos.mjs` | Dirección del sitio, WhatsApp, email, Instagram, los servicios (los cinco de la web y los cinco de alrededor), las etapas del recorrido, las preguntas de la home y los posteos que se muestran |
-| `servicios.mjs` | El contenido de cada página de `/servicios/<slug>/` |
+| `datos.mjs` | Dirección del sitio, WhatsApp, email, Instagram, los planes (`PLANES`, `PLAN`), los servicios (los cinco de la web y los ocho de alrededor), las direcciones en inglés (`RUTAS_EN`), las etapas del recorrido, las preguntas de la home en los dos idiomas y los posteos que se muestran |
+| `servicios.mjs`, `servicios.en.mjs` | El contenido de cada página de `/servicios/<slug>/` y de `/en/services/<slug>/`, con las mismas claves |
+| `paginas.mjs` | Las páginas de venta que no son un servicio: `/plan-mensual/` y `/marketing-odontologico/`, en los dos idiomas |
+| `home.mjs` | La portada de la home, la sección del plan (en inglés, las tres formas de trabajar), las tarjetas de los planes y sus condiciones (`.pn-`), y la lista de webs por rubro |
 | `alrededor.mjs` | Los servicios que rodean a la web: sus ilustraciones (HTML y CSS, clases `.ms-`), el recorrido del cliente (`.jr`), las tarjetas (`.sx-`) y el bloque de la home (`<!-- marco:alrededor -->`) |
 | `blog/<slug>.html` | Una nota: arriba, un comentario con sus datos en JSON; abajo, el HTML |
 | `notas.mjs` | Lee las notas y revisa las de caso (abajo): si una no pasa, no se genera nada |
 | `busquedas.mjs <rubro>` | Qué completa Google para la web de un rubro, para elegir la búsqueda de una nota |
 | `marco.mjs` | Lo que se repite en todas las páginas: menú, pie, tarjeta para compartir y datos de schema.org |
 | `generar.mjs` | Arma `/servicios/`, `/blog/`, `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` y el RSS, y pone al día las páginas a mano |
-| `imagenes.mjs` | La imagen para compartir, el logo, los íconos y los posteos de la home (`assets/img/marca/`) |
+| `imagenes.mjs` | Las imágenes para compartir (`compartir.jpg` y `compartir-en.jpg`), el logo, los íconos y los posteos de la home (`assets/img/marca/`) |
 
 - **Una nota nueva:** copiar `blog/cuanto-cuesta-una-pagina-web-en-argentina.html` con otro nombre (es la dirección),
   cambiar los datos y el texto y regenerar. El índice sale de los `<h2 id="…">`. Con `"borrador": true` no se publica. Si
@@ -53,19 +57,27 @@ después de tocar una página en español, un texto, un CSS o un JS (los assets 
   `.claude/skills/proyectos/references/nota.md`.
 - **En las páginas a mano** (`index.html`, `rubros/`, `legal/`), lo que está entre `<!-- marco:x -->` y `<!-- /marco:x -->`
   lo escribe el generador. Lo que está entre `<!-- solo-es -->` no pasa a inglés.
-- **La web primero, y lo que la rodea:** los servicios con `grupo: 'alrededor'` (perfil de Google, redes, contenido,
-  videos, bots de WhatsApp) tienen su página, su ilustración (`mockup`) y su paso en el recorrido (`etapa`). La tienda
+- **El plan mensual:** la fuente es el Plan de venta del admin (`mana-admin`, `src/plan-venta.js`); si cambia allá, cambia
+  `PLANES` acá. En el sitio **no van** precios, cantidades de posteos y reels ni el plan sin redes. Cada vez que se nombra el
+  agente por WhatsApp se aclara que depende de que Meta apruebe el número (`AGENTE_DONDE`). La web va «incluida», nunca
+  «gratis», y no se prometen clientes ni el primer lugar en Google.
+- **Una búsqueda por página:** cada página apunta a una sola, en el título, la descripción y el H1. Al generar se avisa si un
+  título pasa los 60 caracteres, si una descripción queda fuera de 110–155 o si alguna se repite.
+- **Direcciones en inglés:** `slugEn` de cada servicio y `RUTAS_EN`. De ahí salen el botón ES/EN, los hreflang, el sitemap y la
+  lista de `middleware.js` (entre `// rutas:inicio` y `// rutas:fin`, la escribe el generador).
+- **La web primero, y lo que la rodea:** los servicios con `grupo: 'alrededor'` (perfil de Google, SEO local, anuncios,
+  redes, contenido, videos, reseñas y agente de IA) tienen su página, su ilustración (`mockup`) y su paso en el recorrido (`etapa`). La tienda
   online es de la web pero también lleva ilustración y etapa («Te compran»). Para sumar uno: una entrada en `SERVICIOS`,
-  su página en `PAGINAS` y, si es un dibujo nuevo, su caso en `maqueta()` de `alrededor.mjs`. En el formulario
+  su página en `PAGINAS` y en `PAGINAS_EN` y, si es un dibujo nuevo, su caso en `maqueta()` de `alrededor.mjs`. En el formulario
   (`hablemos.js`) `hablemos` es la clave del servicio: abre con «Otra cosa» y ese servicio marcado. Radar todavía no
   guarda esas claves: viajan al principio del mensaje («Servicios: …»).
-- Servicios y blog están solo en español: ahí el botón EN lleva a `/en/`.
+- El blog y las páginas legales están solo en español: ahí el botón EN lleva a `/en/`.
 - La dirección oficial es `https://www.manaestudio.ar` (`SITIO` en `datos.mjs`): de ahí salen canonical, hreflang y sitemap.
 
 ## Contacto
 
 `contacto.js` va en todas las páginas, antes de `hablemos.js` y de `micro.js`. Arma el botón flotante (WhatsApp, mensaje
-directo de Instagram y cotización) y el menú del celular. El mensaje de WhatsApp dice qué estaba mirando la persona
+directo de Instagram y el formulario) y el menú del celular. El mensaje de WhatsApp dice qué estaba mirando la persona
 (`data-wa` en el `<body>` lo cambia). El número, el email y el Instagram están en `contacto.js`, en `datos.mjs` y escritos
 en `index.html`, `legal/` y `hablemos.js`: si cambia uno, buscarlo en todo el repo.
 
@@ -75,9 +87,9 @@ en `index.html`, `legal/` y `hablemos.js`: si cambia uno, buscarlo en todo el re
   (Ribbly, Florencia Passini, Bramanti) en tono azul; en pantallas verticales usa las capturas de celular. Solo se
   mueve mientras se ve, y se queda quieta con "reducir movimiento" o con el formulario abierto. Mientras el hero está
   debajo, el encabezado es transparente con letras blancas (`on-dark` en `hero.js`); después vuelve a ser el de siempre.
-  Los tres datos de abajo (respuesta, archivo, quiénes) se cambian a mano en `index.html`, salvo el número de
-  proyectos del archivo, que lo pone `generar.mjs`.
-- **Qué hacemos**: los proyectos destacados, uno por vez y enteros: la primera pantalla en una ventana de compu y el
+  El título, el texto y los tres datos de abajo se cambian en `portadaHome()` de `herramientas/sitio/home.mjs`, en los dos
+  idiomas; el número de proyectos lo pone `generar.mjs`.
+- **Proyectos**: los destacados, uno por vez y enteros: la primera pantalla en una ventana de compu y el
   celular adelante, cada captura con su proporción (sin recortes). A la izquierda, la lista con el nombre y el rubro;
   el abierto muestra su resumen y una línea que marca cuánto falta para pasar al siguiente. Se elige con un clic, con
   las flechas o dejando el mouse sobre un nombre, y espera mientras el mouse o el foco están adentro. Son los proyectos
@@ -136,7 +148,11 @@ su ficha de `/proyectos/`. La skill `/proyectos` suma un rubro cuando entra la p
 ## Inglés
 
 El sitio está en español (`/`) y en inglés (`/en/`): `/en/`, `/en/rubros/`, `/en/rubros/<rubro>`, `/en/proyectos/` y cada
-ficha. Las páginas legales, los servicios y el blog están solo en español.
+ficha, `/en/services/` y cada servicio, `/en/monthly-plan/` y `/en/dental-website-design/`. Las páginas legales y el blog
+están solo en español.
+
+- **No dicen lo mismo.** En español se vende el plan; en inglés, el estudio de diseño web de Argentina que trabaja a distancia,
+  porque el plan es solo para negocios de Argentina.
 
 - **Las páginas en español son la fuente.** `en/` se genera: después de tocar `index.html`, `rubros/index.html` o
   `rubros/rubro.html`, correr `node scripts/traducir.mjs`. Traduce con `i18n/en.json` (texto en español → inglés) y avisa
@@ -159,7 +175,8 @@ ficha. Las páginas legales, los servicios y el blog están solo en español.
 
 `/rubros/` y cada `/rubros/<rubro>` se arman con las plantillas que están cargadas y
 activas ("Usarla en las demos") en [Radar Panel](https://github.com/Damsh-bit/radar-panel). No hay nada que tocar acá:
-una plantilla nueva aparece al minuto, en su rubro, y un rubro aparece apenas tiene una. Radar las publica en
+una plantilla nueva aparece al minuto, en su rubro, y un rubro aparece apenas tiene una. `rubro.html` es un solo archivo para
+todos: el título, la descripción, el canonical y los hreflang de cada rubro los pone `rubro.js`. Radar las publica en
 `GET https://radar-panel-sandy.vercel.app/api/plantillas` (ver "Vitrina en Maná" en su README).
 
 - `/rubros/` lista los rubros. En computadora, al pasar el mouse sale un abanico con tres de sus diseños
@@ -204,6 +221,8 @@ WhatsApp o teléfono, email y un mensaje). Después, un resumen para revisar y e
   reciba desde `www.manaestudio.ar`, ese dominio va en su variable `MANA_ORIGENES`.
 - Toma el contexto de la página: en `/rubros/<rubro>` el rubro ya viene elegido, el diseño que se estaba mirando (`ver`) y
   el link para un cliente (`para` y `pais`) completan la empresa y el país, y viajan con la consulta.
+- **El plan mensual** (`plan`) es una opción solo de acá: Radar no conoce esa clave, así que viaja como `nose`, con «Plan
+  mensual» al principio del mensaje y el presupuesto en «Prefiero charlarlo». No pide presupuesto, porque el plan tiene su precio.
 - `data-hablemos="<proyecto>"` en un link abre el formulario con ese tipo de proyecto elegido (los de Servicios lo usan), y
   `/#hablemos` lo abre al cargar.
 - Si en el aviso de cookies se aceptaron las "preferencias", lo respondido se guarda en el navegador hasta enviarlo:

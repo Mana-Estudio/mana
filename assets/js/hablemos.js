@@ -3,6 +3,8 @@
 // Radar Panel as a "Referido de Maná" (POST /api/referidos, see its README), with the page and design it came from.
 // Opens from every link to #contacto, from [data-hablemos] (its value preselects the project type, or a service from
 // /servicios/: then the project is "Otra cosa" with that service ticked) and from /#hablemos.
+// The monthly plan (`plan`) is ours alone: Radar doesn't know that key, so it's sent as "nose" with "Plan mensual" as the
+// first line of the message, and it doesn't ask for a budget (the plan has its own price).
 // If the visitor said yes to "preferencias" in the cookie notice (legal.js), answers stay in this browser until they're
 // sent, so closing it loses nothing. Sending needs the privacy box ticked: the policy version travels with the lead.
 (function () {
@@ -29,6 +31,7 @@
 
   const svg = (d, size) => `<svg width="${size || 22}" height="${size || 22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ICON = {
+    plan: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.8 15.2l2.1 2.1 4.3-4.4"/>'),
     cero: svg('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M12 11.5v5M9.5 14h5"/>'),
     rediseno: svg('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/>'),
     landing: svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 10.5h4.5M8.5 15h7v2.5h-7z"/>'),
@@ -55,24 +58,31 @@
   };
 
   // The keys are the ones Radar stores (lib/referidos.js there): a new option has to be added on both sides.
+  const PLAN = { v: 'plan', ancho: true, t: L('El plan mensual', 'The monthly plan'), d: L('Web, Google, reseñas, redes y un agente que contesta, en una cuota por mes y con la web incluida.', 'For businesses in Argentina: website, Google, reviews, social media and an agent, in one monthly fee.') };
   const PROYECTOS = [
+    ...(EN ? [] : [PLAN]),
     { v: 'cero', t: L('Una web desde cero', 'A website from scratch'), d: L('Diseño y desarrollo a medida, de punta a punta.', 'Custom design and development, end to end.') },
     { v: 'rediseno', t: L('Mejorar la que tengo', 'Improve the one I have'), d: L('Más rápida, más clara y que te traiga más consultas.', 'Faster, clearer and bringing you more inquiries.') },
     { v: 'landing', t: L('Una landing page', 'A landing page'), d: L('Una página enfocada en vender una sola cosa.', 'One page focused on selling one thing.') },
     { v: 'tienda', t: L('Una tienda online', 'An online store'), d: L('Catálogo, carrito y pagos para vender por internet.', 'Catalog, cart and payments to sell online.') },
     { v: 'plataforma', t: L('Una plataforma a medida', 'A custom platform'), d: L('Portal de clientes, reservas o un panel interno.', 'Client portal, bookings or an internal dashboard.') },
-    { v: 'nose', t: L('Otra cosa', 'Something else'), d: L('Redes, videos, WhatsApp, Google, o todavía no sabés.', 'Social media, videos, WhatsApp, Google, or not sure yet.') },
+    { v: 'nose', t: L('Otra cosa', 'Something else'), d: L('Google, redes, anuncios, un agente, o todavía no sabés.', 'Google, social media, ads, an AI agent, or not sure yet.') },
+    ...(EN ? [PLAN] : []),
   ];
+  const esPlan = () => S.proyecto === 'plan';
   // The services around the website (servicios/servicios.json). Radar doesn't store them yet: they travel in "servicios"
   // and, so nobody misses them, as the first line of the message (always in Spanish, it's for us).
   const SERVICIOS = [
     ['redes', L('Gestión de redes', 'Social media management'), 'Gestión de redes'],
     ['contenido', L('Contenido para redes', 'Social media content'), 'Contenido para redes'],
     ['videos', L('Videos', 'Videos'), 'Videos'],
-    ['whatsapp_bot', L('Bot de WhatsApp', 'WhatsApp bot'), 'Bot de WhatsApp'],
+    ['whatsapp_bot', L('Agente de IA', 'AI agent'), 'Agente de IA'],
     ['google_perfil', L('Perfil de Google', 'Google Business Profile'), 'Perfil de Google'],
+    ['resenas', L('Reseñas de Google', 'Google reviews'), 'Reseñas de Google'],
+    ['seo', L('SEO local', 'Local SEO'), 'SEO local'],
+    ['anuncios', L('Anuncios en Google y Meta', 'Google and Meta ads'), 'Anuncios en Google y Meta'],
   ];
-  const soloServicios = () => S.proyecto === 'nose';
+  const soloServicios = () => S.proyecto === 'nose' || esPlan();
   const OBJETIVOS = [
     { v: 'consultas', t: L('Más consultas', 'More inquiries'), d: L('Que te escriban más clientes.', 'More clients reaching out.') },
     { v: 'vender', t: L('Vender online', 'Sell online'), d: L('Cobrar desde la web.', 'Take payments on the website.') },
@@ -220,7 +230,7 @@
     }
     if (i === 2 && !S.objetivo) return { field: 'objetivo', msg: L('Elegí lo más importante para vos.', 'Pick what matters most to you.') };
     if (i === 3) {
-      if (!S.presupuesto) return { field: 'presupuesto', msg: L('Mové la barra o elegí “Prefiero charlarlo”.', 'Move the slider or pick “I’d rather talk it over”.') };
+      if (!S.presupuesto && !esPlan()) return { field: 'presupuesto', msg: L('Mové la barra o elegí “Prefiero charlarlo”.', 'Move the slider or pick “I’d rather talk it over”.') };
       if (!S.plazo) return { field: 'plazo', msg: L('¿Para cuándo lo necesitás?', 'When do you need it?') };
     }
     if (i === 4) {
@@ -241,7 +251,7 @@
       <p class="hb-sub" data-a>${sub}</p>
     </div>`;
   const err = (field) => `<span class="hb-err" data-err="${field}" role="alert"></span>`;
-  const tile = (field, x, i, ico, small) => `<button type="button" class="hb-tile${small ? ' is-small' : ''}" role="radio" aria-checked="${S[field] === x.v}" data-pick="${field}" data-value="${x.v}" data-a>
+  const tile = (field, x, i, ico, small) => `<button type="button" class="hb-tile${small ? ' is-small' : ''}${x.ancho ? ' is-wide' : ''}" role="radio" aria-checked="${S[field] === x.v}" data-pick="${field}" data-value="${x.v}" data-a>
       <span class="hb-tile-ico">${ico}</span><span class="hb-tile-t">${x.t}</span><span class="hb-tile-d">${x.d}</span>
       <kbd class="hb-key mono">${i + 1}</kbd><span class="hb-check">${ICON.check}</span></button>`;
   const chip = (field, [v, t], multi) => {
@@ -288,7 +298,7 @@
     const webInput = `<label class="hb-field" data-req="web">
         <input class="hb-input" data-field="web" value="${esc(S.web)}" placeholder=" " inputmode="url" autocomplete="url" maxlength="300">
         <span class="hb-label">${redesign ? L('La dirección de tu web actual', 'Your current website’s address') : L('Dirección de tu web', 'Your website’s address')}</span>${err('web')}</label>`;
-    return `${head(1, L('Contanos de tu negocio', 'Tell us about your business'), L('Así llegamos a la primera charla con ideas, no con preguntas.', 'So we come to the first call with ideas, not questions.'))}
+    return `${head(1, L('Contanos de tu negocio', 'Tell us about your business'), esPlan() ? L('Con el nombre, el rubro y la zona preparamos la muestra de tu web.', 'With the name, the industry and the area we prepare your website’s preview.') : L('Así llegamos a la primera charla con ideas, no con preguntas.', 'So we come to the first call with ideas, not questions.'))}
       <div class="hb-grid two">
         ${field('empresa', L('Nombre de tu empresa o marca', 'Your company or brand name'), 'autocomplete="organization" maxlength="120"', `<span class="hb-hint">${L('Si todavía no tiene nombre, dejalo vacío.', 'If it doesn’t have a name yet, leave it blank.')}</span>`)}
         <div class="hb-field hb-rubro" data-req="rubro" data-a>${rubroBox()}${err('rubro')}</div>
@@ -311,7 +321,7 @@
   function viewObjetivos() {
     const solo = soloServicios();
     const servicios = `<div class="hb-block" data-a>
-        <p class="hb-q">${solo ? L('Los servicios que te interesan', 'The services you’re interested in') : L('¿Sumamos algo más?', 'Anything else on top?')} <span class="hb-opt">${L('opcional', 'optional')}</span></p>
+        <p class="hb-q">${esPlan() ? L('Lo que más te hace falta hoy', 'What you need most right now') : solo ? L('Los servicios que te interesan', 'The services you’re interested in') : L('¿Sumamos algo más?', 'Anything else on top?')} <span class="hb-opt">${L('opcional', 'optional')}</span></p>
         <div class="hb-chips">${SERVICIOS.map((x) => chip('servicios', x, true)).join('')}</div>
       </div>`;
     return `${solo
@@ -332,8 +342,11 @@
   function viewAlcance() {
     const i = budgetIndex();
     const at = i < 0 ? 2 : i;
-    return `${head(3, L('Presupuesto y tiempos', 'Budget and timing'), L('Un rango orientativo alcanza: nos ayuda a proponerte algo que tenga sentido.', 'A rough range is enough: it helps us suggest something that makes sense.'))}
-      <div class="hb-block hb-budget" data-req="presupuesto" data-a>
+    const titulo = esPlan()
+      ? head(3, L('Tiempos y material', 'Timing and material'), L('Para saber cuándo empezar y qué hay que preparar.', 'So we know when to start and what has to be prepared.'))
+      : head(3, L('Presupuesto y tiempos', 'Budget and timing'), L('Un rango orientativo alcanza: nos ayuda a proponerte algo que tenga sentido.', 'A rough range is enough: it helps us suggest something that makes sense.'));
+    return `${titulo}
+      ${esPlan() ? '' : `<div class="hb-block hb-budget" data-req="presupuesto" data-a>
         <div class="hb-q-row"><p class="hb-q">${L('Presupuesto orientativo', 'Rough budget')}</p>${chip('presupuesto', ['charlar', L('Prefiero charlarlo', 'I’d rather talk it over')])}</div>
         <div class="hb-range${i < 0 ? ' is-untouched' : ''}${S.presupuesto === 'charlar' ? ' is-off' : ''}" style="--f:${at / 4}">
           <div class="hb-range-track"><span class="hb-range-fill"></span>${PRESUPUESTOS.map((p, k) => `<i class="hb-range-stop${k <= at && i >= 0 ? ' on' : ''}" style="left:${k * 25}%"></i>`).join('')}</div>
@@ -344,7 +357,7 @@
         <div class="hb-range-scale mono" aria-hidden="true">${PRESUPUESTOS.map((p, k) => `<span style="--k:${k / 4}"${k === at && i >= 0 ? ' class="on"' : ''}>${p.s}</span>`).join('')}</div>
         <p class="hb-range-desc" data-budget-desc>${i < 0 ? L('Elegí un rango o dejalo para la charla.', 'Pick a range or leave it for the call.') : budgetDesc(i)}</p>
         ${err('presupuesto')}
-      </div>
+      </div>`}
       <div class="hb-block" data-req="plazo" data-a>
         <p class="hb-q">${L('¿Para cuándo?', 'When?')}</p>
         ${seg('plazo', PLAZOS)}${err('plazo')}
@@ -404,8 +417,8 @@
           : 'Leí la <a href="/legal/privacidad/" target="_blank" rel="noopener">Política de privacidad</a> y acepto que Maná use estos datos para responder mi consulta, incluido guardarlos en servidores de Brasil.'}</span>
         ${err('acepta')}
       </label>
-      <p class="hb-legal" data-a>${EN ? 'Data controller: Santiago and Damián (Maná, web development studio, Argentina). Anything marked optional can be left blank; we need the rest to reply to you. You can ask us to see, correct or delete your data at any time at info@manaestudio.ar. Access is free of charge at intervals of no less than six months (art. 14, para. 3, Argentine Law 25,326).'
-        : 'Responsable: Santiago y Damián (Maná, estudio de desarrollo web, Argentina). Lo marcado como opcional podés dejarlo vacío; el resto lo necesitamos para responderte. Podés pedirnos ver, corregir o borrar tus datos cuando quieras en info@manaestudio.ar. El acceso es gratuito a intervalos no inferiores a seis meses (art. 14, inc. 3, Ley 25.326).'}</p>
+      <p class="hb-legal" data-a>${EN ? 'Data controller: Santiago and Damián (Maná, web design studio, Argentina). Anything marked optional can be left blank; we need the rest to reply to you. You can ask us to see, correct or delete your data at any time at info@manaestudio.ar. Access is free of charge at intervals of no less than six months (art. 14, para. 3, Argentine Law 25,326).'
+        : 'Responsable: Santiago y Damián (Maná, estudio de diseño web, Argentina). Lo marcado como opcional podés dejarlo vacío; el resto lo necesitamos para responderte. Podés pedirnos ver, corregir o borrar tus datos cuando quieras en info@manaestudio.ar. El acceso es gratuito a intervalos no inferiores a seis meses (art. 14, inc. 3, Ley 25.326).'}</p>
       <p class="hb-legal" data-a>LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
       <div class="hb-send-error" data-send-error role="alert" hidden></div>`;
   }
@@ -440,7 +453,7 @@
     const web = S.proyecto === 'rediseno' || S.tiene_web === true ? S.web.trim() : '';
     const tel = S.telefono.trim();
     return [
-      soloServicios() ? L('Hola Maná, quiero hacerles una consulta.', 'Hi Maná, I’d like to ask you about something.') : L('Hola Maná, quiero cotizar una web.', 'Hi Maná, I’d like a quote for a website.'), '',
+      esPlan() ? L('Hola Maná, quiero que me cuenten del plan mensual.', 'Hi Maná, I’d like to know more about the monthly plan.') : soloServicios() ? L('Hola Maná, quiero hacerles una consulta.', 'Hi Maná, I’d like to ask you about something.') : L('Hola Maná, quiero cotizar una web.', 'Hi Maná, I’d like a quote for a website.'), '',
       line(L('Proyecto', 'Project'), label(PROYECTOS, S.proyecto)),
       line(L('Empresa', 'Company'), S.empresa.trim()),
       line(L('Rubro', 'Industry'), rubroName()),
@@ -465,7 +478,7 @@
     const mailFirst = S.preferencia === 'email';
     const text = asText();
     const wa = `<a class="btn hb-next" target="_blank" rel="noopener" href="${esc(CT.wa(text))}"><span class="hb-next-t">${L('Enviar por WhatsApp', 'Send on WhatsApp')}</span><span class="bi">${ICON.send}</span></a>`;
-    const mailHref = esc(CT.mail(L(`Cotización web: ${S.empresa.trim() || S.nombre.trim()}`, `Website quote: ${S.empresa.trim() || S.nombre.trim()}`), text));
+    const mailHref = esc(CT.mail(L(`${esPlan() ? 'Plan mensual' : 'Consulta'}: ${S.empresa.trim() || S.nombre.trim()}`, `${esPlan() ? 'Monthly plan' : 'Inquiry'}: ${S.empresa.trim() || S.nombre.trim()}`), text));
     const mail = `<a class="btn hb-next" href="${mailHref}"><span class="hb-next-t">${L('Enviar por email', 'Send by email')}</span><span class="bi">${ICON.send}</span></a>`;
     return `<div class="hb-done hb-manual">
         <h2 class="hb-title d" id="hb-title">${words(L(`Falta un toque${firstName() ? `, ${esc(firstName())}` : ''}`, `One tap left${firstName() ? `, ${esc(firstName())}` : ''}`))}</h2>
@@ -665,9 +678,11 @@
     nextBtn.classList.add('is-sending');
     nextBtn.disabled = true;
     nextBtn.querySelector('.hb-next-t').textContent = L('Enviando…', 'Sending…');
-    const extras = S.servicios.map((x) => (find(SERVICIOS, x) || [])[2]).filter(Boolean);
+    const extras = [esPlan() ? 'Plan mensual' : '', ...S.servicios.map((x) => (find(SERVICIOS, x) || [])[2])].filter(Boolean);
     const body = {
       ...S,
+      proyecto: esPlan() ? 'nose' : S.proyecto,
+      presupuesto: esPlan() ? 'charlar' : S.presupuesto,
       mensaje: ((extras.length ? `Servicios: ${extras.join(', ')}${S.mensaje.trim() ? '\n\n' : ''}` : '') + S.mensaje.trim()).slice(0, 2000),
       tiene_web: S.proyecto === 'rediseno' ? true : S.tiene_web,
       web: S.proyecto === 'rediseno' || S.tiene_web === true ? S.web.trim() : '',

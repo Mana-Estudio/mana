@@ -43,16 +43,18 @@ async function webp(dataUrl, w, h, salida) {
   await writeFile(path.join(DEST, salida), Buffer.from(r.split(',')[1], 'base64'));
 }
 
-// Tarjeta para compartir.
+// Tarjetas para compartir: una en español y otra en inglés.
 const caps = await Promise.all(['ribbly-1', 'bramanti-1', 'florpassini-1'].map((c) => b64(`assets/img/proyectos/${c}.webp`, 'image/webp')));
-await foto(1200, 630, `<div style="position:absolute;inset:0;background:#0D1117;overflow:hidden">
+const compartir = (titulo, bajada, salida) => foto(1200, 630, `<div style="position:absolute;inset:0;background:#0D1117;overflow:hidden">
 <div style="position:absolute;right:-70px;top:-60px;width:560px;display:grid;gap:22px;transform:rotate(-6deg)">${caps.map((c) => `<img src="${c}" style="width:100%;border-radius:16px;display:block">`).join('')}</div>
 <div style="position:absolute;inset:0;background:linear-gradient(90deg,#0D1117 48%,rgba(13,17,23,.72) 64%,rgba(13,17,23,.1))"></div>
 <div style="position:absolute;left:72px;top:64px">${logo(64, '#fff')}</div>
 <div style="position:absolute;left:72px;bottom:68px;width:690px;color:#fff">
-<p style="margin:0;font:500 80px/.96 B;letter-spacing:-.045em">Diseño web<br>para empresas</p>
-<p style="margin:24px 0 0;font:400 27px/1.4 G;color:rgba(255,255,255,.8)">Webs nuevas, rediseños y tiendas online</p>
-<p style="margin:26px 0 0;font:500 25px/1 G;color:#56B3F2">www.manaestudio.ar</p></div></div>`, 'compartir.jpg', { type: 'jpeg', quality: 86, omitBackground: false });
+<p style="margin:0;font:500 80px/.96 B;letter-spacing:-.045em">${titulo}</p>
+<p style="margin:24px 0 0;font:400 27px/1.4 G;color:rgba(255,255,255,.8)">${bajada}</p>
+<p style="margin:26px 0 0;font:500 25px/1 G;color:#56B3F2">www.manaestudio.ar</p></div></div>`, salida, { type: 'jpeg', quality: 86, omitBackground: false });
+await compartir('Web, Google y redes<br>para tu negocio', 'Un plan por mes, con la web incluida', 'compartir.jpg');
+await compartir('Web design studio<br>from Argentina', 'Websites, Google, ads and AI agents', 'compartir-en.jpg');
 
 // Logo (buscadores) e íconos.
 await foto(512, 512, `<div style="width:512px;height:512px;background:#FAFBFC;display:grid;place-items:center">${logo(172, '#0D1117')}</div>`, 'logo-512.png');

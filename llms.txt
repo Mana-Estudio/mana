@@ -1,21 +1,61 @@
 # Maná
 
-> Maná es un estudio de diseño y desarrollo web de Argentina, formado por Santiago y Damián. Hace webs para empresas, rediseños, landing pages, tiendas online y plataformas a medida: es su servicio principal. Alrededor de la web, con un equipo especializado para cada uno y coordinados por ellos dos, ofrece gestión de redes sociales, contenido para redes, videos, bots de WhatsApp y la optimización del perfil de negocio en Google. Trabaja a distancia con empresas de Argentina, España y otros países, en español e inglés.
+> Maná es un estudio de Argentina formado por Santiago y Damián. Hace webs para empresas y se ocupa de lo que las rodea: perfil de Google, SEO local, reseñas, redes sociales, contenido, videos, anuncios y agentes de IA para WhatsApp y web. Se puede contratar de dos formas: un plan mensual con la web incluida, para negocios de Argentina, o la web sola, para empresas de cualquier país. Trabaja en español e inglés.
 
 ## Contacto
 
 - WhatsApp: +54 9 11 3661-6533 (https://wa.me/5491136616533)
 - Email: info@manaestudio.ar
 - Instagram: @manaestudio.ar (https://www.instagram.com/manaestudio.ar/)
-- Pedir cotización (formulario de 5 pasos): https://www.manaestudio.ar/#hablemos
+- Formulario de 5 pasos: https://www.manaestudio.ar/#hablemos
 - Horario: lunes a viernes de 9 a 18 h de Argentina. Respuesta en menos de 24 horas hábiles.
 
-## Cómo trabaja
+## El plan mensual
 
-- Cada trabajo se acuerda en una propuesta por escrito con alcance, precio, plazo y condiciones. No hay precios fijos publicados.
+Una cuota por mes que junta la web, el perfil de Google, las reseñas, un agente de IA y las redes, para negocios de Argentina. Tres planes: Presencia, Crecimiento y Expansión. Detalle: https://www.manaestudio.ar/plan-mensual/
+
+### Presencia
+
+Para que te encuentren en Google y tengas una web que muestre bien lo que hacés.
+
+- Web de 5 páginas hecha a medida, con los textos y el hosting
+- Perfil de Google ordenado y con 2 novedades por mes
+- Pedido de reseñas con link, QR para el mostrador y mensaje listo
+- SEO local: aparecer cuando te buscan en tu zona
+- Hasta 3 cambios chicos por mes en la web
+- Informe mensual de una página
+
+### Crecimiento
+
+Para que te encuentren, para que el que escribe a cualquier hora tenga respuesta y para que se te caigan menos turnos.
+
+- Todo lo de Presencia
+- Agente que responde las 24 horas en tu web y en WhatsApp, con los datos de tu negocio (2.000 mensajes por mes)
+- Recordatorio de turnos y pedido de reseña después de la visita
+- Posteos y reels todos los meses en Instagram y Facebook, con un calendario que aprobás antes
+- Respuesta a todas las reseñas de Google
+- Una página o nota nueva por mes en la web
+- Una sola empresa de tu rubro en tu zona (15 cuadras)
+
+### Expansión
+
+Para sumar anuncios cuando lo demás ya funciona. Conviene a partir del tercer mes.
+
+- Todo lo de Crecimiento
+- Campañas en Google y Meta, con una página propia para cada una
+- Más posteos y reels por mes
+- Dos páginas o notas nuevas por mes en la web
+- Mensaje a los clientes que hace más de 6 meses que no vuelven, con su permiso
+- Reunión mensual de 30 minutos
+
+Condiciones: con la web incluida hay 6 meses de permanencia y después se sigue mes a mes; sin permanencia, la web se paga al empezar. La web se publica a los 15 días hábiles de recibir todo el material. El agente arranca contestando en tu web. En WhatsApp se prende cuando Meta aprueba la conexión de tu número: el trámite lo hacemos nosotros y la fecha la pone Meta. No hay precios publicados: se pasan por escrito después de una charla corta. El plan es solo para Argentina.
+
+## La web sola
+
+- Desde cero, rediseño, landing page, tienda online o plataforma a medida, para empresas de cualquier país.
+- Cada trabajo se acuerda en una propuesta por escrito con alcance, precio, plazo y condiciones.
 - La web se arma en una dirección de prueba y se publica cuando el cliente la aprueba.
-- El dominio se registra siempre a nombre del cliente.
-- Dos modalidades: pago único con transferencia del código, o desarrollo más abono mensual con hosting, cambios y soporte.
+- El dominio se registra siempre a nombre del cliente, y la web es suya al terminar de pagarla.
 - Tecnologías habituales: Astro, Next.js, React y Supabase. Cobros con Mercado Pago.
 
 ## Servicios
@@ -25,37 +65,64 @@
 - [Landing page](https://www.manaestudio.ar/servicios/landing-page/): Una sola página para vender un servicio o un producto, pensada para el tráfico de Instagram y de Google Ads.
 - [Tienda online](https://www.manaestudio.ar/servicios/tienda-online/): Catálogo, carrito y cobro con Mercado Pago, sobre Tiendanube, Shopify o a medida. Y si querés, la gestionamos: productos, precios y promociones.
 - [Plataforma a medida](https://www.manaestudio.ar/servicios/plataformas-a-medida/): Portal de clientes, turnos, cotizadores o un panel interno: el sistema que hoy resolvés con planillas y mensajes.
-- [Perfil de negocio en Google](https://www.manaestudio.ar/servicios/perfil-de-google/): Ordenamos tu ficha de Google para que aparezcas cuando te buscan cerca: datos correctos, buenas fotos, reseñas respondidas y un link directo a tu web.
-- [Gestión de redes sociales](https://www.manaestudio.ar/servicios/redes-sociales/): Tus redes al día sin que tengas que pensar en ellas: planificamos el mes, publicamos, respondemos comentarios y mensajes, y te contamos qué funcionó.
+- [Perfil de negocio en Google](https://www.manaestudio.ar/servicios/perfil-de-google/): Ordenamos tu ficha de Google y la mantenemos al día: datos correctos, buenas fotos, dos novedades por mes y un link directo a tu web.
+- [SEO local](https://www.manaestudio.ar/servicios/seo-local/): Páginas para cada servicio y cada zona, para que te encuentren por lo que hacés y no solo por tu nombre.
+- [Campañas en Google y Meta](https://www.manaestudio.ar/servicios/anuncios-en-google-y-meta/): Anuncios en Google, Instagram y Facebook, con una página propia para cada campaña y la inversión pagada por vos directo a la plataforma.
+- [Gestión de redes sociales](https://www.manaestudio.ar/servicios/redes-sociales/): Instagram y Facebook al día sin que tengas que pensar en eso: grabamos en tu negocio, aprobás el mes de una sola vez y publicamos nosotros.
 - [Contenido para redes](https://www.manaestudio.ar/servicios/contenido-para-redes/): Posteos, carruseles e historias diseñados con la cara de tu marca y escritos para que se entiendan en dos segundos.
-- [Videos para redes y webs](https://www.manaestudio.ar/servicios/videos/): Reels, TikToks y animaciones de marca que se miran hasta el final, y videos para que tu web muestre tu trabajo en movimiento.
-- [Bots de WhatsApp](https://www.manaestudio.ar/servicios/bots-de-whatsapp/): Un agente que responde por vos a cualquier hora: contesta las preguntas de siempre, toma turnos y pedidos, y te pasa la conversación cuando hace falta una persona.
+- [Videos para redes y webs](https://www.manaestudio.ar/servicios/videos/): Reels con tu negocio y tu gente, grabados en una visita de dos horas, y videos livianos para mostrar tu trabajo en la web.
+- [Reseñas de Google](https://www.manaestudio.ar/servicios/resenas-de-google/): Un QR para el mostrador, un link y el mensaje listo para pedirle la reseña a cada cliente, y una respuesta para cada una.
+- [Agente de IA para WhatsApp y web](https://www.manaestudio.ar/servicios/bots-de-whatsapp/): Contesta lo que te preguntan siempre, a cualquier hora y con los datos de tu negocio. Si hace falta una persona, te pasa la conversación.
 
 ## Preguntas frecuentes
 
-### ¿Cuánto sale una página web?
+### ¿Qué incluye el plan mensual?
 
-Depende de cuántas páginas tiene, qué funciones lleva (turnos, catálogo, pagos) y si los textos y las fotos ya están. Contanos tu proyecto y te mandamos una propuesta por escrito con el alcance, el precio y el plazo.
+La web, el perfil de Google, las reseñas, un agente que contesta a cualquier hora y las redes, en una cuota por mes y con la web incluida. Todos los meses te mandamos un informe de una página con las consultas, las llamadas y las reseñas que hubo.
 
-### ¿Cuánto tardan en responder?
+### ¿Puedo contratar solo la web?
 
-Menos de 24 horas hábiles, de lunes a viernes de 9 a 18 h de Argentina. Te contesta Santiago o Damián, que son quienes después hacen tu web.
+Sí. Hacemos webs desde cero, rediseños, landing pages, tiendas online y plataformas a medida como proyecto aparte, con una propuesta por escrito. A un estudio de arquitectura o a una constructora, que recibe pocas consultas, le suele servir más eso que el plan.
 
-### ¿Veo la web antes de que se publique?
+### ¿Cuánto sale?
 
-Sí. La armamos en una dirección de prueba que podés abrir desde tu celular. Ahí pedís los cambios, y recién se publica en tu dominio cuando la aprobás.
+Depende de lo que necesites. El plan es una cuota por mes y la web sola se cotiza según las páginas y las funciones que lleva. Contanos de qué es tu negocio y qué tenés hoy, y te decimos cuál te conviene y cuánto sale, por escrito. Si no te conviene ninguna, también te lo decimos.
+
+### ¿Qué quiere decir que la web está incluida?
+
+Que la pagás con la cuota del plan, no aparte ni por adelantado. Por eso hay una permanencia de 6 meses; cuando la completás, la web es tuya y seguís mes a mes. Si preferís no tener permanencia, pagás la web al empezar.
+
+### ¿Y si no me convence?
+
+A los 90 días nos juntamos a comparar los números con los del primer día. Si tenés tres meses pagos y no estás conforme, te podés ir sin pagar lo que falta de la web. En ese caso la web se apaga, o te la quedás pagando lo que falta.
+
+### ¿Me garantizan clientes o salir primero en Google?
+
+No, y desconfiá de quien te lo garantice: no depende solo de nosotros. Nos comprometemos con el trabajo y con las fechas, y todos los meses te mostramos cuántas consultas, llamadas y reseñas hubo, al lado de cómo estabas el primer día.
+
+### ¿Veo la web antes de pagar?
+
+Sí. Te preparamos una muestra de cómo quedaría y la vemos juntos en una videollamada de 20 minutos, sin costo. Si seguimos, la web se arma en una dirección de prueba que abrís desde el celular, y se publica en tu dominio recién cuando la aprobás.
+
+### ¿Cuánto tarda la web?
+
+En el plan mensual, 15 días hábiles desde que nos pasás todo el material: logo, servicios, horarios y accesos. Si no llegamos, el segundo mes no lo pagás. En una web sola, el plazo va escrito en la propuesta.
 
 ### ¿El dominio y la web quedan a mi nombre?
 
-El dominio se registra siempre a tu nombre. Si elegís pago único, te transferimos también el código y la web queda en tu cuenta. Si elegís abono mensual, la alojamos y la mantenemos nosotros.
-
-### ¿Qué pasa después de publicarla?
-
-Hay dos formas. Con abono mensual, los cambios y el soporte están incluidos. Sin abono, cada cambio se pide y se cotiza aparte. Lo dejamos por escrito en la propuesta.
+El dominio, el perfil de Google y las redes están siempre a tu nombre. La web pasa a ser tuya a los 6 meses de plan, o al terminar de pagarla si la contratás sola.
 
 ### ¿Trabajan con empresas de otras ciudades o países?
 
-Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada, con empresas de Argentina, España y otros países.
+Sí. Hacemos webs a distancia para empresas de Argentina, España y otros países, en español e inglés. El plan mensual, por ahora, es solo para Argentina, porque vamos a tu negocio a sacar las fotos y los videos.
+
+### ¿Cuánto tardan en responder?
+
+Menos de 24 horas hábiles, de lunes a viernes de 9 a 18 h de Argentina. La web la hacen Santiago y Damián, y durante el trabajo hablás con ellos.
+
+## Por rubro
+
+- [Marketing odontológico](https://www.manaestudio.ar/marketing-odontologico/): Marketing para dentistas y clínicas: una página por tratamiento, perfil de Google, reseñas, redes y un agente que contesta obras sociales y turnos.
 
 ## Blog
 
@@ -137,3 +204,23 @@ Sí. Trabajamos a distancia desde Argentina, por WhatsApp, email y videollamada,
 - [Todos los proyectos](https://www.manaestudio.ar/proyectos/)
 - [Rubros](https://www.manaestudio.ar/rubros/)
 - [English version](https://www.manaestudio.ar/en/)
+
+## In English
+
+Maná is a web design studio from Argentina that works remotely with companies in other countries, in English and Spanish.
+
+- [Custom web design](https://www.manaestudio.ar/en/services/web-design/): Your company website from scratch: our own structure, copy, design and code, with inquiries going straight to your WhatsApp or inbox.
+- [Website redesign](https://www.manaestudio.ar/en/services/website-redesign/): We take the website you already have, show you what it’s missing and make it fast, clear and ready to bring you inquiries.
+- [Landing page design](https://www.manaestudio.ar/en/services/landing-pages/): A single page to sell one service or product, built for traffic coming from Instagram and Google Ads.
+- [Online store](https://www.manaestudio.ar/en/services/online-stores/): Catalog, cart and payments, on Shopify, Tiendanube or custom-coded. And if you like, we run it for you: products, prices and offers.
+- [Custom web platform](https://www.manaestudio.ar/en/services/custom-platforms/): Client portal, bookings, quote builders or an internal dashboard: the system you now run on spreadsheets and messages.
+- [Google Business Profile management](https://www.manaestudio.ar/en/services/google-business-profile/): We get your Google listing in order and keep it current: accurate details, good photos, two updates a month and a direct link to your website.
+- [Local SEO](https://www.manaestudio.ar/en/services/local-seo/): A page for each service and each area, so people find you by what you do and not only by your name.
+- [Google and Meta ads](https://www.manaestudio.ar/en/services/google-and-meta-ads/): Ads on Google, Instagram and Facebook, with a dedicated page for each campaign and the ad spend paid by you straight to the platform.
+- [Social media management](https://www.manaestudio.ar/en/services/social-media-management/): Instagram and Facebook kept up to date without you having to think about it: you approve the month in one go and we do the posting.
+- [Social media content](https://www.manaestudio.ar/en/services/social-media-content/): Posts, carousels and stories designed in your brand’s look and written to be understood in two seconds.
+- [Video editing for social media and websites](https://www.manaestudio.ar/en/services/video-editing/): Reels and short videos edited from the footage you record, with captions, plus light videos that show your work on your website.
+- [Google reviews](https://www.manaestudio.ar/en/services/google-reviews/): A QR code for the counter, a link and a ready-made message to ask every client for a review, and a reply to each one.
+- [AI agent for WhatsApp and your website](https://www.manaestudio.ar/en/services/ai-agent/): It answers the questions you always get, at any hour and with your business’s information. When a person is needed, it hands the conversation to you.
+- [Monthly marketing plan with the website included](https://www.manaestudio.ar/en/monthly-plan/): Website, Google, reviews, social media and an AI agent for one monthly fee, with the website included. For businesses based in Argentina.
+- [Dental website design](https://www.manaestudio.ar/en/dental-website-design/): Custom websites for dentists and dental clinics: one page per treatment, appointment requests, Google profile, reviews and an AI agent.

@@ -1,13 +1,13 @@
-// Los servicios que rodean a la web (perfil de Google, redes, contenido, videos y bots de WhatsApp, más la tienda):
-// sus ilustraciones, el recorrido del cliente y el bloque de la home. Los datos están en datos.mjs (los servicios con
+// Los servicios que rodean a la web (perfil de Google, SEO local, anuncios, redes, contenido, videos, reseñas y el
+// agente, más la tienda): sus ilustraciones, el recorrido del cliente y el bloque de la home. Los datos están en datos.mjs (los servicios con
 // `grupo: 'alrededor'`, `etapa` y `mockup`, y ETAPAS) y lo que dice cada página en servicios.mjs.
 //
 // Las ilustraciones son HTML y CSS (clases .ms- en styles.css): una maqueta por servicio, medida en em sobre un
 // escenario de 40 × 30 em, así se ve igual en una tarjeta que en la portada de su página. No hay imágenes que mantener.
-// En inglés no hay páginas de servicios: las tarjetas y los links abren el formulario con ese servicio elegido.
+// Cada tarjeta y cada link lleva a la página del servicio, en el idioma de la página.
 
 import { SERVICIOS, ETAPAS } from './datos.mjs';
-import { esc, FLECHA_DIAG } from './marco.mjs';
+import { esc, FLECHA_DIAG, servicioUrl } from './marco.mjs';
 
 let EN = false;
 const L = (es, en) => (EN ? en : es);
@@ -15,8 +15,7 @@ const tx = (s, k) => (EN ? s.en : s.es)[k];
 export const ALREDEDOR = SERVICIOS.filter((s) => s.grupo === 'alrededor');
 const etapa = (clave) => ETAPAS.find((e) => e.clave === clave);
 const porSlug = (slug) => SERVICIOS.find((s) => s.slug === slug);
-// En español, la página del servicio; en inglés, el formulario con el servicio elegido.
-const destino = (s) => (EN ? `href="/en/#contacto" data-hablemos="${s.hablemos}"` : `href="/servicios/${s.slug}/"`);
+const destino = (s) => `href="${servicioUrl(s, EN)}"`;
 
 // ---------- Íconos ----------
 const ICONO = {
@@ -34,9 +33,12 @@ const ICONO = {
   ruta: '<path d="M12 3l8 8-8 8-8-8z"/><path d="M10 13v-2h4l-1.5-1.5M14 11l-1.5 1.5"/>',
   globo: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5z"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  lupa: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  estrella: '<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
+  anuncio: '<path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9.5a3.5 3.5 0 0 1 0 5"/>',
 };
 const ico = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONO[k]}</svg>`;
-const ICONO_SERVICIO = { google: 'google', redes: 'redes', contenido: 'contenido', videos: 'videos', whatsapp: 'whatsapp', tienda: 'tienda' };
+const ICONO_SERVICIO = { google: 'google', busqueda: 'lupa', anuncios: 'anuncio', resenas: 'estrella', redes: 'redes', contenido: 'contenido', videos: 'videos', whatsapp: 'whatsapp', tienda: 'tienda' };
 
 // Los usa también herramientas/proyectos/posteos-servicios.mjs (los posteos de Instagram de cada servicio).
 export { ico, ICONO_SERVICIO };
@@ -83,7 +85,7 @@ function maqueta(tipo) {
     const dias = EN ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
     return `<div class="ms ms--redes">
 <div class="ms-card ms-r-cal">
-<p class="ms-r-head"><b>${L('Diciembre', 'December')}</b><span class="ms-r-nets"><i>Instagram</i><i>TikTok</i><i>LinkedIn</i></span></p>
+<p class="ms-r-head"><b>${L('Diciembre', 'December')}</b><span class="ms-r-nets"><i>Instagram</i><i>Facebook</i></span></p>
 <p class="ms-r-days">${dias.map((d) => `<span>${d}</span>`).join('')}</p>
 <p class="ms-r-grid">${celdas.join('')}</p>
 <p class="ms-r-leg"><span><i class="is-ok"></i>${L('Publicado', 'Published')}</span><span><i></i>${L('Programado', 'Scheduled')}</span></p>
@@ -98,6 +100,44 @@ function maqueta(tipo) {
 <svg class="ms-spark" viewBox="0 0 100 36" preserveAspectRatio="none"><path class="a" d="M0 30L14 26L28 28L42 18L56 20L70 11L84 13L100 4V36H0z"/><path d="M0 30L14 26L28 28L42 18L56 20L70 11L84 13L100 4"/></svg>
 <p class="ms-mut">${L('Consultas desde redes', 'Inquiries from social')}</p>
 </div>
+</div>`;
+  }
+  if (tipo === 'busqueda') {
+    const res = (yo, t, u) => `<p class="ms-b-res${yo ? ' is-me' : ''}"><em>${u}</em><b>${t}</b><i></i><i></i></p>`;
+    const paginas = EN ? ['Home', 'Implants', 'Orthodontics', 'Cleaning', 'Contact'] : ['Inicio', 'Implantes', 'Ortodoncia', 'Limpieza', 'Contacto'];
+    return `<div class="ms ms--busqueda">
+<div class="ms-card ms-b-win">
+<p class="ms-b-q">${ico('lupa', 14)}<span>${L('ortodoncia en Caballito', 'orthodontist near me')}</span></p>
+${res(0, L('Qué es la ortodoncia', 'What is orthodontics'), L('enciclopedia.com', 'encyclopedia.com'))}
+${res(1, L('Ortodoncia en Caballito | Tu negocio', 'Orthodontics in your area | Your business'), L('tunegocio.com.ar › ortodoncia', 'yourbusiness.com › orthodontics'))}
+${res(0, L('Guía de profesionales', 'Directory of professionals'), L('directorio.com', 'directory.com'))}
+</div>
+<div class="ms-card ms-b-pag">
+<p class="ms-k">${L('Páginas de tu web', 'Pages on your site')}</p>
+${paginas.map((p, i) => `<p class="ms-b-li${i === 2 ? ' is-on' : ''}"><i></i>${p}</p>`).join('')}
+</div>
+<p class="ms-chip ms-b-chip">${ico('check', 12)}${L('Una página por servicio', 'One page per service')}</p>
+</div>`;
+  }
+  if (tipo === 'resenas') {
+    // Un QR de mentira (no lleva a ningún lado): tres esquinas y un relleno parejo.
+    const n = 13;
+    const esquina = (x, y) => (x < 4 && y < 4) || (x > n - 5 && y < 4) || (x < 4 && y > n - 5);
+    const puntos = [];
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!esquina(x, y) && (x * 7 + y * 5 + x * y) % 3 === 0) puntos.push(`M${x} ${y}h1v1h-1z`);
+    const ojo = (x, y) => `M${x} ${y}h3v3h-3z`;
+    const qr = `<svg class="ms-q-qr" viewBox="0 0 ${n} ${n}" aria-hidden="true"><path d="${puntos.join('')}" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width=".9"><path d="${ojo(0.5, 0.5)}"/><path d="${ojo(n - 3.5, 0.5)}"/><path d="${ojo(0.5, n - 3.5)}"/></g></svg>`;
+    return `<div class="ms ms--resenas">
+<div class="ms-card ms-q-sign"><p class="ms-q-t">${L('¿Cómo te atendimos?', 'How did we do?')}</p>${qr}<p class="ms-q-s">${L('Escaneá y contalo en Google', 'Scan and tell us on Google')}</p></div>
+<div class="ms-card ms-q-msg"><p class="ms-k">${L('Después de la visita', 'After the visit')}</p><p class="ms-bub is-out">${L('¡Gracias por venir! Si tenés un minuto, contá cómo te fue: g.page/tunegocio', 'Thanks for coming! If you have a minute, tell us how it went: g.page/yourbusiness')}</p></div>
+<div class="ms-card ms-q-rev"><p class="ms-q-who"><i>${L('L', 'L')}</i><b>Laura</b><span class="ms-stars"></span></p><p>${L('“Me explicaron todo antes de empezar.”', '“They explained everything before starting.”')}</p><p class="ms-g-reply"><b>${L('Tu respuesta', 'Your reply')}</b>${L('¡Gracias, Laura! Te esperamos.', 'Thank you, Laura! See you soon.')}</p></div>
+</div>`;
+  }
+  if (tipo === 'anuncios') {
+    return `<div class="ms ms--anuncios">
+<div class="ms-card ms-a-ad"><p class="ms-a-k">${L('Patrocinado', 'Sponsored')}</p><p class="ms-a-u">${L('tunegocio.com.ar', 'yourbusiness.com')}</p><p class="ms-a-t">${L('Aire acondicionado instalado en 48 h', 'Air conditioning installed in 48 h')}</p><p class="ms-mut">${L('Presupuesto por WhatsApp. Zona norte.', 'Quotes on WhatsApp. North side.')}</p></div>
+<div class="ms-a-phone"><span class="ms-a-hero"></span><p class="ms-a-h">${L('Tu aire, instalado esta semana', 'Your AC, installed this week')}</p><i></i><i></i><span class="ms-a-btn">${L('Pedir presupuesto', 'Get a quote')}</span></div>
+<div class="ms-card ms-a-stats"><p class="ms-k">${L('Consultas por campaña', 'Inquiries per campaign')}</p><p class="ms-bars"><span style="--v:.84"><i></i>${L('Google · Instalación', 'Google · Installation')}</span><span style="--v:.58"><i></i>${L('Instagram · Verano', 'Instagram · Summer')}</span><span style="--v:.34"><i></i>${L('Google · Service', 'Google · Repairs')}</span></p></div>
 </div>`;
   }
   if (tipo === 'contenido') {
@@ -177,17 +217,16 @@ export function recorrido({ en = false, actual = '' } = {}) {
   EN = en;
   const aqui = porSlug(actual);
   const enWeb = !!aqui && !aqui.grupo && !aqui.etapa;
-  const web = (slug, clave, texto) => (EN
-    ? `<a class="jr-svc" href="/en/#contacto" data-hablemos="${clave}">${texto}</a>`
-    : `<a class="jr-svc" href="/servicios/${slug}/"${slug === actual ? ' aria-current="page"' : ''}>${texto}</a>`);
+  const web = (slug, texto) => `<a class="jr-svc" ${destino(porSlug(slug))}${slug === actual ? ' aria-current="page"' : ''}>${texto}</a>`;
   const pasos = ETAPAS.map((e, k) => {
     const esWeb = e.clave === 'eligen';
     const servicios = SERVICIOS.filter((s) => s.etapa === e.clave);
     const icono = esWeb ? 'web' : ICONO_SERVICIO[(servicios[0] || {}).mockup] || 'web';
-    const activo = esWeb ? enWeb : !!aqui && aqui.etapa === e.clave;
+    const activo = (esWeb && enWeb) || (!!aqui && aqui.etapa === e.clave);
+    const suyos = servicios.map((s) => `<a class="jr-svc" ${destino(s)}${s.slug === actual ? ' aria-current="page"' : ''}>${esc(tx(s, 'menu'))}</a>`).join('');
     const links = esWeb
-      ? `<span class="jr-svc is-web">${L('Tu web', 'Your website')}</span>${web('diseno-web', 'cero', L('Desde cero', 'From scratch'))}${web('rediseno-web', 'rediseno', L('Mejorar la tuya', 'Improve yours'))}`
-      : servicios.map((s) => `<a class="jr-svc" ${destino(s)}${s.slug === actual ? ' aria-current="page"' : ''}>${esc(tx(s, 'menu'))}</a>`).join('');
+      ? `<span class="jr-svc is-web">${L('Tu web', 'Your website')}</span>${web('diseno-web', L('Desde cero', 'From scratch'))}${web('rediseno-web', L('Mejorar la tuya', 'Improve yours'))}${suyos}`
+      : suyos;
     return `<li class="jr-st${esWeb ? ' jr-web' : ''}${activo ? ' is-here' : ''}" style="--k:${k}">
 <span class="jr-node" aria-hidden="true">${ico(icono, esWeb ? 26 : 20)}</span>
 <span class="jr-step">${esc(L(e.nombre, e.en))}</span>
@@ -195,7 +234,7 @@ export function recorrido({ en = false, actual = '' } = {}) {
 </li>`;
   }).join('\n');
   return `<div class="jr${aqui ? ' is-page' : ''}" data-m="reveal">
-<div class="jr-top"><p class="jr-k mono">${L('El recorrido de tu cliente', 'Your client’s journey')}</p><p class="jr-note">${L('Un equipo especializado en cada paso. Lo coordinamos nosotros: hablás siempre con Santiago y Damián.', 'A specialist team at every step. We coordinate it: you always talk to Santiago and Damián.')}</p></div>
+<div class="jr-top"><p class="jr-k mono">${L('El recorrido de tu cliente', 'Your client’s journey')}</p><p class="jr-note">${L('La web está en el medio. Antes te tienen que encontrar y después alguien tiene que contestar.', 'Your website is in the middle. Before it, people have to find you; after it, someone has to reply.')}</p></div>
 <div class="jr-body">
 <span class="jr-line" aria-hidden="true"><span class="jr-run"><b></b></span></span>
 <ol class="jr-track" aria-label="${L('El recorrido de tu cliente, paso a paso', 'Your client’s journey, step by step')}">
@@ -209,7 +248,7 @@ ${pasos}
 export function tarjeta(s, { en = false } = {}) {
   EN = en;
   const e = etapa(s.etapa);
-  return `<li><a class="card sx-card" ${destino(s)} data-m="card" data-cursor="${EN ? 'Ask us' : 'Ver servicio'}" draggable="false">
+  return `<li><a class="card sx-card" ${destino(s)} data-m="card" data-cursor="${EN ? 'View service' : 'Ver servicio'}" draggable="false">
 <span class="sx-shot" data-m="media">${escenario(s, { en })}</span>
 <span class="sx-info"><span class="sx-t"><span class="sx-step mono">${esc(e ? L(e.nombre, e.en) : '')}</span><span class="d sx-name" data-m="title">${esc(tx(s, 'nombre'))}</span><span class="sx-desc">${esc(tx(s, 'corto') || tx(s, 'resumen'))}</span></span><span class="arrow sx-go" data-m="arrow">${FLECHA_DIAG}</span></span>
 </a></li>`;
@@ -217,20 +256,20 @@ export function tarjeta(s, { en = false } = {}) {
 // Los que llevan tarjeta: los de alrededor y los de la web con ilustración (la tienda).
 export const CON_TARJETA = () => [...ALREDEDOR, ...SERVICIOS.filter((s) => !s.grupo && s.mockup)];
 
-// ---------- La home: "Y todo lo que rodea a tu web" (entre <!-- marco:alrededor --> y <!-- /marco:alrededor -->) ----------
+// ---------- La home: los servicios que rodean a la web (entre <!-- marco:alrededor --> y <!-- /marco:alrededor -->) ----------
+// La franja del recorrido va en el bloque del plan (home.mjs).
 export function alrededorHome({ en = false } = {}) {
   EN = en;
   return `<div class="svh">
 <div class="wrap svh-head">
-<h2 class="d svh-title" data-m="reveal">${L('Y todo lo que rodea a tu web.', 'And everything around your website.')}</h2>
-<p class="svh-lead" data-m="reveal">${L('La web es donde te eligen. Antes, alguien tiene que encontrarte y conocerte; después, alguien tiene que responderte y cobrarte. Para cada paso tenemos un equipo especializado, y lo coordinamos nosotros.', 'Your website is where people choose you. Before that, someone has to find you and get to know you; after, someone has to reply and take the payment. We have a specialist team for every step, and we coordinate it.')}</p>
+<h2 class="d svh-title" data-m="reveal">${L('Lo que trae gente a tu web.', 'What brings people to your website.')}</h2>
+<p class="svh-lead" data-m="reveal">${L('Google, reseñas, redes, anuncios y alguien que conteste. Es lo que el plan mensual suma a la web. Entrá a cada uno para ver qué incluye, cómo se hace y qué no prometemos.', 'Google, reviews, social media, ads and someone to reply. Open each one to see what it includes, how we do it and what we don’t promise.')}</p>
 </div>
 <div class="wrap">
-${recorrido({ en })}
 <ul class="sx-grid">
 ${CON_TARJETA().map((s) => tarjeta(s, { en })).join('\n')}
 </ul>
-${en ? '' : '<p class="svh-all" data-m="reveal"><a class="ulink" href="/servicios/">Ver todos los servicios, con lo que incluye cada uno</a></p>'}
+<p class="svh-all" data-m="reveal"><a class="ulink" href="${L('/servicios/', '/en/services/')}">${L('Ver todos los servicios, con lo que incluye cada uno', 'See every service and what it includes')}</a></p>
 </div>
 </div>`;
 }
