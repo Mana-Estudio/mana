@@ -1,7 +1,7 @@
 {
   "org": "Mana-Estudio",
   "sitio": "https://www.manaestudio.ar",
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-18",
   "notasDesde": "2026-12-06",
   "ignorar": [
     "mana",
@@ -11,6 +11,92 @@
     "mana-template-astro"
   ],
   "proyectos": [
+    {
+      "slug": "dental-system",
+      "nombre": "Dental System",
+      "tipo": "Rediseño de web",
+      "rubro": "Odontología",
+      "lugar": "Buenos Aires",
+      "fecha": "2026-12-18",
+      "url": "https://dentalsystem.manaestudio.ar/",
+      "repo": "Mana-Estudio/dentalsystem",
+      "color": "#E3EEF8",
+      "resumen": "Web nueva para una red odontológica con cinco sedes en la Ciudad de Buenos Aires: el turno en cuatro pasos, una página por sede con el horario en vivo y cada tratamiento explicado antes de ir.",
+      "cliente": "Red odontológica de la Ciudad de Buenos Aires con más de 30 años: cinco sedes (Recoleta, Caballito, Almagro, Constitución y Belgrano), 32 consultorios, tomógrafo y laboratorio CAD CAM propio.",
+      "antes": {
+        "url": "https://www.dentalsystem.com.ar/",
+        "texto": "Un WordPress con Elementor, publicado como páginas estáticas. Así se veía en diciembre de 2026.",
+        "home": "/assets/img/proyectos/dental-system/antes-home.webp",
+        "completa": "/assets/img/proyectos/dental-system/antes-completa.webp"
+      },
+      "problemas": [
+        "Para pedir turno había que llamar en horario, escribir por WhatsApp o ir a la sede: la web no preguntaba motivo, sede ni cobertura.",
+        "Las direcciones y los horarios de las cinco sedes estaban juntos en una página interna, sin mapa.",
+        "Google leía títulos como «Dental System» o «Centros – Dental System», sin el tratamiento ni el barrio.",
+        "Los tratamientos tenían buena información, pero no contaban los pasos ni llevaban a pedir turno.",
+        "La portada abría con dos bocas en primer plano y un título en mayúsculas.",
+        "Los 27 años a cargo de la odontología del Hospital Italiano y los 23 en el Británico quedaban en una página para instituciones."
+      ],
+      "soluciones": [
+        "Turno en cuatro pasos (motivo, sede, cuándo y datos) que arma el mensaje para el WhatsApp de la central.",
+        "Una página por sede, con fotos propias, cómo llegar y si está abierta en ese momento.",
+        "Títulos que dicen qué y dónde: «Dentista en Belgrano», «Implantes dentales en CABA».",
+        "Seis tratamientos con para quién es, cómo es el proceso, de qué depende el precio y un botón de turno.",
+        "Una portada celeste y tranquila, con el equipo de la clínica en la foto.",
+        "La trayectoria con los dos hospitales, el laboratorio y el tomógrafo, apenas se baja en la portada."
+      ],
+      "funcionalidades": [
+        "Turno en cuatro pasos",
+        "Página por sede",
+        "Horario en vivo",
+        "Página por tratamiento",
+        "Laboratorio explicado",
+        "Barra fija en el celular"
+      ],
+      "stack": [
+        "Next.js",
+        "Framer Motion"
+      ],
+      "capturas": {
+        "home": "/assets/img/proyectos/dental-system/home.webp",
+        "completa": "/assets/img/proyectos/dental-system/completa.webp",
+        "movil": [
+          "/assets/img/proyectos/dental-system/movil.webp"
+        ]
+      },
+      "en": {
+        "tipo": "Website redesign",
+        "rubro": "Dentistry",
+        "lugar": "Buenos Aires",
+        "resumen": "New website for a dental network with five locations in the City of Buenos Aires: four-step appointment requests, a page per location with live opening hours and every treatment explained before the visit.",
+        "cliente": "Dental network in the City of Buenos Aires with more than 30 years of history: five locations (Recoleta, Caballito, Almagro, Constitución and Belgrano), 32 treatment rooms, a CT scanner and its own CAD CAM lab.",
+        "antes": "A WordPress site built with Elementor, published as static pages. This is how it looked in December 2026.",
+        "problemas": [
+          "To request an appointment you had to call during opening hours, message on WhatsApp or go in person: the website didn’t ask for reason, location or coverage.",
+          "The addresses and opening hours of all five locations sat together on an inner page, with no map.",
+          "Google read titles such as “Dental System” or “Centros – Dental System”, with no treatment or neighborhood.",
+          "The treatments had good information, but didn’t explain the steps or lead to an appointment.",
+          "The home page opened with two close-ups of mouths and a headline in capitals.",
+          "The 27 years running dentistry at Hospital Italiano and the 23 at Hospital Británico were on a page meant for institutions."
+        ],
+        "soluciones": [
+          "A four-step appointment request (reason, location, when and details) that writes the message for the clinic’s WhatsApp.",
+          "A page per location, with its own photos, directions and whether it is open right now.",
+          "Titles that say what and where: “Dentist in Belgrano”, “Dental implants in Buenos Aires”.",
+          "Six treatments with who it is for, how the process works, what the price depends on and an appointment button.",
+          "A calm, light blue home page, with the clinic’s own team in the photo.",
+          "The history with both hospitals, the lab and the CT scanner, just below the first screen of the home page."
+        ],
+        "funcionalidades": [
+          "Four-step appointment request",
+          "Page per location",
+          "Live opening hours",
+          "Page per treatment",
+          "The lab, explained",
+          "Fixed bar on mobile"
+        ]
+      }
+    },
     {
       "slug": "duero",
       "nombre": "Industrias Duero",
