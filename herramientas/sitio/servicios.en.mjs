@@ -8,6 +8,36 @@ import { AGENTE_DONDE } from './datos.mjs';
 const WEB = ['Reply within one business day', 'Written proposal', 'Domain in your name', 'You talk to the people who build it'];
 const AROUND = ['Reply within one business day', 'Written proposal', 'In English and Spanish', 'Coordinated by Santiago and Damián'];
 
+// Sources for the figures in the visual pieces (visuales.mjs), checked on each page on 2026-12-18. Readers here are outside
+// Argentina, so the figures are worldwide (or from US surveys, which says so), not Argentine.
+const SRC_SC = ['StatCounter, search engine market share worldwide, November 2026', 'https://gs.statcounter.com/search-engine-market-share'];
+const SRC_SC_MOB = ['StatCounter, mobile search engine market share worldwide, November 2026', 'https://gs.statcounter.com/search-engine-market-share/mobile/worldwide'];
+const SRC_SC_DEV = ['StatCounter, desktop vs mobile vs tablet worldwide, November 2026', 'https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet'];
+const SRC_DR = ['DataReportal, “Digital 2027 Global Overview Report” (October 2026; brand research and WhatsApp use from GWI surveys of online adults)', 'https://datareportal.com/reports/digital-2027-global-overview-report'];
+const SRC_GBP = ['Google Business Profile Help', 'https://support.google.com/business/answer/10515606?hl=en'];
+const SRC_BL = ['BrightLocal, “Local Consumer Review Survey 2026”, a survey of US consumers', 'https://www.brightlocal.com/research/local-consumer-review-survey/'];
+const SRC_BAYMARD = ['Baymard Institute: average of 50 studies and a survey of US online shoppers', 'https://baymard.com/lists/cart-abandonment-rate'];
+const FIG_GOOGLE = { valor: '91.08%', de100: 91, texto: 'of searches worldwide happen on Google', aria: '91 out of 100 searches worldwide happen on Google' };
+const FIG_GOOGLE_MOB = { valor: '96.31%', de100: 96, texto: 'of searches on phones, also on Google', aria: '96 out of 100 searches on phones worldwide happen on Google' };
+const FIG_MOBILE = { valor: '60.9%', de100: 61, texto: 'of web visits worldwide come from phones', aria: '61 out of 100 web visits worldwide come from phones' };
+const FIG_SOCIAL = { valor: '69.9%', de100: 70, texto: 'of the world’s population uses social media (5.81 billion user identities)', aria: '70 out of 100 people in the world use social media' };
+const FIG_SOCIAL_BUY = { valor: '41.8%', de100: 42, texto: 'of online adults turn to social networks when evaluating a purchase', aria: '42 out of 100 online adults turn to social networks when evaluating a purchase' };
+const FIG_WHATSAPP = { valor: '54.9%', de100: 55, texto: 'of online adults used WhatsApp in the past month', aria: '55 out of 100 online adults used WhatsApp in the past month' };
+const FIG_AI = { valor: '45%', de100: 45, texto: 'of US consumers already use ChatGPT or another AI to find local businesses', aria: '45 out of 100 US consumers use ChatGPT or another AI to find local businesses' };
+const PIECES = [
+  ['/assets/img/marca/ig-oyrsa.webp', 'Maná post: OYRSA’s website, before and after'],
+  ['/assets/img/marca/ig-ribbly.webp', 'Maná post: Ribbly’s website on desktop and mobile'],
+  ['/assets/img/marca/ig-florencia-passini.webp', 'Maná post: Florencia Passini’s website on mobile'],
+  ['/assets/img/marca/ig-polackio.webp', 'Maná post: Polackio’s website on desktop and mobile'],
+];
+const PIECES_LINK = '<a href="https://www.instagram.com/manaestudio.ar/" target="_blank" rel="noopener">See more at @manaestudio.ar</a>';
+// The right-hand column of “Starting is risk-free”: what working with us from abroad looks like (no monthly plan here).
+const REMOTE = { titulo: 'Working with us from abroad', items: [
+  'Everything stays in your name: domain, listings and accounts.',
+  'In English, Spanish or both.',
+  'Fully remote: by video call or in writing, whichever you prefer.',
+] };
+
 export const PAGINAS_EN = {
   'diseno-web': {
     titulo: 'Custom web design for companies, done remotely | Maná',
@@ -17,7 +47,19 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like a quote for a new website.',
     datos: WEB,
     bloques: [
+      { h: 'Your clients search from their phones', p: ['More than 60% of web visits worldwide come from phones, and nine out of ten searches happen on Google. If you don’t have a website, or yours looks wrong on a phone, that client goes to the first business that has one.'],
+        visual: { tipo: 'cifras', items: [FIG_MOBILE, FIG_GOOGLE], fuentes: [SRC_SC_DEV, SRC_SC] } },
       { h: 'Who is it for?', p: ['Companies and professionals without a website, or with one built on a template that no longer fits. We work mostly with architecture, construction, healthcare, real estate, solar energy, restaurants and services. Each industry has its own guide to what the website needs: see the <a href="/en/rubros/">industries we work with</a>.'] },
+      { h: 'How your website changes', p: ['From a template that could belong to anyone to a website that says what you do, where and how to reach you on the very first screen.'],
+        visual: { tipo: 'antes-despues', maqueta: 'web', aviso: 'Illustrative example.',
+          desc: 'Before: a template website with a slider that says “Welcome to our website” and copy that says “We are a leading company with years of experience”, with no services and no button to get in touch. After: the first screen says “Your dentist downtown”, with the treatments, a button to book on WhatsApp, 4.8 stars from 126 Google reviews and the services one tap away.',
+          notas: [
+            ['What you do and where, on the first screen', 'No “Welcome”: the service and the area as soon as they land.'],
+            ['A button straight to WhatsApp', 'With the message already written, always at hand.'],
+            ['Your reviews in plain sight', 'The proof that clinches it, right next to the button.'],
+            ['A page for each service', 'So whoever searches for one finds it on Google.'],
+          ] },
+        cta: 'I want my website' },
       { h: 'What’s included', lista: [
         ['Structure and copy', 'We work out which pages you need and write them with your facts: what you do, where, for whom and how to hire you.'],
         ['Your own design', 'With your logo, colors and photos, laid out around what people look for in your industry.'],
@@ -26,6 +68,15 @@ export const PAGINAS_EN = {
         ['Ready for Google', 'Titles, descriptions, speed, sitemap and structured data for search engines and AI assistants.'],
         ['Domain and certificate', 'We help you register the domain in your name and publish the site over HTTPS.'],
       ] },
+      { h: 'A template versus a custom website', p: ['Both are “a website”. The difference is what happens when someone lands on it.'],
+        visual: { tipo: 'compara', cab: ['', 'A template', 'A Maná website'], filas: [
+          ['Design', 'The same as thousands of sites', 'Your brand, built for your industry'],
+          ['Copy', '“Welcome”, “industry leaders”', 'What you do, where and how to hire you'],
+          ['Phone', 'Adapts as best it can', 'Designed for the phone first'],
+          ['Speed', 'Slowed down by plugins', 'Light, with no plugins it doesn’t need'],
+          ['Inquiries', 'A form nobody checks', 'Straight to your WhatsApp or inbox'],
+          ['Google', 'Not prepared', 'Titles, structured data and sitemap ready'],
+        ] } },
       { h: 'How we work remotely', pasos: [
         ['A short call', 'You tell us about the company, what you have and what you need. We also work fully in writing if you prefer.'],
         ['A written proposal', 'Scope, price, timeline and who owns what.'],
@@ -33,6 +84,17 @@ export const PAGINAS_EN = {
         ['Launch', 'Once you approve it, we publish it on your domain.'],
       ] },
       { h: 'How much does it cost?', p: ['It depends on how many pages it has, which features it needs (bookings, quote builder, catalog, languages) and whether the copy and photos exist. Tell us about the project and you’ll get a written proposal.', 'If your business is in Argentina, the website can also come included in our <a href="/en/monthly-plan/">monthly plan</a>.'] },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'The domain in your name from day one.',
+            'A written proposal with scope, price and timeline.',
+            'Your own design: no purchased templates.',
+            'You talk to the people who build it: Santiago and Damián.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
     ],
     proyectosT: 'Websites built from scratch',
     proyectos: ['florencia-passini', 'polackio', 'bramanti-arquitectos'],
@@ -42,7 +104,7 @@ export const PAGINAS_EN = {
       ['Can I edit it myself?', 'Yes, if you ask for it at the start. We prepare the parts you’ll change often, such as projects, products or news.'],
       ['Who owns the website?', 'You do, once it’s paid for, and we can transfer the code to your account. The domain is in your name from day one.'],
       ['Which time zone do you work in?', 'Argentina, UTC−3. Our working day overlaps with the Americas and with the morning in Europe.'],
-      ['Will it rank first on Google?', 'Nobody can promise that. We build it properly: one search per page, fast loading and copy that answers what people ask. Reviews, links and new content add up over time.'],
+      ['Will it show up on Google?', 'Yes: we build it for that, with one search per page, fast loading and copy that answers what people ask. Reviews, links and new content push it further over time, and with <a href="/en/services/local-seo/">local SEO</a> we target the searches in your area.'],
     ],
     cierre: 'Shall we start on your website?',
   },
@@ -62,14 +124,38 @@ export const PAGINAS_EN = {
         ['There’s no proof', 'You have good Google reviews and the website doesn’t mention them.'],
         ['It’s hard to reach you', 'The form doesn’t arrive, the phone number can’t be tapped or there’s no chat.'],
       ] },
+      { h: 'Before and after, with real websites', p: ['This is how these companies’ websites looked and how the proposal we built for them turned out. Drag to compare.'],
+        visual: { tipo: 'antes-real', slugs: ['dental-system', 'zonis'], nota: 'These are proposals we built for these companies, not their official sites. Our <a href="/en/proyectos/">projects</a> page has more than 50, each with its own write-up.' },
+        cta: 'I want my redesign' },
+      { h: 'Most of your visitors are on a phone', p: ['If your website was built with a desktop in mind, more than half of your visitors are seeing it badly: cut-off text, tiny buttons and slow photos. And on phones, almost everyone searches on Google.'],
+        visual: { tipo: 'cifras', items: [FIG_MOBILE, FIG_GOOGLE_MOB], fuentes: [SRC_SC_DEV, SRC_SC_MOB] } },
+      { h: 'Your website today versus redesigned', p: ['What changes, piece by piece, when we rebuild it.'],
+        visual: { tipo: 'compara', cab: ['', 'Your website today', 'Redesigned by Maná'], filas: [
+          ['First screen', 'A slogan or a photo', 'What you do, where, and a button to reach you'],
+          ['Phone', 'Cut-off text and tiny buttons', 'Designed for the phone first'],
+          ['Speed', 'Heavy photos and old plugins', 'Light and fast'],
+          ['Proof', 'Your reviews stay on Google', 'Your reviews and work in plain sight'],
+          ['Contact', 'A form that never arrives', 'WhatsApp or email with the message ready'],
+          ['Google', 'Whatever was left', 'What already brings visits is kept'],
+        ] } },
       { h: 'How we do it', pasos: [
         ['Review', 'We go through your site on desktop and phone: copy, speed, Google and contact options.'],
         ['What to change', 'We show you what’s missing and what to keep. If small fixes are enough, we’ll say so.'],
         ['The new one, in testing', 'We build it at another address. Your current website stays online.'],
         ['A careful switch', 'Once you approve it, we publish it on your domain and redirect the old addresses.'],
       ] },
-      { h: 'See the before and after', p: ['Our <a href="/en/proyectos/">projects</a> page has more than 50 websites, each with its own write-up: how the old one was, what it lacked and what we solved.'] },
       { h: 'How much does a redesign cost?', p: ['It depends on how many pages have to move and how much can be reused. A five-page site with good copy is very different from one with a hundred blog posts. Send us the address and we’ll reply with a written proposal.'] },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'Your current site stays live until you approve the new one.',
+            'Pages that bring you visits from Google are kept or redirected.',
+            'Same domain, and your email keeps working as before.',
+            'A written proposal with scope, price and timeline.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
     ],
     proyectosT: 'Redesigns with their before and after',
     proyectos: ['nan-arquitectos', 'oyrsa', 'industrias-marquino'],
@@ -92,6 +178,18 @@ export const PAGINAS_EN = {
     datos: WEB,
     bloques: [
       { h: 'What is a landing page?', p: ['A page built around a single action. Unlike a company website, it has no sections to wander through: it presents the offer, answers the doubts and leads to one button.', 'It works for launching a product, filling a course or event, testing a new service or receiving paid traffic.'] },
+      { h: 'The decision happens on a phone', p: ['Most web visits come from phones, and anyone who taps an Instagram ad is on one. Four out of ten online adults turn to social networks when deciding what to buy: the page that convinces them on that screen, in seconds, gets the sale.'],
+        visual: { tipo: 'cifras', items: [FIG_MOBILE, FIG_SOCIAL_BUY], fuentes: [SRC_SC_DEV, SRC_DR] } },
+      { h: 'From the home page to a page that sells', p: ['The same ad, two destinations: a home page where the offer is nowhere to be seen, or a page built for that offer that ends in your WhatsApp.'],
+        visual: { tipo: 'antes-despues', maqueta: 'landing', aviso: 'Illustrative example.',
+          desc: 'Before: the ad leads to the home page, with a seven-item menu, a slider that says “Welcome” and a grid of services; the offer doesn’t appear. After: a page for teeth whitening in one session with the December offer, three answers to the usual questions, a five-star review and a button to book on WhatsApp.',
+          notas: [
+            ['The same message as the ad', 'Whoever tapped “whitening” lands on whitening, not on the home page.'],
+            ['Questions answered', 'What people ask before paying, answered on the page.'],
+            ['A review next to the button', 'The proof right where the decision is made.'],
+            ['A single button', 'Nothing to distract them: message you on WhatsApp.'],
+          ] },
+        cta: 'I want my landing page' },
       { h: 'What’s included', lista: [
         ['The message', 'We write the headline, the benefits and the answers to what people ask before paying.'],
         ['Designed for the phone', 'People coming from Instagram open it on their phone, so we design for that screen.'],
@@ -100,8 +198,36 @@ export const PAGINAS_EN = {
         ['Fast loading', 'No heavy plugins: every extra second loses people.'],
         ['Ready to track', 'Set up for the Meta pixel or Google Ads, with the cookie notice it requires.'],
       ] },
+      { h: 'Sending clicks to the home page or to a landing page', p: ['Same clicks, paid the same. What changes is how many end up messaging you.'],
+        visual: { tipo: 'compara', cab: ['', 'To the home page', 'To a landing page'], filas: [
+          ['What they see first', 'A “Welcome” and a menu', 'The offer they saw in the ad'],
+          ['Options', 'Seven sections to wander through', 'A single action'],
+          ['Questions', 'Scattered across the site', 'Answered on the same page'],
+          ['Button', 'At the bottom, under Contact', 'Always in sight'],
+          ['Tracking', 'Visits', 'Inquiries per campaign'],
+        ] } },
+      { h: 'Every campaign, how many inquiries it brought', p: ['How many people arrived, how many tapped the button and how many inquiries came in, week by week.'],
+        visual: { tipo: 'informe', titulo: 'Whitening landing page · December', aviso: 'Example', pasosTitulo: 'From visit to inquiry',
+          pasos: [['Visits from the ad', 1240], ['Taps on the WhatsApp button', 152], ['Inquiries received', 61]],
+          semanas: { titulo: 'Inquiries per week', datos: [['Wk 1', 12], ['Wk 2', 15], ['Wk 3', 16], ['Wk 4', 18]] },
+          nota: { titulo: 'What we change for January', texto: 'The review next to the button drove more taps: we’re testing a second one with a photo and a sticky button on phones.' } } },
       { h: 'Landing page or full website?', p: ['If you sell one thing or need to launch a campaign, a landing page is enough. If you offer several services and want to be found on Google for each, you need a <a href="/en/services/web-design/">company website</a> with a page per service. You can also start with the landing page and add pages later.'] },
       { h: 'How much does it cost?', p: ['It’s the shortest project we do. The price depends on whether the copy has to be written, whether it takes payments and how many versions you need. Tell us what you want to sell and we’ll send a written proposal.'] },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'Designed for the phone, which is where it will be opened.',
+            'The button goes straight to your WhatsApp, with the message already written.',
+            'Ready to track your ads, with its cookie notice.',
+            'A written proposal with price and timeline.',
+          ] },
+          { titulo: 'And if we run your ads', items: [
+            'One landing page per campaign, with the same message as the ad.',
+            'We count inquiries, not clicks.',
+            'The ad accounts stay in your name.',
+          ] },
+        ] },
+        cta: 'Let’s get started' },
     ],
     proyectosT: 'Pages that lead to one action',
     proyectos: ['ribbly', 'fanz', 'florencia-passini'],
@@ -122,6 +248,29 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like a quote for an online store.',
     datos: WEB,
     bloques: [
+      { h: 'Seven out of ten carts never reach checkout', p: ['Across 50 studies, seven out of ten online carts are abandoned before paying, and most shoppers browse on a phone. The store that wins is the one that makes finishing the purchase easy.'],
+        visual: { tipo: 'cifras', items: [
+          { valor: '70.22%', de100: 70, texto: 'of online carts are abandoned before paying (average of 50 studies)', aria: '70 out of 100 online carts are abandoned before paying' },
+          FIG_MOBILE,
+        ], fuentes: [SRC_BAYMARD, SRC_SC_DEV] } },
+      { h: 'From selling in the DMs to selling on its own', p: ['The usual questions, answered before anyone asks: price, size, shipping and how to pay.'],
+        visual: { tipo: 'antes-despues', maqueta: 'tienda', aviso: 'Illustrative example.',
+          desc: 'Before: a customer asks on Instagram for the price, whether it comes in size M and whether you ship to Texas; the reply arrives seven hours later and she doesn’t buy. After: the product page for a linen tee with the price, installments, sizes with stock, the shipping cost to Texas and the checkout button.',
+          notas: [
+            ['Price and installments in plain sight', 'Nobody has to message you to find out what it costs.'],
+            ['Sizes with real stock', 'What’s gone isn’t offered.'],
+            ['Shipping before paying', 'No surprises at the last step.'],
+            ['A clear checkout', 'The money goes straight to your account.'],
+          ] },
+        cta: 'I want my store' },
+      { h: 'Why purchases fall through, and how we prevent it', p: ['Baymard asked online shoppers why they abandoned a purchase. These are the reasons that weigh the most, and what we do in your store for each one.'],
+        visual: { tipo: 'motivos', fuentes: [SRC_BAYMARD], filas: [
+          ['Extra costs too high (shipping, tax, fees)', 40, 'Shipping cost is shown before the payment step.'],
+          ['Delivery was too slow', 20, 'Each shipping option shows its timeframe, plus local pickup if you have it.'],
+          ['Didn’t trust the site with their card', 19, 'A known payment provider, your own domain and your reviews in sight.'],
+          ['The site wanted them to create an account', 18, 'Guest checkout, no account needed.'],
+          ['Checkout was too long or complicated', 17, 'Few steps, designed for the phone.'],
+        ] } },
       { h: 'Platform or custom?', p: ['It’s the first decision and the one that weighs most on the price. We don’t sell a single option: we recommend one based on what you sell.'], tabla: {
         cab: ['', 'Shopify or Tiendanube', 'Custom'],
         filas: [
@@ -139,6 +288,19 @@ export const PAGINAS_EN = {
         ['Product pages for Google', 'Title, description and product data on each one, so it can show up in searches.'],
         ['How to use it', 'We show you how to add products, change prices and see sales.'],
       ] },
+      { h: 'Selling in the DMs or with a store', p: ['What happens to each sale, depending on where it takes place.'],
+        visual: { tipo: 'compara', cab: ['', 'In the DMs', 'With an online store'], filas: [
+          ['Price', 'They have to ask', 'In plain sight, with installments'],
+          ['Stock', '“Let me check”', 'Up to date, by size and color'],
+          ['Shipping', 'Worked out by hand', 'Calculated before paying'],
+          ['Payment', 'Bank transfer and a screenshot on WhatsApp', 'Checkout, straight to your account'],
+          ['Hours', 'Whenever you reply', '24 hours a day'],
+        ] } },
+      { h: 'Every month, how much your store sold', p: ['How many people came in, how many added to cart, how many bought and what we adjust for the next month.'],
+        visual: { tipo: 'informe', titulo: 'Your store · November', aviso: 'Example', pasosTitulo: 'From visit to purchase',
+          pasos: [['Store visits', 3860], ['Added to cart', 412], ['Purchases', 131]],
+          semanas: { titulo: 'Sales per week', datos: [['Wk 1', 27], ['Wk 2', 31], ['Wk 3', 34], ['Wk 4', 39]] },
+          nota: { titulo: 'What we do in December', texto: 'Many carts dropped off at shipping: we’re adding local pickup and free shipping over a set amount.' } } },
       { h: 'A custom example: Ribbly', p: ['<a href="/en/proyectos/ribbly/">Ribbly</a> is a product of ours, up and running. Buyers put together a digital gift in an editor, pay online and send it by link. It has a client portal and an admin dashboard: the kind of store that doesn’t fit a standard platform.'] },
       { h: 'And afterward? We can run it', p: ['A store sells when it’s up to date. If you don’t have the time, we take care of it every month.'], lista: [
         ['Products and prices', 'We add what’s new, remove what’s gone and update prices.'],
@@ -146,6 +308,21 @@ export const PAGINAS_EN = {
         ['Orders in one place', 'A notice for every sale and a simple dashboard to follow them.'],
         ['Improvements', 'We look at where purchases drop off and adjust it.'],
       ], recorrido: true },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'The payment account is yours: the money goes straight to you.',
+            'We recommend the option that suits you, even if it’s the simplest one.',
+            'We show you how to add products, change prices and see sales.',
+            'A written proposal with every cost listed separately.',
+          ] },
+          { titulo: 'And if we run it', items: [
+            'Products and prices, always up to date.',
+            'Offers for each season, with their social media pieces.',
+            'We look at where purchases drop off and fix it.',
+          ] },
+        ] },
+        cta: 'Let’s get started' },
     ],
     proyectosT: 'To see and browse',
     proyectos: ['ribbly', 'polackio'],
@@ -166,6 +343,15 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like a quote for a custom platform.',
     datos: WEB,
     bloques: [
+      { h: 'From spreadsheets to a system of your own', p: ['The same information, scattered across spreadsheets and chats, or on a single screen that sends reminders by itself.'],
+        visual: { tipo: 'antes-despues', maqueta: 'panel', aviso: 'Illustrative example.',
+          desc: 'Before: a spreadsheet called bookings_FINAL_v3.xlsx with clients, days and payments typed by hand, cells marked red and yellow and four tabs. After: a dashboard with 18 bookings today, 3 to confirm, 2 payments due and 5 new clients, a list of upcoming bookings with their status and reminders sent at 9 am.',
+          notas: [
+            ['Everything on one screen', 'Today’s bookings, payments and clients, without opening three files.'],
+            ['Clear statuses', 'Who confirmed, who paid and who’s missing, at a glance.'],
+            ['Automatic reminders', 'Reminders and confirmations go out on their own.'],
+          ] },
+        cta: 'I want my system' },
       { h: 'What we can build', lista: [
         ['Client portal', 'Each client signs in and sees their orders, documents or progress.'],
         ['Bookings', 'A calendar with your hours, confirmations and reminders.'],
@@ -174,6 +360,14 @@ export const PAGINAS_EN = {
         ['Integrations', 'With payments, invoicing or the systems you already use.'],
       ] },
       { h: 'Platforms of our own', p: ['<strong><a href="/en/proyectos/fitcore/">FitCore</a></strong>, gym software with members, fees, attendance and a client portal. <strong><a href="/en/proyectos/mesa-autonoma/">Mesa-Autónoma</a></strong>, a point of sale with a kitchen screen for restaurants that keeps working offline. <strong><a href="/en/proyectos/ribbly/">Ribbly</a></strong>, with an editor, payments, a client portal and an admin dashboard.'] },
+      { h: 'Spreadsheets and messages, or a system of your own', p: ['What changes in your team’s day to day.'],
+        visual: { tipo: 'compara', cab: ['', 'Spreadsheets and messages', 'A system of your own'], filas: [
+          ['Where the information lives', 'In spreadsheets, chats and paper', 'In one place, with permissions per person'],
+          ['Bookings and orders', 'Typed in by hand', 'Entered by the client, or by your team in one click'],
+          ['Reminders', 'One by one, on WhatsApp', 'Automatic'],
+          ['Errors', 'Different versions of the same file', 'Each piece of data, entered once'],
+          ['From a phone', 'Hard', 'In the browser, on any screen'],
+        ] } },
       { h: 'How we start', pasos: [
         ['Understand how you work today', 'You show us the spreadsheet, the messages or the paper. The system you need is in there.'],
         ['A short first version', 'We define the minimum that already saves you time, with its price and timeline in writing.'],
@@ -181,6 +375,21 @@ export const PAGINAS_EN = {
         ['Add in stages', 'Each new feature is quoted separately, once the first version is in use.'],
       ] },
       { h: 'Why a small studio?', p: ['You talk to the people who write the code, so nothing gets lost between a salesperson and a developer. The limit is also clear: we take few projects at a time, and if yours needs a bigger team we’ll say so.'] },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'A short first version, with price and timeline in writing.',
+            'You test it with real cases before relying on it.',
+            'It runs in the browser: nothing to install.',
+            'If an existing tool does the job for less, we’ll tell you.',
+          ] },
+          { titulo: 'And afterward', items: [
+            'With a one-time payment, we transfer the code to you.',
+            'It grows in stages, once the first part is in use.',
+            'It connects with payments and the tools you already use.',
+          ] },
+        ] },
+        cta: 'Let’s get started' },
     ],
     proyectosT: 'Platforms and systems',
     proyectos: ['fitcore', 'mesa-autonoma', 'ribbly'],
@@ -203,11 +412,29 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like help with my Google Business Profile.',
     datos: AROUND,
     bloques: [
-      { h: 'Who is it for?', p: ['Businesses with a shop, practice or office, or that serve an area: the ones people choose by looking at the map.'], checks: [
+      { h: 'When people look for you, they look on Google', p: ['Nine out of ten searches worldwide happen on Google, and on phones almost all of them. The first thing that shows up when someone looks for your business, or for what you do nearby, is your listing: hours, photos, reviews and the buttons to call you.'],
+        visual: { tipo: 'cifras', items: [FIG_GOOGLE, FIG_GOOGLE_MOB], fuentes: [SRC_SC, SRC_SC_MOB] } },
+      { h: 'Sound familiar?', p: ['Businesses with a shop, practice or office, or that serve an area: the ones people choose by looking at the map.'], checks: [
         'People look you up and find old opening hours or a phone number you no longer use.',
         'The latest photo is years old, or a client uploaded it.',
         'Your competitors show up on the map and you don’t.',
       ] },
+      { h: 'How your listing changes', p: ['From a half-finished listing to one that shows the place, says when you’re open and leads straight to your website and to booking.'],
+        visual: { tipo: 'antes-despues', maqueta: 'ficha', aviso: 'Illustrative example.',
+          desc: 'Before: a listing with no photos, 4.1 stars, hours not confirmed, only call and directions buttons and no updates. After: photos of the place, 4.8 stars, open until 7 pm, buttons to call, get directions, visit the website and book, and an update from 3 days ago about Saturday appointments.',
+          notas: [
+            ['Photos that show the place', 'Your premises, your team and your work, so people know you before they walk in.'],
+            ['Details and hours up to date', 'Holidays included: nobody arrives to find you closed.'],
+            ['Buttons to your website and to booking', 'One tap and they’re on the right page of your site, or booking.'],
+            ['Updates every month', 'Two a month, so it’s clear the business is active.'],
+          ] },
+        cta: 'I want my listing like this' },
+      { h: 'A complete listing brings more clients', p: ['Google says so: compared with an incomplete listing, a complete one makes more people trust you, visit you and consider buying from you.'],
+        visual: { tipo: 'veces', base: 'Incomplete listing', con: 'Complete listing', fuentes: [SRC_GBP], filas: [
+          ['Consider you a reputable business', 2.7, '2.7 times more'],
+          ['Visit you', 1.7, '70% more'],
+          ['Consider buying from you', 1.5, '50% more'],
+        ] } },
       { h: 'What’s included', lista: [
         ['A complete listing', 'Categories, hours, services, service area and the same details as on your website and social accounts.'],
         ['Photos that show the work', 'Selected and ordered from what you send us, with a list of the ones worth taking.'],
@@ -215,16 +442,40 @@ export const PAGINAS_EN = {
         ['Connected to your website', 'The link goes to the right page, not just to the homepage.'],
         ['The numbers', 'Each month you see calls, website visits and direction requests.'],
       ] },
+      { h: 'Leaving it as it is, or putting it to work', p: ['What changes in your listing, piece by piece, when we look after it.'],
+        visual: { tipo: 'compara', cab: ['', 'Left as it is', 'With Maná'], filas: [
+          ['Details and hours', 'The ones from when you created it', 'Up to date, holidays included'],
+          ['Photos', 'Whatever a customer uploaded', 'Your premises, team and work, in order'],
+          ['Updates', 'None', 'Two a month'],
+          ['Website button', 'To the home page, or none', 'To the right page of your site'],
+          ['Numbers', 'You never look', 'Calls, visits and directions, every month'],
+        ] } },
       { h: 'How we work', pasos: [
         ['Review', 'We go through your listing and compare it with the ones shown next to it.'],
         ['Correction', 'We complete and fix the details, and help with verification if it’s needed.'],
         ['Photos and services', 'We add what’s missing so people understand what you do before they click.'],
         ['Every month', 'Updates, changes to your hours and a report with the numbers.'],
       ] },
+      { h: 'Every month, how many people chose you from Google', p: ['A one-page report with what people did with your listing: how often you appeared, how many called, how many asked for directions and how many visited your website.'],
+        visual: { tipo: 'informe', titulo: 'Your Google listing · March', aviso: 'Example', embudo: false, pasosTitulo: 'What people did with your listing',
+          pasos: [['Times you appeared in searches and maps', 3140], ['Calls', 74], ['Direction requests', 121], ['Website visits', 96]],
+          semanas: { titulo: 'Calls per week', datos: [['Wk 1', 14], ['Wk 2', 17], ['Wk 3', 19], ['Wk 4', 24]] },
+          nota: { titulo: 'What we do in April', texto: 'The team photos were the most viewed: we’re adding three more and an update about Saturday appointments.' } } },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'The listing is yours: we’re added as managers and you can remove us anytime.',
+            'The same details on Google, on your website and on your social media.',
+            'Two updates a month, every month.',
+            'A monthly report with calls, website visits and direction requests.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
       { h: 'How it connects to your website', p: ['The listing sends people to your website, and your website confirms to Google where you are and what you do. <a href="/en/services/google-reviews/">Reviews</a> and <a href="/en/services/local-seo/">local SEO</a> pages complete what someone sees when they search nearby.'], recorrido: true },
     ],
     faq: [
-      ['Can you guarantee the top spot on the map?', 'No, and be wary of anyone who does: Google decides the order. We work on what depends on you: complete details, photos, reviews and a website that says what you do and where.'],
+      ['Will I show up first on the map?', 'That’s the goal, and we work on everything Google looks at: complete details, photos, reviews and a website that says what you do and where. Every month we show you where you stand, with your listing’s numbers.'],
       ['Do I have to give you my password?', 'No. You add us as managers from your account and can remove us whenever you like. The listing stays yours.'],
       ['What if I don’t have a listing yet?', 'We create it and guide you through the verification Google asks for.'],
       ['Does it work without a physical shop?', 'Yes. If you serve an area, the listing can show it without publishing your address.'],
@@ -241,11 +492,22 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like to show up on Google in my area.',
     datos: AROUND,
     bloques: [
-      { h: 'Who is it for?', p: ['Businesses that serve an area and depend on being found: practices, workshops, studios, contractors, trades and shops.'], checks: [
+      { h: 'Your next clients are already searching', p: ['People who don’t know you don’t search for your name: they search for “orthodontist near me” or “electrician in Austin”. And they almost always do it on Google. If your website has no page for that, another business gets the client.', 'More and more people also ask ChatGPT and other AI assistants, which read the same pages to make recommendations.'],
+        visual: { tipo: 'cifras', items: [FIG_GOOGLE, FIG_GOOGLE_MOB, FIG_AI], fuentes: [SRC_SC, SRC_SC_MOB, SRC_BL] } },
+      { h: 'Sound familiar?', p: ['Businesses that serve an area and depend on being found: practices, workshops, studios, contractors, trades and shops.'], checks: [
         'If you search your name, you show up. If you search your service and your city, you don’t.',
         'Your website has a single “services” page with everything together.',
         'You work in several areas and the website doesn’t name any.',
       ] },
+      { h: 'How people find you', p: ['The same search, before and after: your business on the map and a page of yours that answers exactly what they looked for.'],
+        visual: { tipo: 'antes-despues', maqueta: 'busqueda', aviso: 'Illustrative example.',
+          desc: 'Before: searching “orthodontist near me” shows other clinics on the map and in the results, and your clinic doesn’t appear. After: your clinic appears on the map with 4.8 stars and in the results with an orthodontics page and links to aligners, insurance and booking.',
+          notas: [
+            ['On the map', 'With a complete listing and reviews, among the businesses Google shows nearby.'],
+            ['A page for that search', 'What you do, where, how and how to book, with a title that says exactly that.'],
+            ['Links to your other pages', 'Each service with its own page, so whoever lands finds everything.'],
+          ] },
+        cta: 'I want to show up' },
       { h: 'What’s included', lista: [
         ['The searches that matter', 'We look at how people search for what you do and choose where to start.'],
         ['One page per service', 'Each answers what it is, how it’s done, where and how to get it. Google shows pages, not whole websites.'],
@@ -254,13 +516,37 @@ export const PAGINAS_EN = {
         ['Profile and reviews', 'The same details on the website and on your <a href="/en/services/google-business-profile/">Google listing</a>, and a steady request for <a href="/en/services/google-reviews/">reviews</a>.'],
         ['New content', 'Pages or articles that answer what people ask before hiring you.'],
       ] },
-      { h: 'How long does it take?', p: ['Months, not weeks. A new page has to be found, read and compared with the ones already there. The Google profile and reviews usually move sooner, so we start there.', 'We don’t promise a position either: Google sets the order, and it changes with who is searching and from where. Each month we show you which searches brought people and to which page.'] },
+      { h: 'A regular website versus one that wins clients', p: ['Both can look nice. The difference is what Google finds inside.'],
+        visual: { tipo: 'compara', cab: ['', 'A regular website', 'With local SEO'], filas: [
+          ['People find you by', 'Your name', 'What you do and where'],
+          ['Pages', 'Home, services and contact', 'One per service and one per area'],
+          ['What Google reads', 'Little copy and no area', 'What you do, where, how and the usual questions'],
+          ['Google listing', 'Separate', 'With the same details as the website'],
+          ['Numbers', 'Nobody looks', 'Searches, visits and inquiries, every month'],
+        ] } },
+      { h: 'When will I see results?', p: ['Your Google listing and reviews move first, so that’s where we start. New pages gain ground month by month, and every page you add is one more door for clients to walk through.', 'Each monthly report shows which searches you appear in, how many visits each page brings and what we’ll do next.'] },
       { h: 'How we work', pasos: [
         ['Where you stand', 'We note which searches you show up in, with which page and how many visits they bring.'],
         ['The page map', 'We define which page answers each search, without two competing with each other.'],
         ['Write and publish', 'In English, Spanish or both, with your facts and photos. You review it first.'],
         ['Measure and continue', 'We see what worked and choose the next page.'],
       ] },
+      { h: 'Every month, how many clients Google brought you', p: ['From search to inquiry: how often you appeared, how many visited, how many tapped WhatsApp or call and how many inquiries came in.'],
+        visual: { tipo: 'informe', titulo: 'SEO report · March', aviso: 'Example', pasosTitulo: 'From search to inquiry',
+          pasos: [['Times you appeared on Google', 12400], ['Visits from Google', 538], ['Taps on WhatsApp or call', 61], ['Inquiries received', 24]],
+          semanas: { titulo: 'Visits from Google per month', datos: [['Jan', 212], ['Feb', 341], ['Mar', 538]] },
+          nota: { titulo: 'What we do in April', texto: 'The orthodontics page already brings half the visits: in April we add one for aligners and an article on the usual questions before a first visit.' } } },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'Pages with your details and photos: nothing copied from another business.',
+            'You review everything before it goes live.',
+            'A monthly report with the searches you appear in and what each page brings.',
+            'Replies within one business day, Monday to Friday.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
       { h: 'How it connects to your website', p: ['Local SEO happens inside your website. If yours doesn’t let you add pages or is slow, a <a href="/en/services/website-redesign/">redesign</a> comes first.'], recorrido: true },
     ],
     faq: [
@@ -281,12 +567,24 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like to run ads on Google or Instagram.',
     datos: AROUND,
     bloques: [
-      { h: 'Who is it for?', p: ['Businesses with the basics in place that want more inquiries for a specific service.'], checks: [
+      { h: 'Your clients, one ad away', p: ['Seven out of ten people in the world use social media, and four out of ten online adults turn to social networks when deciding what to buy. On Google you reach the people already searching for what you do. What decides whether they message you is where the ad takes them.'],
+        visual: { tipo: 'cifras', items: [FIG_SOCIAL, FIG_SOCIAL_BUY, FIG_GOOGLE], fuentes: [SRC_DR, SRC_SC] } },
+      { h: 'Sound familiar?', p: ['Businesses with the basics in place that want more inquiries for a specific service.'], checks: [
         'You’ve tapped “Boost” on Instagram and don’t know whether it worked.',
         'You pay for ads that lead to your homepage.',
         'You need to fill a calendar, a season or a new service.',
       ] },
-      { h: 'Should you start here?', p: ['Almost never. If the website doesn’t explain what you do, or nobody answers messages, ads bring people who leave. First comes the website, Google and the replies; ads are added once that works. If you already have all of it running, we can start right away.'] },
+      { h: 'From the click to the inquiry', p: ['The difference between spending and winning clients: an ad that answers what people searched for and a page that ends in your WhatsApp.'],
+        visual: { tipo: 'antes-despues', maqueta: 'anuncio', aviso: 'Illustrative example.',
+          desc: 'Before: a boosted Instagram post with the word PROMO and a Learn more button that leads to the website’s home page; 312 likes and no idea how many inquiries it brought. After: a Google ad for dental implants that leads to an implants page with three benefits and a button to book on WhatsApp; 23 inquiries that week, tracked.',
+          notas: [
+            ['An ad that answers what they searched for', 'Implants downtown, appointments this week: what the person just typed.'],
+            ['A page for that campaign', 'It follows the ad’s message and nothing distracts from it.'],
+            ['A button straight to WhatsApp', 'One tap and they’re already writing to you.'],
+            ['Every inquiry, tracked', 'You know which campaign brought each inquiry and what it cost.'],
+          ] },
+        cta: 'I want my campaign' },
+      { h: 'Ads that land on something ready', p: ['Before spending on ads, we get ready what turns clicks into clients: the website, your Google listing and someone who replies fast. That way every dollar brings inquiries, not visits that leave. If you already have all of that running, we can start right away.'] },
       { h: 'What’s included', lista: [
         ['The campaign', 'On Google, for people already searching, or on Instagram and Facebook, for people who don’t know you yet.'],
         ['One page per campaign', 'A <a href="/en/services/landing-pages/">landing page</a> that follows the ad’s message and ends in a chat or a form.'],
@@ -294,6 +592,14 @@ export const PAGINAS_EN = {
         ['Tracking', 'We count inquiries, not just clicks, with the cookie notice it requires.'],
         ['Adjustments', 'We switch off what doesn’t work, add negative keywords and tell you what we changed.'],
       ] },
+      { h: 'Hitting “Boost” or running a campaign', p: ['Both cost money. Only one tells you how many clients it brought.'],
+        visual: { tipo: 'compara', cab: ['', 'Hitting “Boost”', 'A campaign with Maná'], filas: [
+          ['Who sees it', 'Whoever Instagram picks', 'People searching for what you do, in your area'],
+          ['Where it leads', 'To your profile or home page', 'To a page built for that campaign'],
+          ['What gets measured', 'Likes and reach', 'Inquiries and what each one cost'],
+          ['Adjustments', 'None', 'Every week: what underperforms is switched off'],
+          ['The money', 'Spends itself', 'Capped, and moved to what works best'],
+        ] } },
       { h: 'How payment works', tabla: {
         cab: ['', 'Paid to', 'What it covers'],
         filas: [
@@ -301,12 +607,28 @@ export const PAGINAS_EN = {
           ['Our work', 'Us', 'Setting up, measuring and adjusting the campaigns and their pages'],
         ],
       }, p: ['The ad accounts are in your name. If you stop working with us, you keep them with their full history.'] },
+      { h: 'Every month, what each inquiry cost you', p: ['No reach reports: we show you how often the ad was seen, how many clicked, how many inquiries came in and which campaign performed best.'],
+        visual: { tipo: 'informe', titulo: 'Campaign report · March', aviso: 'Example', pasosTitulo: 'From ad to inquiry',
+          pasos: [['Times the ad was seen', 18400], ['Clicks', 920], ['Inquiries by WhatsApp or form', 46]],
+          semanas: { titulo: 'Inquiries per campaign', datos: [['Implants', 21], ['Braces', 15], ['Cleaning', 10]] },
+          nota: { titulo: 'What we do in April', texto: 'Implants brings almost half the inquiries: we move part of the cleaning budget there and test a new ad for Saturday appointments.' } } },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'The ad accounts in your name, with their full history.',
+            'You pay the ad spend straight to Google or Meta, with the cap you choose.',
+            'A page of its own for each campaign.',
+            'A monthly report with the inquiries and what each one cost.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
       { h: 'How it connects to your website', p: ['The ad brings people and the page turns them into inquiries. That’s why we do both together, and why we look at what happens after the click.'], recorrido: true },
     ],
     faq: [
       ['How much should I spend on ads?', 'It depends on the industry, the area and what a new client is worth to you. We suggest an amount to test and review it with the numbers.'],
       ['Google or Instagram?', 'Google when people already search for what you do, like a repair or a treatment. Instagram and Facebook when it has to be shown first. It often makes sense to start with just one.'],
-      ['Do you guarantee sales?', 'No. We can show you what each inquiry cost and work to improve it, but nobody can guarantee what happens next.'],
+      ['How do I know the ads are working?', 'We count inquiries, not clicks: each month you see how many each campaign brought and what each one cost, and we move the budget to what performs best.'],
       ['Someone already runs my ads.', 'We can take care of the landing pages only and coordinate tracking with them.'],
     ],
     relacionados: ['landing-page', 'seo-local', 'contenido-para-redes'],
@@ -321,11 +643,23 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like you to manage my social media.',
     datos: AROUND,
     bloques: [
-      { h: 'Who is it for?', p: ['Businesses that know they should be on social media but don’t get to it, or post when they can.'], checks: [
+      { h: 'Your clients are already on social media', p: ['Seven out of ten people in the world use social media, four out of ten online adults turn to it when deciding what to buy, and conversations end up on WhatsApp. When someone visits your profile before writing to you, what they find tells them whether you’re active, what you do and how to reach you.'],
+        visual: { tipo: 'cifras', items: [FIG_SOCIAL, FIG_SOCIAL_BUY, FIG_WHATSAPP], fuentes: [SRC_DR] } },
+      { h: 'Sound familiar?', p: ['Businesses that know they should be on social media but don’t get to it, or post when they can.'], checks: [
         'You post when you remember and the account goes quiet for weeks.',
         'People who visit your profile can’t tell what you do or how to write to you.',
         'You have good photos on your phone that you never posted.',
       ] },
+      { h: 'How your profile changes', p: ['From an account nobody looks at to a profile that makes people want to write. This is what we do with your business’s account from the first month.'],
+        visual: { tipo: 'antes-despues', maqueta: 'instagram', aviso: 'Illustrative example.',
+          desc: 'Before: a bio that says “Welcome!! DM for info”, no buttons or highlights, a messy grid and the last post from 7 weeks ago. After: the bio says what the clinic does, where it is and how to book; there are WhatsApp, website and directions buttons, highlights for booking, insurance, team and FAQ, a grid with consistent colors and the last post is from 2 days ago.',
+          notas: [
+            ['A bio that sells', 'What you do, where you are and how to book, in three lines.'],
+            ['One tap and they write', 'Buttons straight to WhatsApp, your website and directions.'],
+            ['Highlights that answer for you', 'Booking, insurance, the team and the usual questions, at hand before anyone asks.'],
+            ['A grid that looks professional', 'Your brand’s colors and type, with posts from this week, not from two months ago.'],
+          ] },
+        cta: 'I want my profile like this' },
       { h: 'What’s included', lista: [
         ['A material guide', 'What to photograph and film on your phone each month, and how. If you’re in Argentina, we come and do it.'],
         ['The calendar', 'What goes out each day, with its image and caption. Nothing is published without your approval.'],
@@ -333,6 +667,15 @@ export const PAGINAS_EN = {
         ['A tidy profile', 'Bio, highlights and links to your website and chat.'],
         ['The month’s numbers', 'What people watched, what they saved and, above all, how many inquiries came in.'],
       ] },
+      { h: 'You run your business, we post', p: ['What now takes your evenings and weekends, done by a team. You’re left with one task: approving the month.'],
+        visual: { tipo: 'compara', cab: ['', 'If you do it yourself', 'With Maná'], filas: [
+          ['What to post', 'Whatever comes to mind', 'Based on what people ask and what you want to sell'],
+          ['Photos and videos', 'With your phone, between clients', 'A guide that tells you exactly what to shoot'],
+          ['Design and captions', 'At night, after closing', 'In your brand’s colors and voice'],
+          ['Posting', 'When there’s a spare moment', 'On the agreed days, without you chasing it'],
+          ['Measuring', 'You check the likes', 'A report with the inquiries that came in'],
+          ['Your part', 'All of the above', 'Approve the month, in one go'],
+        ] } },
       { h: 'How we work', pasos: [
         ['Topics', 'They come from what people ask you and what you want to sell.'],
         ['Material', 'You send photos and clips to a shared folder.'],
@@ -340,6 +683,24 @@ export const PAGINAS_EN = {
         ['Publishing', 'It goes out on the agreed days, in your time zone.'],
         ['Report', 'One page with what happened and what changes next month.'],
       ] },
+      { h: 'Every month, the number that matters: inquiries', p: ['No reports full of likes. We show you how many people saw your account, how many visited your profile, how many tapped WhatsApp and how many inquiries came in. And what we adjust so that more come in next month.'],
+        visual: { tipo: 'informe', titulo: 'Social media report · March', aviso: 'Example',
+          pasos: [['Accounts reached', 4820], ['Profile visits', 612], ['Taps on WhatsApp or the website', 94], ['Inquiries received', 31]],
+          semanas: { titulo: 'Inquiries per week', datos: [['Wk 1', 5], ['Wk 2', 7], ['Wk 3', 8], ['Wk 4', 11]] },
+          nota: { titulo: 'What we do in April', texto: 'Videos with the team brought more people to the profile than product posts: in April we make more videos and the booking highlight moves to the front.' } } },
+      { h: 'Pieces that stop the scroll', p: ['This is how we design: these are posts from Maná’s own Instagram. Yours are made with your brand and your material.'],
+        visual: { tipo: 'piezas', imagenes: PIECES, pie: PIECES_LINK } },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'Nothing is published without your approval.',
+            'Posts on the agreed days, every month.',
+            'A monthly report with the inquiries that came in.',
+            'Replies within one business day, Monday to Friday.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
       { h: 'How it connects to your website', p: ['Every post leads somewhere: a page on your website, your store or your chat. That’s why we plan social media and the website together, with the same voice and colors.'], recorrido: true },
     ],
     faq: [
@@ -360,11 +721,23 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like content for my social media.',
     datos: AROUND,
     bloques: [
-      { h: 'Who is it for?', p: ['Businesses that already have someone to post, or want to do it themselves, and need the pieces ready.'], checks: [
+      { h: 'Where your clients are, your brand has to look good', p: ['Seven out of ten people in the world use social media, and four out of ten online adults use it to decide what to buy. What they see of your business there is what they think of your business: if the pieces look polished and read fast, they write to you.'],
+        visual: { tipo: 'cifras', items: [FIG_SOCIAL, FIG_SOCIAL_BUY], fuentes: [SRC_DR] } },
+      { h: 'Sound familiar?', p: ['Businesses that already have someone to post, or want to do it themselves, and need the pieces ready.'], checks: [
         'Your posts don’t look like each other or like your brand.',
         'You struggle to come up with something to post each week.',
         'You have good products, but the photos and copy don’t show it.',
       ] },
+      { h: 'How a post changes', p: ['From a flyer nobody reads to a carousel that’s understood in two seconds, gets saved and ends in a message.'],
+        visual: { tipo: 'antes-despues', maqueta: 'posteo', aviso: 'Illustrative example.',
+          desc: 'Before: a yellow flyer with “SALE!!!” in red, lots of small text and the caption “Promo!!! dm for info”. After: the cover of a dark blue carousel titled “3 signs you need braces”, a swipe hint, carousel dots and a caption inviting people to book on WhatsApp.',
+          notas: [
+            ['Your brand in every piece', 'The same colors and type: they recognize you before reading your name.'],
+            ['A headline read in two seconds', 'One idea per piece, big and clear.'],
+            ['Carousels that get saved', 'They explain something useful in a few slides, and people come back to them.'],
+            ['A caption that asks for something', 'Every post ends by inviting people to write to you.'],
+          ] },
+        cta: 'I want pieces like this' },
       { h: 'What’s included', lista: [
         ['Carousels', 'To explain, teach or compare something in a few slides.'],
         ['Posts and stories', 'Products, news, common questions and behind the scenes, in each network’s format.'],
@@ -372,6 +745,16 @@ export const PAGINAS_EN = {
         ['Brand templates', 'A system with your colors and fonts so everything looks like one family.'],
         ['Orderly delivery', 'The whole month in one folder, with the date and caption of each piece.'],
       ] },
+      { h: 'Doing it in a rush or doing it right', p: ['What changes in every piece when a team that thinks about selling designs it.'],
+        visual: { tipo: 'compara', cab: ['', 'In a rush', 'With Maná'], filas: [
+          ['Design', 'Every piece different', 'All from the same family, in your brand'],
+          ['Copy', 'Too much, too small, lost', 'A headline read in two seconds'],
+          ['What to post', 'Whatever comes up that week', 'A month planned around what you sell'],
+          ['What it asks for', 'Nothing', 'A message on WhatsApp'],
+          ['Your time', 'Evenings in Canva', 'Review and approve'],
+        ] } },
+      { h: 'Pieces that stop the scroll', p: ['This is how we design: these are posts from Maná’s own Instagram. Yours are made with your brand, your photos and what you sell.'],
+        visual: { tipo: 'piezas', imagenes: PIECES, pie: PIECES_LINK } },
       { h: 'How we work', pasos: [
         ['Identity', 'We start from your brand: colors, fonts and tone. If it isn’t defined, we put it in order.'],
         ['Topics', 'We suggest the month’s topics from what you sell and what people ask.'],
@@ -379,6 +762,17 @@ export const PAGINAS_EN = {
         ['Review', 'We change whatever is needed before publishing.'],
         ['Delivery', 'You get the pieces in each network’s format, or we publish them.'],
       ] },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'The content is yours: what we make for your brand, you keep.',
+            'Changes included before publishing.',
+            'The whole month in one folder, with the date and caption of each piece.',
+            'Replies within one business day, Monday to Friday.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
       { h: 'How it connects to your website', p: ['The content shares your website’s identity, so whoever goes from a post to your site feels they’re in the same place. And what works best on social media gets reused on the website.'], recorrido: true },
     ],
     faq: [
@@ -399,11 +793,23 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like videos for my business.',
     datos: AROUND,
     bloques: [
-      { h: 'Who is it for?', p: ['Businesses that want to show what they do on video without having to learn to edit.'], checks: [
+      { h: 'Your clients spend hours on video apps', p: ['Seven out of ten people in the world use social media, and four out of ten online adults use it to decide what to buy. A twenty-second video shows your place, your people and your work better than any text.'],
+        visual: { tipo: 'cifras', items: [FIG_SOCIAL, FIG_SOCIAL_BUY], fuentes: [SRC_DR] } },
+      { h: 'Sound familiar?', p: ['Businesses that want to show what they do on video without having to learn to edit.'], checks: [
         'You film with your phone but never get around to editing.',
         'Your work is much easier to understand by watching it than by reading about it.',
         'You want to show your product, your project or your place in motion.',
       ] },
+      { h: 'How a video changes', p: ['The same footage, posted as is or edited so people keep watching to the end.'],
+        visual: { tipo: 'antes-despues', maqueta: 'reel', aviso: 'Illustrative example.',
+          desc: 'Before: a dark, tilted 47-second video with no captions. After: a bright 18-second video titled “3 things nobody tells you about braces”, with captions and a caption inviting people to save it.',
+          notas: [
+            ['A hook in the first second', 'It says what it’s about before they scroll past.'],
+            ['Captions throughout', 'It makes sense even with the sound off, on the bus or in a waiting room.'],
+            ['Short and to the point', 'Just enough to tell one thing well.'],
+            ['A caption that invites action', 'Save it, share it or write to you.'],
+          ] },
+        cta: 'I want my videos' },
       { h: 'What’s included', lista: [
         ['Reels and shorts', 'Short vertical videos that say what they’re about in the first seconds.'],
         ['Editing and captions', 'Cuts, pace, licensed music and captions, because many people watch without sound.'],
@@ -411,6 +817,14 @@ export const PAGINAS_EN = {
         ['Videos for your website', 'Moving covers and project tours, light enough not to slow the site down.'],
         ['Every format', 'The same video in vertical, square and horizontal, ready for each network.'],
       ] },
+      { h: 'Posting it as is or editing it right', p: ['What makes a video get watched to the end.'],
+        visual: { tipo: 'compara', cab: ['', 'Posted as is', 'Edited by Maná'], filas: [
+          ['Opening', 'Starts slowly', 'Says what it’s about in the first second'],
+          ['Sound', 'Without volume, it makes no sense', 'Captions throughout'],
+          ['Length', 'Whatever was filmed', 'Short and to the point'],
+          ['Music', 'Whatever was playing', 'Licensed, so you don’t get muted'],
+          ['Formats', 'One', 'Vertical, square and horizontal'],
+        ] } },
       { h: 'How we work', pasos: [
         ['Script', 'We write the idea and the first line.'],
         ['Footage', 'We tell you what to film and how. If you’re in Argentina, we can come and film it.'],
@@ -418,6 +832,17 @@ export const PAGINAS_EN = {
         ['Review', 'You get a version to comment on.'],
         ['Delivery', 'Exported in every format, ready to publish.'],
       ] },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'Licensed music: the network won’t mute or remove your video.',
+            'A draft to adjust before the final delivery.',
+            'Every video in vertical, square and horizontal.',
+            'The videos are yours, to use wherever you want.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
       { h: 'How it connects to your website', p: ['A good video on social media brings people to your website; one on the website makes them stay. We plan them for both places, with the same identity.'], recorrido: true },
     ],
     faq: [
@@ -438,11 +863,26 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like to get more Google reviews.',
     datos: AROUND,
     bloques: [
-      { h: 'Who is it for?', p: ['Businesses people compare on the map before choosing: healthcare, restaurants, beauty, trades, shops and services.'], checks: [
+      { h: 'Before choosing you, they read your reviews', p: ['Almost everyone reads reviews before choosing a local business, most expect the owner to reply and seven out of ten only choose businesses with four stars or more.'],
+        visual: { tipo: 'cifras', items: [
+          { valor: '97%', de100: 97, texto: 'of consumers read reviews for local businesses', aria: '97 out of 100 consumers read reviews for local businesses' },
+          { valor: '89%', de100: 89, texto: 'expect business owners to respond to reviews', aria: '89 out of 100 consumers expect business owners to respond to reviews' },
+          { valor: '68%', de100: 68, texto: 'only use a business with four stars or more', aria: '68 out of 100 consumers only use a business with four stars or more' },
+        ], fuentes: [SRC_BL] } },
+      { h: 'Sound familiar?', p: ['Businesses people compare on the map before choosing: healthcare, restaurants, beauty, trades, shops and services.'], checks: [
         'You’ve been open for years and have fewer reviews than one that opened last year.',
         'Asking feels awkward, or you remember once the client has left.',
         'Some reviews have no reply, and one of them is bad.',
       ] },
+      { h: 'How your reviews change', p: ['From few, old and unanswered to many, recent and all answered: what makes people choose you and not the business next door.'],
+        visual: { tipo: 'antes-despues', maqueta: 'resenas', aviso: 'Illustrative example.',
+          desc: 'Before: 3.9 stars from 7 reviews, a bad one from 8 months ago with no reply and two unanswered reviews. After: 4.8 stars from 126 reviews, the latest from 2 and 5 days ago, each with a response from the owner, and all answered.',
+          notas: [
+            ['More reviews, and a better rating', 'You ask everyone, not only whoever remembers to leave one.'],
+            ['Reviews from this week', 'Recent ones are the ones people look at most.'],
+            ['Each one with a reply', 'In your tone and never copy-pasted, bad ones included.'],
+          ] },
+        cta: 'I want more reviews' },
       { h: 'What’s included', lista: [
         ['A QR code for the counter', 'In your brand’s look, ready to print. It opens the screen to write the review.'],
         ['The link and the message', 'To send after the visit or the delivery, already written, in English or Spanish.'],
@@ -450,22 +890,46 @@ export const PAGINAS_EN = {
         ['Replies', 'To every review, good or bad, in your tone and without copied phrases.'],
         ['Your reviews on the website', 'Shown with a link to Google, so anyone can check them.'],
       ] },
-      { h: 'What we don’t do', p: ['Google can remove reviews and penalize the listing when they’re requested the wrong way. So:'], checks: [
-        'We don’t buy reviews or write them ourselves.',
-        'We don’t offer discounts or gifts in exchange.',
-        'We don’t ask first whether someone is happy and then request it only from them: everyone gets the same request.',
+      { h: 'Reviews Google won’t remove', p: ['We ask for them the way Google allows, so every new review counts and your listing stays safe:'], checks: [
+        'Real reviews from your clients, written by them.',
+        'No discounts or gifts in exchange.',
+        'The same request for everyone, happy or not.',
       ] },
+      { h: 'Waiting for reviews or asking well', p: ['What changes when asking for a review no longer depends on memory.'],
+        visual: { tipo: 'compara', cab: ['', 'Waiting for them', 'With Maná'], filas: [
+          ['When you ask', 'When you remember', 'Always, at the right moment'],
+          ['How', 'Out loud, a little embarrassed', 'With a QR code and a ready-made message'],
+          ['Who leaves one', 'The thrilled or the angry', 'All your clients'],
+          ['Replies', 'Some, late', 'All of them, in your tone'],
+          ['On your website', 'Nowhere', 'Next to the button to contact you'],
+        ] } },
       { h: 'How we work', pasos: [
         ['Where you stand', 'We note how many you have, the rating and how many have no reply.'],
         ['QR code, link and message', 'Ready in the first week, with a short explanation of how to use them.'],
         ['The habit', 'Whoever deals with clients knows when and how to ask. It’s one sentence.'],
         ['Every month', 'You see how many came in, what they say and how the rating moved.'],
       ] },
+      { h: 'Every month, how many new reviews you got', p: ['How many requests went out, how many opened the link and how many new reviews came in, month by month.'],
+        visual: { tipo: 'informe', titulo: 'Reviews · March', aviso: 'Example', pasosTitulo: 'From request to review',
+          pasos: [['Requests sent', 140], ['Opened the link', 71], ['New reviews', 29]],
+          semanas: { titulo: 'New reviews per month', datos: [['Jan', 6], ['Feb', 17], ['Mar', 29]] },
+          nota: { titulo: 'What we do in April', texto: 'Requests sent on WhatsApp the next day work better than the QR code: in April they go out after every appointment.' } } },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'Reviews requested the way Google allows: no risk to your listing.',
+            'QR code, link and message ready in the first week.',
+            'A reply to every review, good or bad.',
+            'A monthly report with your new reviews and your rating.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
       { h: 'How it connects to your website', p: ['Reviews are what settles the decision for someone who has already found you. They count on your <a href="/en/services/google-business-profile/">Google profile</a>, on the map and on the website, close to the contact button.'], recorrido: true },
     ],
     faq: [
       ['Can you remove a bad review?', 'A genuine one can’t be removed. Fake or abusive ones can be reported, and Google decides. A calm, concrete reply to a bad review is also read by whoever is about to choose you.'],
-      ['How many will I get?', 'We can’t promise a number: it depends on how many clients you have and on asking them. What changes is that asking no longer depends on someone remembering.'],
+      ['How many reviews will I get?', 'It depends on how many clients you see. With the QR code at the counter and the message after each visit, you ask everyone, and asking no longer depends on someone remembering.'],
       ['Does it work for other platforms?', 'We start with Google, because that’s what shows when people look you up. If your industry uses another one, we add it to the same message.'],
     ],
     relacionados: ['perfil-de-google', 'seo-local', 'bots-de-whatsapp'],
@@ -480,11 +944,22 @@ export const PAGINAS_EN = {
     wa: 'Hi Maná, I’d like an AI agent for my business.',
     datos: AROUND,
     bloques: [
-      { h: 'Who is it for?', p: ['Businesses that get many inquiries and lose some by replying late.'], checks: [
+      { h: 'People write when you’re not around', p: ['More than half of online adults used WhatsApp last month, and they write whenever it occurs to them: at night, on Sunday, on the bus. Whoever replies first gets the booking.'],
+        visual: { tipo: 'horas', abre: 9, cierra: 18, fuentes: [['DataReportal, “Digital 2027 Global Overview Report”: 54.9% of online adults used WhatsApp in the past month (GWI survey)', SRC_DR[1]]] } },
+      { h: 'Sound familiar?', p: ['Businesses that get many inquiries and lose some by replying late.'], checks: [
         'You answer the same thing twenty times a day: hours, address, services.',
         'People write at night or over the weekend and you reply the next day.',
         'Appointments are written down by hand and some are missed without notice.',
       ] },
+      { h: 'How a late-night inquiry changes', p: ['The same question at 11:14 pm. In one case the client books elsewhere; in the other, they leave with the appointment booked.'],
+        visual: { tipo: 'antes-despues', maqueta: 'chat', aviso: 'Illustrative example.',
+          desc: 'Before: at 11:14 pm a client asks whether there’s an appointment tomorrow; the reply arrives at 10:32 am the next day and the client says they already found one elsewhere. After: at 11:14 pm the automated assistant replies at once with three times, the client picks 12 and is booked, with a reminder in the morning.',
+          notas: [
+            ['Always online', 'At night, on Sundays and on holidays.'],
+            ['Replies at once, and says it’s automated', 'With real times from your calendar.'],
+            ['Books and reminds', 'It takes the booking and sends a reminder so it isn’t missed.'],
+          ] },
+        cta: 'I want my agent' },
       { h: 'What’s included', lista: [
         ['Trained on your information', 'What you offer, where, when, how to pay and what people always ask. It answers with that and nothing else.'],
         ['It says it’s automatic', 'In its first message. Nobody thinks they’re talking to you.'],
@@ -494,6 +969,14 @@ export const PAGINAS_EN = {
         ['Everything in sight', 'You see every conversation and can take over any of them.'],
       ] },
       { h: 'Where does it reply?', p: [AGENTE_DONDE.en, 'Appointment reminders over WhatsApp depend on that same approval.'] },
+      { h: 'Replying yourself or having an agent', p: ['What happens to each inquiry, depending on who replies.'],
+        visual: { tipo: 'compara', cab: ['', 'You reply', 'With the agent'], filas: [
+          ['At 11 pm', 'The next day, if you remember', 'Right away'],
+          ['The usual questions', 'Twenty times a day', 'It answers them, with your details'],
+          ['Bookings', 'Written down by hand', 'Taken and added to Google Calendar'],
+          ['Reminders', 'None: the appointment gets missed', 'A message 24 hours before'],
+          ['When a person is needed', 'You’re already there', 'It hands you the chat with everything said so far'],
+        ] } },
       { h: 'How we work', pasos: [
         ['Gathering questions', 'We collect the ones you get most and how you answer them today.'],
         ['The limits', 'We define what it handles alone, what it can’t say and when it hands over.'],
@@ -502,6 +985,22 @@ export const PAGINAS_EN = {
         ['On WhatsApp', 'We handle the process with Meta and switch it on once your number is approved.'],
         ['Every month', 'We read the conversations and correct what it got wrong or didn’t know.'],
       ] },
+      { h: 'Every month, how many inquiries it handled', p: ['How many conversations it answered, how many were outside your hours, how many bookings it took and how many it handed to you.'],
+        visual: { tipo: 'informe', titulo: 'Your agent · March', aviso: 'Example', embudo: false, pasosTitulo: 'What the agent handled',
+          pasos: [['Conversations answered', 248], ['Outside business hours', 131], ['Bookings taken', 57], ['Handed to a person', 19]],
+          semanas: { titulo: 'Bookings per week', datos: [['Wk 1', 11], ['Wk 2', 13], ['Wk 3', 15], ['Wk 4', 18]] },
+          nota: { titulo: 'What we adjust in April', texto: 'Many people asked about insurance: we added the full list and the agent now answers it without handing it over.' } } },
+      { h: 'Starting is risk-free',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'We guarantee', oscuro: true, items: [
+            'It says it’s automated from the first message.',
+            'It answers only with your details: if it doesn’t know, it hands you the chat.',
+            'You see every conversation and can take over any of them.',
+            'Every month we read the conversations and fix whatever needs it.',
+          ] },
+          REMOTE,
+        ] },
+        cta: 'Let’s get started' },
       { h: 'How it connects to your website', p: ['Your website, social accounts and Google listing all end in a message. The agent is what happens next: that the inquiry doesn’t wait until tomorrow.'], recorrido: true },
     ],
     faq: [

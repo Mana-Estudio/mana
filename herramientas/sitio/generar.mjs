@@ -177,7 +177,7 @@ function bloque(b, actual, en, ctx = {}) {
   const ancho = `${b.planes ? `\n<div class="sv-ancho">${planes({ en })}</div>` : ''}${b.condiciones ? `\n<div class="sv-ancho">${condiciones({ en })}</div>` : ''}`;
   // En las tablas de situaciones, lo que va arriba es el texto; en la de pagos, después.
   // Con `visual` (visuales.mjs), la pieza va debajo, a todo el ancho.
-  const vz = b.visual ? `<div class="sv-vz">${visual(b.visual)}</div>` : '';
+  const vz = b.visual ? `<div class="sv-vz">${visual(b.visual, en)}</div>` : '';
   // Con `cta`, un pedido de contacto al final del bloque (el mismo formulario y el mismo WhatsApp que arriba).
   const cta = b.cta && ctx.hablemos ? `<div class="sv-cta-mid">${botonForm(ctx.hablemos, b.cta, true, en)}${botonWa(en ? 'Message us on WhatsApp' : 'Escribinos por WhatsApp', ctx.wa)}</div>` : '';
   return `<section class="sv-block${vz ? ' sv-block--vz' : ''}" data-m="reveal"><h2 class="d">${esc(b.h)}</h2><div class="sv-body lg-body">${p}${checks}${lista}${pasos}${tabla}</div>${vz}${cta}</section>${ancho}${franja}`;
