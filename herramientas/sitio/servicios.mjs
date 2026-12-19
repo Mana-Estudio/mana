@@ -8,7 +8,43 @@
 // servicios» de esa página), `cierre` (el título del recuadro final) y `datos` (lo que va debajo del título).
 // En qué plan viene incluido cada uno no se escribe acá: sale de datos.mjs (SERVICIOS.plan).
 
-import { AGENTE_DONDE } from './datos.mjs';
+import { AGENTE_DONDE, PLAN } from './datos.mjs';
+
+// Fuentes de las cifras de las piezas visuales (visuales.mjs), comprobadas en cada página el 2026-12-18. Si se
+// actualiza un dato, se cambia acá y en el texto que lo nombra.
+const FUENTE_DR = ['DataReportal, «Digital 2027: Argentina» (Instagram y Facebook: alcance publicitario entre mayores de 18, fines de 2026; WhatsApp: encuesta de GWI, segundo trimestre de 2026)', 'https://datareportal.com/reports/digital-2027-argentina'];
+const FUENTE_DR_ADS = ['DataReportal, «Digital 2027: Argentina» (alcance publicitario de cada plataforma, fines de 2026)', 'https://datareportal.com/reports/digital-2027-argentina'];
+const FUENTE_SC = ['StatCounter, uso de buscadores en Argentina, noviembre de 2026', 'https://gs.statcounter.com/search-engine-market-share/all/argentina'];
+const FUENTE_GOOGLE_FICHA = ['Google, Ayuda de Perfil de Negocio', 'https://support.google.com/business/answer/10515606?hl=es'];
+const FUENTE_BL = ['BrightLocal, «Local Consumer Review Survey 2026», encuesta a consumidores de Estados Unidos', 'https://www.brightlocal.com/research/local-consumer-review-survey/'];
+const CIFRAS_GOOGLE = [
+  { valor: '94,07 %', de100: 94, texto: 'de las búsquedas en Argentina se hacen en Google', aria: '94 de cada 100 búsquedas en Argentina se hacen en Google' },
+  { valor: '99,49 %', de100: 99, texto: 'de las búsquedas desde el celular, también en Google', aria: '99 de cada 100 búsquedas desde el celular en Argentina se hacen en Google' },
+];
+const CIFRAS_REDES = [
+  { valor: '88,2 %', de100: 88, texto: 'de los adultos en Argentina usa Instagram', aria: '88 de cada 100 adultos en Argentina usan Instagram' },
+  { valor: '83,5 %', de100: 84, texto: 'de los adultos en Argentina usa Facebook', aria: 'Unos 84 de cada 100 adultos en Argentina usan Facebook' },
+];
+const PIEZAS_MANA = [
+  ['/assets/img/marca/ig-oyrsa.webp', 'Posteo de Maná: la web de OYRSA, antes y ahora'],
+  ['/assets/img/marca/ig-ribbly.webp', 'Posteo de Maná: la web de Ribbly en computadora y celular'],
+  ['/assets/img/marca/ig-florencia-passini.webp', 'Posteo de Maná: la web de Florencia Passini en el celular'],
+  ['/assets/img/marca/ig-polackio.webp', 'Posteo de Maná: la web de Polackio en computadora y celular'],
+];
+
+// La columna de la derecha de «Empezar es sin riesgo»: condiciones del plan que ya están publicadas (paginas.mjs).
+const SALIDA = `A los ${PLAN.salida} días comparamos los números con el primer día. Si no estás conforme, te podés ir sin pagar lo que falta de la web.`;
+const CON_PLAN = { titulo: 'Y con el plan mensual', items: [
+  `Tu competencia no entra: no tomamos otro negocio de tu rubro a menos de ${PLAN.cuadras} cuadras.`,
+  SALIDA,
+  'Tus cuentas y tu dominio, siempre a tu nombre.',
+] };
+// Para los servicios que ya vienen en Presencia: la exclusividad por zona es desde Crecimiento.
+const CON_PLAN_BASE = { titulo: 'Y con el plan mensual', items: [
+  'La web viene incluida en la cuota, conectada a todo lo demás.',
+  SALIDA,
+  `Con Crecimiento, tu competencia no entra: no tomamos otro negocio de tu rubro a menos de ${PLAN.cuadras} cuadras.`,
+] };
 
 const DATOS_WEB = ['Respuesta en menos de 24 h hábiles', 'Propuesta por escrito', 'Dominio a tu nombre', 'Hablás con quien la hace'];
 const DATOS_ALREDEDOR = ['Respuesta en menos de 24 h hábiles', 'Propuesta por escrito', 'Coordinado por Santiago y Damián'];
@@ -199,15 +235,34 @@ export const PAGINAS = {
     titulo: 'Perfil de negocio en Google: lo ordenamos | Maná',
     descripcion: 'Ordenamos tu perfil de negocio en Google y lo mantenemos al día: datos, categorías, fotos y dos novedades por mes, para cuando te buscan en tu zona.',
     h1: 'Tu perfil de negocio en Google, ordenado y al día',
-    bajada: 'Para muchos es lo primero que ven de vos, antes que la web. Corregimos los datos, sumamos buenas fotos y lo mantenemos con novedades todos los meses.',
+    bajada: 'Para muchos es lo primero que ven de vos, antes que la web. La dejamos completa, con buenas fotos y novedades todos los meses, para que cuando te busquen cerca te elijan a vos.',
     wa: 'Hola Maná, quiero ordenar mi perfil de Google.',
-    datos: DATOS_ALREDEDOR,
+    datos: ['Tu ficha, siempre a tu nombre', 'Dos novedades por mes', 'Informe todos los meses', 'Respuesta en menos de 24 h hábiles'],
     bloques: [
-      { h: '¿Para quién es?', p: ['Para negocios con local, consultorio u oficina, o que trabajan en una zona: los que la gente elige mirando el mapa.'], checks: [
+      { h: 'Cuando te buscan, te buscan en Google', p: ['Casi todas las búsquedas en Argentina pasan por Google, y desde el celular, prácticamente todas. Lo primero que aparece cuando alguien busca tu negocio, o lo que hacés cerca, es tu ficha: horarios, fotos, reseñas y los botones para llamarte.'],
+        visual: { tipo: 'cifras', items: CIFRAS_GOOGLE, fuentes: [FUENTE_SC] } },
+      { h: '¿Te pasa esto?', p: ['Tu ficha de Google trabaja todos los días, aunque no la mires. La pregunta es para quién.'], checks: [
         'Te buscan por tu nombre y aparecen horarios viejos o un teléfono que ya no usás.',
         'La última foto es de hace años, o la subió un cliente.',
         'Tu competencia sale en el mapa y vos no.',
+        'No sabés cuánta gente te llama o te pide «cómo llegar» desde Google.',
       ] },
+      { h: 'Así cambia tu ficha', p: ['De una ficha a medio hacer a una que muestra el lugar, dice cuándo estás abierto y lleva directo a tu web y a tu turno.'],
+        visual: { tipo: 'antes-despues', maqueta: 'ficha', aviso: 'Ejemplo ilustrativo.',
+          desc: 'Antes: una ficha sin fotos, con 4,1 estrellas, el horario sin confirmar, solo los botones de llamar y cómo llegar y ninguna novedad. Después: fotos del lugar, 4,8 estrellas, abierto hasta las 19 h, botones de llamar, cómo llegar, sitio web y turno, y una novedad de hace 3 días con los turnos de sábado.',
+          notas: [
+            ['Fotos que muestran el lugar', 'El local, el equipo y el trabajo, para que te conozcan antes de entrar.'],
+            ['Datos y horarios al día', 'También en feriados y vacaciones: nadie llega y encuentra cerrado.'],
+            ['Botones a tu web y a tu turno', 'Un toque y están en la página justa de tu sitio, o pidiendo turno.'],
+            ['Novedades todos los meses', 'Dos por mes, para que se vea que el negocio está activo.'],
+          ] },
+        cta: 'Quiero mi ficha así' },
+      { h: 'Una ficha completa trae más clientes', p: ['Lo dice Google: frente a una ficha incompleta, una completa hace que más gente confíe en vos, te visite y piense en comprarte.'],
+        visual: { tipo: 'veces', base: 'Ficha incompleta', con: 'Ficha completa', fuentes: [FUENTE_GOOGLE_FICHA], filas: [
+          ['Te consideran un negocio confiable', 2.7, '2,7 veces más'],
+          ['Te visitan', 1.7, '70 % más'],
+          ['Piensan en comprarte', 1.5, '50 % más'],
+        ] } },
       { h: '¿Qué incluye?', lista: [
         ['Ficha completa', 'Categorías, horarios, servicios, zona y los mismos datos que en tu web y tus redes.'],
         ['Fotos que muestran', 'El local, el equipo y el trabajo terminado, ordenados y al día.'],
@@ -215,37 +270,75 @@ export const PAGINAS = {
         ['Conectada a tu web', 'El link lleva a la página justa de tu sitio, y no solo a la portada.'],
         ['Los números', 'Cada mes ves cuántas llamadas, visitas a la web y pedidos de «cómo llegar» hubo.'],
       ] },
+      { h: 'Dejarla como está o ponerla a trabajar', p: ['Lo que cambia en tu ficha, parte por parte, cuando la llevamos nosotros.'],
+        visual: { tipo: 'compara', cab: ['', 'Si la dejás como está', 'Con Maná'], filas: [
+          ['Datos y horarios', 'Los de cuando la creaste', 'Al día, también en feriados'],
+          ['Fotos', 'Las que subió algún cliente', 'El local, el equipo y el trabajo, ordenados'],
+          ['Novedades', 'Ninguna', 'Dos por mes'],
+          ['Botón de la web', 'A la portada, o ninguno', 'A la página justa de tu sitio'],
+          ['Números', 'No los mirás', 'Llamadas, visitas y «cómo llegar», cada mes'],
+        ] } },
       { h: '¿Cómo trabajamos?', pasos: [
         ['Revisión', 'Miramos tu ficha y la comparamos con las de los negocios que aparecen al lado.'],
         ['Corrección', 'Completamos y corregimos los datos, y verificamos la ficha si hace falta.'],
         ['Fotos y servicios', 'Sumamos lo que falta para que se entienda qué hacés antes de entrar.'],
         ['Todos los meses', 'Novedades, cambios de horario y un informe con los números.'],
       ] },
+      { h: 'Cada mes, cuánta gente te eligió desde Google', p: ['Un informe de una página con lo que hizo la gente con tu ficha: cuántas veces apareciste, cuántos te llamaron, cuántos pidieron cómo llegar y cuántos entraron a tu web.'],
+        visual: { tipo: 'informe', titulo: 'Tu ficha de Google · marzo', aviso: 'Ejemplo', embudo: false, pasosTitulo: 'Lo que hizo la gente con tu ficha',
+          pasos: [['Veces que apareciste en búsquedas y mapas', 3140], ['Llamadas', 74], ['Pedidos de cómo llegar', 121], ['Visitas a tu web', 96]],
+          semanas: { titulo: 'Llamadas por semana', datos: [['Sem. 1', 14], ['Sem. 2', 17], ['Sem. 3', 19], ['Sem. 4', 24]] },
+          nota: { titulo: 'Qué hacemos en abril', texto: 'Las fotos del equipo fueron lo más visto: sumamos tres más y una novedad con los turnos de sábado.' } } },
+      { h: 'Empezar es sin riesgo',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'Te garantizamos', oscuro: true, items: [
+            'La ficha es tuya: entramos como administradores y nos sacás cuando quieras.',
+            'Los mismos datos en Google, en tu web y en tus redes.',
+            'Dos novedades por mes, todos los meses.',
+            'Un informe por mes con llamadas, visitas y pedidos de cómo llegar.',
+          ] },
+          CON_PLAN_BASE,
+        ] },
+        cta: 'Quiero empezar' },
       { h: '¿Cómo se conecta con tu web?', p: ['La ficha lleva gente a tu web, y tu web le confirma a Google dónde estás y qué hacés. Con las <a href="/servicios/resenas-de-google/">reseñas</a> y las páginas de <a href="/servicios/seo-local/">SEO local</a> se completa lo que alguien ve cuando te busca en la zona.'], recorrido: true },
     ],
     faq: [
-      ['¿Me garantizan salir primero?', 'No, y desconfiá de quien lo prometa: el orden lo decide Google. Trabajamos sobre lo que depende de vos: datos completos, fotos, reseñas y una web que diga qué hacés y dónde.'],
+      ['¿Voy a salir primero en el mapa?', 'Es el objetivo, y trabajamos sobre todo lo que Google mira: datos completos, fotos, reseñas y una web que dice qué hacés y dónde. Cada mes te mostramos cómo vas, con los números de tu ficha.'],
       ['¿Y si todavía no tengo ficha?', 'La creamos y te acompañamos en la verificación que pide Google para publicarla.'],
       ['¿Tengo que darles mi contraseña?', 'No. Nos agregás como administradores desde tu cuenta, y nos podés sacar cuando quieras. La ficha sigue siendo tuya.'],
       ['¿Sirve si no tengo local a la calle?', 'Sí. Si atendés en una zona, la ficha puede mostrar el área donde trabajás sin publicar tu dirección.'],
     ],
     relacionados: ['resenas-de-google', 'seo-local', 'bots-de-whatsapp'],
-    cierre: '¿Ordenamos tu ficha de Google?',
+    cierre: '¿Ponemos tu ficha a trabajar?',
   },
 
   'seo-local': {
     titulo: 'SEO local: aparecer en Google en tu zona | Maná',
     descripcion: 'SEO local para negocios: una página por servicio y por zona, perfil de Google y reseñas, para aparecer cuando buscan lo que hacés cerca tuyo.',
     h1: 'SEO local para aparecer en Google en tu zona',
-    bajada: 'Hoy te encuentran los que ya saben tu nombre. Trabajamos para que también aparezcas cuando alguien busca lo que hacés, en el barrio o la ciudad donde trabajás.',
+    bajada: 'Hoy te encuentran los que ya saben tu nombre. Hacemos que también te encuentren los que buscan lo que hacés en tu barrio o tu ciudad: clientes nuevos que todavía no te conocen.',
     wa: 'Hola Maná, quiero aparecer en Google en mi zona.',
-    datos: DATOS_ALREDEDOR,
+    datos: ['Una página por servicio y por zona', 'Lo revisás antes de publicar', 'Informe todos los meses', 'Respuesta en menos de 24 h hábiles'],
     bloques: [
-      { h: '¿Para quién es?', p: ['Para negocios que atienden en una zona y dependen de que los encuentren: consultorios, talleres, estudios, obras, oficios y comercios.'], checks: [
+      { h: 'Tus próximos clientes te están buscando', p: ['Quien no te conoce no busca tu nombre: busca «ortodoncia en Caballito» o «electricista en Ramos Mejía». Y casi siempre lo busca en Google. Si tu web no tiene una página para eso, ese cliente se lo lleva otro.', 'Y cada vez más gente le pregunta a ChatGPT y otras IAs, que leen las mismas páginas para recomendar.'],
+        visual: { tipo: 'cifras', items: [...CIFRAS_GOOGLE,
+          { valor: '45 %', de100: 45, texto: 'de los consumidores en EE. UU. ya usa ChatGPT u otra IA para buscar negocios cerca', aria: '45 de cada 100 consumidores en Estados Unidos usan ChatGPT u otra IA para buscar negocios locales' },
+        ], fuentes: [FUENTE_SC, FUENTE_BL] } },
+      { h: '¿Te pasa esto?', p: ['Para negocios que atienden en una zona y viven de que los encuentren: consultorios, talleres, estudios, obras, oficios y comercios.'], checks: [
         'Si buscás tu nombre, aparecés. Si buscás tu servicio y tu barrio, no.',
         'Tu web tiene una sola página de «servicios» con todo junto.',
         'Trabajás en varias zonas y la web no nombra ninguna.',
+        'La competencia aparece en el mapa y en los resultados, y vos no.',
       ] },
+      { h: 'Así te encuentran', p: ['La misma búsqueda, antes y después: tu negocio en el mapa y una página tuya que responde exactamente lo que buscaron.'],
+        visual: { tipo: 'antes-despues', maqueta: 'busqueda', aviso: 'Ejemplo ilustrativo.',
+          desc: 'Antes: al buscar «ortodoncia en Caballito» aparecen otros consultorios en el mapa y en los resultados, y tu consultorio no aparece. Después: tu consultorio aparece en el mapa con 4,8 estrellas y entre los resultados con una página de ortodoncia en Caballito y links a alineadores, obras sociales y turnos.',
+          notas: [
+            ['En el mapa', 'Con la ficha completa y las reseñas, entre los negocios que Google muestra cerca.'],
+            ['Una página para esa búsqueda', 'Qué hacés, dónde, cómo y cómo pedirlo, con un título que dice exactamente eso.'],
+            ['Links a tus otras páginas', 'Cada servicio con su página, para que quien llega encuentre todo.'],
+          ] },
+        cta: 'Quiero aparecer' },
       { h: '¿Qué incluye?', lista: [
         ['Las búsquedas que importan', 'Miramos cómo busca la gente lo que hacés y elegimos por cuáles conviene empezar.'],
         ['Una página por servicio', 'Cada una responde qué es, cómo se hace, dónde y cómo pedirlo. Google muestra páginas, no webs enteras.'],
@@ -254,18 +347,42 @@ export const PAGINAS = {
         ['Perfil y reseñas', 'Los mismos datos en la web y en la <a href="/servicios/perfil-de-google/">ficha de Google</a>, y un pedido de <a href="/servicios/resenas-de-google/">reseñas</a> constante.'],
         ['Contenido nuevo', 'Páginas o notas que contestan lo que te preguntan antes de contratarte. En el <a href="/plan-mensual/">plan Crecimiento</a> sale una por mes.'],
       ] },
-      { h: '¿Cuánto tarda?', p: ['Meses, no semanas. Una página nueva tiene que ser encontrada, leída y comparada con las que ya están. El perfil de Google y las reseñas suelen moverse antes, por eso empezamos por ahí.', 'Tampoco prometemos un puesto: el orden lo decide Google y cambia según quién busca y desde dónde. Cada mes te mostramos qué búsquedas trajeron gente y a qué página.'] },
+      { h: 'Una web común contra una que te consigue clientes', p: ['Las dos pueden verse lindas. La diferencia está en lo que Google encuentra adentro.'],
+        visual: { tipo: 'compara', cab: ['', 'Una web común', 'Con SEO local'], filas: [
+          ['Te encuentran por', 'Tu nombre', 'Lo que hacés y dónde'],
+          ['Páginas', 'Inicio, servicios y contacto', 'Una por servicio y una por zona'],
+          ['Lo que lee Google', 'Poco texto y ninguna zona', 'Qué hacés, dónde, cómo y las preguntas de siempre'],
+          ['Ficha de Google', 'Por su lado', 'Con los mismos datos que la web'],
+          ['Números', 'Nadie los mira', 'Búsquedas, visitas y consultas, cada mes'],
+        ] } },
+      { h: '¿Cuándo se ve?', p: ['El perfil de Google y las reseñas se mueven primero, por eso arrancamos por ahí. Las páginas nuevas van ganando lugar mes a mes, y cada página que suma es una puerta más para que entren clientes.', 'En cada informe ves en qué búsquedas aparecés, cuántas visitas trae cada página y qué hacemos el mes siguiente.'] },
       { h: '¿Cómo trabajamos?', pasos: [
         ['Dónde estás hoy', 'Anotamos en qué búsquedas aparecés, con qué página y cuántas visitas te traen.'],
         ['El mapa de páginas', 'Definimos qué página responde cada búsqueda, sin dos que compitan entre sí.'],
         ['Escribir y publicar', 'Con tus datos y tus fotos. Lo revisás antes de que salga.'],
         ['Medir y seguir', 'Vemos qué funcionó y elegimos la página del mes siguiente.'],
       ] },
+      { h: 'Cada mes, cuántos clientes te trajo Google', p: ['De la búsqueda a la consulta: cuántas veces apareciste, cuántos entraron, cuántos tocaron WhatsApp o llamar y cuántas consultas llegaron.'],
+        visual: { tipo: 'informe', titulo: 'Informe de SEO · marzo', aviso: 'Ejemplo', pasosTitulo: 'De la búsqueda a la consulta',
+          pasos: [['Veces que apareciste en Google', 12400], ['Visitas desde Google', 538], ['Toques en WhatsApp o llamar', 61], ['Consultas que llegaron', 24]],
+          semanas: { titulo: 'Visitas desde Google por mes', datos: [['Ene', 212], ['Feb', 341], ['Mar', 538]] },
+          nota: { titulo: 'Qué hacemos en abril', texto: 'La página de ortodoncia ya trae la mitad de las visitas: en abril sumamos la de alineadores y una nota con las dudas de siempre antes del primer turno.' } } },
+      { h: 'Empezar es sin riesgo',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'Te garantizamos', oscuro: true, items: [
+            'Páginas con tus datos y tus fotos: nada copiado de otro negocio.',
+            'Lo revisás antes de que se publique.',
+            'Un informe por mes con las búsquedas en las que aparecés y lo que trae cada página.',
+            'Respuesta en menos de 24 h hábiles, de lunes a viernes.',
+          ] },
+          CON_PLAN_BASE,
+        ] },
+        cta: 'Quiero empezar' },
       { h: '¿Cómo se conecta con tu web?', p: ['El SEO local se hace adentro de tu web. Si la que tenés no permite sumar páginas o tarda en abrir, primero conviene un <a href="/servicios/rediseno-web/">rediseño</a>.'], recorrido: true },
     ],
     faq: [
       ['¿En qué se diferencia del SEO común?', 'En que compite por búsquedas con una zona, escrita o no: quien busca «electricista» desde el celular ve primero los que están cerca. Por eso pesan el perfil de Google, las reseñas y las páginas con la zona.'],
-      ['¿Sirve para aparecer en ChatGPT y otras IAs?', 'Ayuda. Esas herramientas leen webs para responder, y les sirve lo mismo que a Google: páginas claras, datos concretos y preguntas bien contestadas. Tampoco ahí se puede garantizar una mención.'],
+      ['¿Sirve para aparecer en ChatGPT y otras IAs?', 'Sí. Esas herramientas leen webs para responder, y les sirve lo mismo que a Google: páginas claras, datos concretos y preguntas bien contestadas.'],
       ['¿Tengo que cambiar mi web?', 'No siempre. Si se puede editar y carga bien, trabajamos sobre la que tenés. Si no, te lo decimos antes de empezar.'],
       ['¿Cuántas páginas hacen falta?', 'Las que tengan algo distinto para decir. Cinco páginas buenas sirven más que cincuenta copiadas con el barrio cambiado, que Google además puede ignorar.'],
     ],
@@ -277,16 +394,32 @@ export const PAGINAS = {
     titulo: 'Campañas de Google Ads y Meta para pymes | Maná',
     descripcion: 'Armamos tus campañas en Google, Instagram y Facebook con una página propia para cada una. La inversión la pagás directo a la plataforma.',
     h1: 'Campañas de Google Ads y Meta, con su propia página',
-    bajada: 'Un anuncio que lleva a la portada de una web pierde gente. Armamos la campaña y la página a la que llega, y cada mes te mostramos cuántas consultas trajo.',
+    bajada: 'Un anuncio que lleva a la portada de una web pierde gente. Armamos la campaña y la página a la que llega, con un botón directo a tu WhatsApp, y cada mes te mostramos cuántas consultas trajo y cuánto salió cada una.',
     wa: 'Hola Maná, quiero hacer anuncios en Google o Instagram.',
-    datos: DATOS_ALREDEDOR,
+    datos: ['Cuentas de anuncios a tu nombre', 'La inversión, directo a la plataforma', 'Una página por campaña', 'Informe todos los meses'],
     bloques: [
-      { h: '¿Para quién es?', p: ['Para negocios que ya tienen la base armada y quieren más consultas de un servicio puntual.'], checks: [
+      { h: 'Tus clientes, a un anuncio de distancia', p: ['Con Instagram y Facebook llegás a la mayoría de la gente en Argentina, y con Google, a la que ya está buscando lo que hacés. Lo que decide si esa gente te escribe es a dónde la lleva el anuncio.'],
+        visual: { tipo: 'cifras', items: [
+          { valor: '67,8 %', de100: 68, texto: 'de la población argentina se puede alcanzar con anuncios en Instagram', aria: 'Unas 68 de cada 100 personas en Argentina se pueden alcanzar con anuncios en Instagram' },
+          { valor: '62,4 %', de100: 62, texto: 'de la población argentina se puede alcanzar con anuncios en Facebook', aria: 'Unas 62 de cada 100 personas en Argentina se pueden alcanzar con anuncios en Facebook' },
+          CIFRAS_GOOGLE[0],
+        ], fuentes: [FUENTE_DR_ADS, FUENTE_SC] } },
+      { h: '¿Te pasa esto?', p: ['Para negocios que ya tienen la base armada y quieren más consultas de un servicio puntual.'], checks: [
         'Tocaste «Promocionar» en Instagram y no sabés si sirvió.',
         'Pagás anuncios que llevan a la portada de tu web.',
         'Necesitás llenar una agenda, una temporada o un servicio nuevo.',
       ] },
-      { h: '¿Conviene empezar por acá?', p: ['Casi nunca. Si la web no explica bien lo que hacés o nadie contesta los mensajes, los anuncios traen gente que se va. Primero ordenamos la web, Google y las respuestas; los anuncios se suman cuando eso funciona. En el <a href="/plan-mensual/">plan mensual</a> entran con Expansión, a partir del tercer mes.', 'Si ya tenés todo eso en marcha, se puede empezar directo.'] },
+      { h: 'Del clic a la consulta', p: ['La diferencia entre gastar y conseguir clientes: un anuncio que responde lo que buscan y una página que termina en tu WhatsApp.'],
+        visual: { tipo: 'antes-despues', maqueta: 'anuncio', aviso: 'Ejemplo ilustrativo.',
+          desc: 'Antes: una publicación promocionada en Instagram con la palabra PROMO y el botón Más información, que lleva a la portada de la web; 312 me gusta y no se sabe cuántas consultas trajo. Después: un anuncio de Google sobre implantes en Caballito que lleva a una página de implantes con tres beneficios y un botón para pedir turno por WhatsApp; 23 consultas en la semana, medidas.',
+          notas: [
+            ['Un anuncio que responde lo que buscan', 'Implantes en tu barrio, turnos esta semana: lo que la persona acaba de escribir.'],
+            ['Una página para esa campaña', 'Sigue el mismo mensaje del anuncio y no distrae con nada más.'],
+            ['Un botón directo a WhatsApp', 'Un toque y ya te están escribiendo.'],
+            ['Cada consulta, medida', 'Sabés qué campaña trajo cada consulta y cuánto salió.'],
+          ] },
+        cta: 'Quiero mi campaña' },
+      { h: 'Anuncios que llegan a algo armado', p: ['Antes de poner plata en anuncios dejamos listo lo que los convierte en clientes: la web, tu ficha de Google y alguien que conteste rápido. Así cada peso trae consultas, y no visitas que se van. En el <a href="/plan-mensual/">plan mensual</a> entran con Expansión, cuando la base ya funciona.'] },
       { h: '¿Qué incluye?', lista: [
         ['La campaña', 'En Google, para quien ya está buscando, o en Instagram y Facebook, para quien todavía no te conoce.'],
         ['Una página por campaña', 'Una <a href="/servicios/landing-page/">landing</a> que sigue el mismo mensaje del anuncio y termina en tu WhatsApp o en un formulario.'],
@@ -294,6 +427,14 @@ export const PAGINAS = {
         ['Medición', 'Contamos consultas, no solo clics, con el aviso de cookies que corresponde.'],
         ['Ajuste', 'Apagamos lo que no funciona, sumamos palabras a excluir y te contamos qué cambiamos.'],
       ] },
+      { h: 'Tocar «Promocionar» o hacer una campaña', p: ['Las dos cuestan plata. Solo una te dice cuántos clientes trajo.'],
+        visual: { tipo: 'compara', cab: ['', 'Tocar «Promocionar»', 'Campaña con Maná'], filas: [
+          ['A quién le llega', 'A quien elige Instagram', 'A quien busca lo que hacés, en tu zona'],
+          ['A dónde lleva', 'A tu perfil o a la portada', 'A una página hecha para esa campaña'],
+          ['Qué se mide', 'Me gusta y alcance', 'Consultas y cuánto salió cada una'],
+          ['Ajustes', 'Ninguno', 'Todas las semanas: se apaga lo que no rinde'],
+          ['La plata', 'Se gasta sola', 'Con tope, y va a lo que mejor funciona'],
+        ] } },
       { h: '¿Cómo se paga?', tabla: {
         cab: ['', 'A quién', 'Qué cubre'],
         filas: [
@@ -301,12 +442,28 @@ export const PAGINAS = {
           ['Nuestro trabajo', 'A nosotros', 'Armar, medir y ajustar las campañas y sus páginas'],
         ],
       }, p: ['Las cuentas de anuncios están a tu nombre. Si dejás de trabajar con nosotros, te quedan con todo su historial.'] },
+      { h: 'Cada mes, cuánto te salió cada consulta', p: ['Nada de reportes de alcance: te mostramos cuántas veces se vio el anuncio, cuántos hicieron clic, cuántas consultas llegaron y cuál campaña rindió más.'],
+        visual: { tipo: 'informe', titulo: 'Informe de campañas · marzo', aviso: 'Ejemplo', pasosTitulo: 'Del anuncio a la consulta',
+          pasos: [['Veces que se vio el anuncio', 18400], ['Clics', 920], ['Consultas por WhatsApp o formulario', 46]],
+          semanas: { titulo: 'Consultas por campaña', datos: [['Implantes', 21], ['Ortodoncia', 15], ['Limpieza', 10]] },
+          nota: { titulo: 'Qué hacemos en abril', texto: 'Implantes trae casi la mitad de las consultas: le pasamos parte de la inversión de limpieza y probamos un anuncio nuevo con los turnos de sábado.' } } },
+      { h: 'Empezar es sin riesgo',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'Te garantizamos', oscuro: true, items: [
+            'Las cuentas de anuncios, a tu nombre y con todo su historial.',
+            'La inversión la pagás vos, directo a Google o a Meta, con el tope que elijas.',
+            'Una página propia para cada campaña.',
+            'Un informe por mes con las consultas y lo que salió cada una.',
+          ] },
+          CON_PLAN,
+        ] },
+        cta: 'Quiero empezar' },
       { h: '¿Cómo se conecta con tu web?', p: ['El anuncio trae gente y la página la convierte en una consulta. Por eso las hacemos juntas, y por eso miramos qué pasa después del clic.'], recorrido: true },
     ],
     faq: [
       ['¿Cuánto tengo que invertir en anuncios?', 'Depende del rubro, de la zona y de cuánto vale para vos un cliente nuevo. Te proponemos un monto para probar y lo revisamos con los números. La inversión se paga aparte y directo a la plataforma.'],
       ['¿Google o Instagram?', 'Google cuando la gente ya busca lo que hacés, como un arreglo o un tratamiento. Instagram y Facebook cuando primero hay que mostrarlo. Muchas veces conviene empezar por uno solo.'],
-      ['¿Me garantizan ventas?', 'No. Podemos mostrarte cuánto salió cada consulta y mejorar ese número, pero nadie puede garantizar lo que pasa después.'],
+      ['¿Cómo sé si los anuncios funcionan?', 'Contamos consultas, no clics: cada mes ves cuántas trajo cada campaña y cuánto salió cada una, y movemos la inversión a lo que mejor rinde.'],
       ['Ya tengo alguien que me maneja los anuncios.', 'Podemos ocuparnos solo de las páginas y coordinar la medición con esa persona.'],
     ],
     relacionados: ['landing-page', 'seo-local', 'contenido-para-redes'],
@@ -317,15 +474,32 @@ export const PAGINAS = {
     titulo: 'Gestión de redes sociales para empresas | Maná',
     descripcion: 'Llevamos tu Instagram y tu Facebook todos los meses: grabamos en tu negocio, aprobás el calendario de una sola vez y publicamos nosotros.',
     h1: 'Gestión de redes sociales para empresas',
-    bajada: 'Tu Instagram y tu Facebook al día sin que tengas que pensar en ellos. Vamos a tu negocio, juntamos el material del mes, lo aprobás de una sola vez y publicamos nosotros.',
+    bajada: 'Tu Instagram y tu Facebook trabajando para vos todos los meses. Venimos a tu negocio, armamos el contenido, lo aprobás en un rato y publicamos nosotros, para que las consultas te lleguen por WhatsApp mientras vos atendés.',
     wa: 'Hola Maná, quiero que lleven mis redes.',
-    datos: DATOS_ALREDEDOR,
+    datos: ['Nada sale sin tu OK', 'Tus cuentas, siempre a tu nombre', 'Un negocio de tu rubro por zona', 'Respuesta en menos de 24 h hábiles'],
     bloques: [
-      { h: '¿Para quién es?', p: ['Para negocios que saben que tienen que estar en redes pero no llegan, o que publican cuando pueden.'], checks: [
+      { h: 'Tus clientes ya están en Instagram', p: ['En Argentina, casi nueve de cada diez adultos usan Instagram y más de ocho, Facebook. Y las consultas terminan en WhatsApp. Antes de escribirte, te miran el perfil: si lo ven activo y claro, te escriben a vos; si lo ven abandonado, le escriben al de al lado.'],
+        visual: { tipo: 'cifras', items: [
+          { valor: '88,2 %', de100: 88, texto: 'de los adultos en Argentina usa Instagram', aria: '88 de cada 100 adultos en Argentina usan Instagram' },
+          { valor: '83,5 %', de100: 84, texto: 'de los adultos en Argentina usa Facebook', aria: 'Unos 84 de cada 100 adultos en Argentina usan Facebook' },
+          { valor: '93,5 %', de100: 94, texto: 'de quienes usan internet, desde los 16 años, usó WhatsApp en el último mes', aria: 'Unos 94 de cada 100 usuarios de internet de 16 años o más en Argentina usaron WhatsApp en el último mes' },
+        ], fuentes: [['DataReportal, «Digital 2027: Argentina» (Instagram y Facebook: alcance publicitario entre mayores de 18, fines de 2026; WhatsApp: encuesta de GWI, segundo trimestre de 2026)', 'https://datareportal.com/reports/digital-2027-argentina']] } },
+      { h: '¿Te pasa esto?', p: ['Sabés que tenés que estar en redes, pero entre el trabajo y todo lo demás no llegás.'], checks: [
         'Publicás cuando te acordás y la cuenta pasa semanas quieta.',
         'Quien entra a tu perfil no entiende qué hacés ni cómo escribirte.',
         'Tenés fotos buenas en el celular que nunca subiste.',
+        'Ves a la competencia publicando todas las semanas y vos no.',
       ] },
+      { h: 'Así cambia tu perfil', p: ['De una cuenta que nadie mira a un perfil que da ganas de escribir. Esto es lo que hacemos con la cuenta de tu negocio desde el primer mes.'],
+        visual: { tipo: 'antes-despues', maqueta: 'instagram', aviso: 'Ejemplo ilustrativo.',
+          desc: 'Antes: una biografía que dice «Bienvenidos!! Consultas x privado», sin botones ni destacadas, una grilla despareja y la última publicación de hace 7 semanas. Después: la biografía dice qué hace el consultorio, dónde está y cómo pedir turno; hay botones de WhatsApp, sitio web y cómo llegar, destacadas de turnos, obras sociales, equipo y preguntas, una grilla con los mismos colores y la última publicación es de hace 2 días.',
+          notas: [
+            ['Una biografía que vende', 'Qué hacés, dónde estás y cómo pedir un turno, en tres líneas.'],
+            ['Un toque y te escriben', 'Botones directos a WhatsApp, a tu web y a cómo llegar.'],
+            ['Destacadas que responden solas', 'Turnos, obras sociales, el equipo y las dudas de siempre, a mano antes de que pregunten.'],
+            ['Una grilla que se ve profesional', 'Los colores y la letra de tu marca, con publicaciones de esta semana y no de hace dos meses.'],
+          ] },
+        cta: 'Quiero mi perfil así' },
       { h: '¿Qué incluye?', lista: [
         ['Una visita para grabar', 'Dos horas en tu negocio alcanzan para el material de un mes: el lugar, la gente y el trabajo.'],
         ['El calendario', 'Qué sale cada día, con su imagen y su texto. Lo aprobás junto y nada se publica sin tu visto bueno.'],
@@ -333,6 +507,15 @@ export const PAGINAS = {
         ['Perfil en orden', 'Biografía, destacadas y links a tu web y a tu WhatsApp.'],
         ['Los números del mes', 'Qué se miró, qué se guardó y, sobre todo, cuántas consultas llegaron.'],
       ] },
+      { h: 'Vos atendés, nosotros publicamos', p: ['Lo que hoy te lleva noches y fines de semana, hecho por un equipo. A vos te queda una sola tarea: aprobar el mes.'],
+        visual: { tipo: 'compara', cab: ['', 'Si lo hacés vos', 'Con Maná'], filas: [
+          ['Qué publicar', 'Lo pensás cuando te acordás', 'Sale de lo que más te preguntan y de lo que querés vender'],
+          ['Fotos y videos', 'Con el celular, entre cliente y cliente', 'Una visita de dos horas en tu negocio'],
+          ['Diseño y textos', 'A la noche, cuando cerrás', 'Con los colores y la voz de tu marca'],
+          ['Publicar', 'Cuando queda un rato', 'Los días acordados, sin que estés encima'],
+          ['Medir', 'Mirás los me gusta', 'Un informe con las consultas que llegaron'],
+          ['Lo que te toca', 'Todo lo anterior', 'Aprobar el mes, de una sola vez'],
+        ] } },
       { h: '¿Cómo trabajamos?', pasos: [
         ['Temas', 'Salen de lo que más te preguntan y de lo que querés vender.'],
         ['Visita', 'Sacamos fotos y filmamos. No hace falta que actúes ni que hables a cámara si no querés.'],
@@ -340,9 +523,33 @@ export const PAGINAS = {
         ['Publicación', 'Sale los días acordados.'],
         ['Informe', 'Una página con lo que pasó y qué cambiamos para el mes siguiente.'],
       ] },
+      { h: 'Cada mes, el número que importa: consultas', p: ['Nada de reportes llenos de me gusta. Te mostramos cuánta gente vio tu cuenta, cuántos entraron al perfil, cuántos tocaron WhatsApp y cuántas consultas te llegaron. Y qué ajustamos para que el mes siguiente lleguen más.'],
+        visual: { tipo: 'informe', titulo: 'Informe de redes · marzo', aviso: 'Ejemplo',
+          pasos: [['Cuentas alcanzadas', 4820], ['Visitas al perfil', 612], ['Toques en WhatsApp o en la web', 94], ['Consultas que llegaron', 31]],
+          semanas: { titulo: 'Consultas por semana', datos: [['Sem. 1', 5], ['Sem. 2', 7], ['Sem. 3', 8], ['Sem. 4', 11]] },
+          nota: { titulo: 'Qué hacemos en abril', texto: 'Los videos con el equipo llevaron más gente al perfil que los posteos de producto: en abril hacemos más videos y la destacada de turnos pasa primera.' } } },
+      { h: 'Piezas que frenan el scroll', p: ['Así diseñamos: son posteos del Instagram de Maná. Los tuyos salen de lo que grabamos en tu negocio, con tu marca.'],
+        visual: { tipo: 'piezas', imagenes: [
+          ['/assets/img/marca/ig-oyrsa.webp', 'Posteo de Maná: la web de OYRSA, antes y ahora'],
+          ['/assets/img/marca/ig-ribbly.webp', 'Posteo de Maná: la web de Ribbly en computadora y celular'],
+          ['/assets/img/marca/ig-florencia-passini.webp', 'Posteo de Maná: la web de Florencia Passini en el celular'],
+          ['/assets/img/marca/ig-polackio.webp', 'Posteo de Maná: la web de Polackio en computadora y celular'],
+        ], pie: '<a href="https://www.instagram.com/manaestudio.ar/" target="_blank" rel="noopener">Ver más en @manaestudio.ar</a>' } },
+      { h: 'Empezar es sin riesgo',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'Te garantizamos', oscuro: true, items: [
+            'Nada se publica sin tu visto bueno.',
+            'Publicaciones los días acordados, todos los meses.',
+            'Un informe por mes con las consultas que llegaron.',
+            'Respuesta en menos de 24 h hábiles, de lunes a viernes.',
+          ] },
+          CON_PLAN,
+        ] },
+        cta: 'Quiero empezar' },
       { h: '¿Cómo se conecta con tu web?', p: ['Cada publicación lleva a algún lado: a una página de tu web, a tu tienda o a tu WhatsApp. Por eso pensamos las redes y la web juntas, con la misma voz y los mismos colores.'], recorrido: true },
     ],
     faq: [
+      ['¿Cuándo empiezo a ver cambios?', 'El perfil ordenado y las primeras publicaciones, en el primer mes. Desde el primer informe ves cuántas consultas te llegan por redes y cómo vienen mes a mes.'],
       ['¿En qué redes trabajan?', 'Instagram y Facebook, que es donde están los clientes de la mayoría de los negocios que trabajamos. Si tu rubro necesita otra, contanos y lo vemos en la propuesta.'],
       ['¿Responden los mensajes y los comentarios?', 'La publicación está incluida. Quién contesta los mensajes privados lo acordamos en la propuesta: muchas veces conviene que sigas vos, que conocés al cliente.'],
       ['¿Tengo que mandarles el contenido?', 'No. Lo armamos con lo que grabamos en la visita. Si tenés fotos o videos propios, los usamos.'],
@@ -350,22 +557,35 @@ export const PAGINAS = {
       ['¿Trabajan con negocios fuera de Argentina?', 'La visita la hacemos en Argentina. Para otros países armamos las piezas a distancia, con el material que nos mandes.'],
     ],
     relacionados: ['contenido-para-redes', 'videos', 'bots-de-whatsapp'],
-    cierre: '¿Ponemos tus redes al día?',
+    cierre: '¿Ponemos tus redes a trabajar?',
   },
 
   'contenido-para-redes': {
     titulo: 'Creación de contenido para redes sociales | Maná',
     descripcion: 'Creación de contenido para redes: posteos, carruseles e historias con tus colores y sus textos listos, para que los publiques vos o nosotros.',
     h1: 'Creación de contenido para redes sociales',
-    bajada: 'Posteos, carruseles e historias diseñados con la cara de tu marca y escritos para que se entiendan en dos segundos. Los publicás vos o los publicamos nosotros.',
+    bajada: 'Posteos, carruseles e historias con la cara de tu marca, escritos para que se entiendan en dos segundos y terminen en un mensaje. Los publicás vos o los publicamos nosotros.',
     wa: 'Hola Maná, quiero contenido para mis redes.',
-    datos: DATOS_ALREDEDOR,
+    datos: ['El contenido es tuyo', 'Cambios antes de publicar', 'Todo el mes en una carpeta', 'Respuesta en menos de 24 h hábiles'],
     bloques: [
-      { h: '¿Para quién es?', p: ['Para negocios que ya tienen quien publique, o ganas de hacerlo, y necesitan las piezas listas.'], checks: [
+      { h: 'Donde están tus clientes, tu marca tiene que verse bien', p: ['Casi nueve de cada diez adultos en Argentina usan Instagram. Lo que ven de tu negocio ahí es lo que piensan de tu negocio: si las piezas se ven prolijas y se entienden rápido, te escriben.'],
+        visual: { tipo: 'cifras', items: CIFRAS_REDES, fuentes: [FUENTE_DR] } },
+      { h: '¿Te pasa esto?', p: ['Para negocios que ya tienen quien publique, o ganas de hacerlo, y necesitan las piezas listas.'], checks: [
         'Tus publicaciones no se parecen entre sí ni a tu marca.',
         'Te cuesta pensar qué publicar cada semana.',
         'Tenés buenos productos, pero las fotos y los textos no los muestran bien.',
+        'Pasás noches armando placas en Canva que nadie mira.',
       ] },
+      { h: 'Así cambia una publicación', p: ['De un flyer que nadie lee a un carrusel que se entiende en dos segundos, se guarda y termina en un mensaje.'],
+        visual: { tipo: 'antes-despues', maqueta: 'posteo', aviso: 'Ejemplo ilustrativo.',
+          desc: 'Antes: un flyer amarillo con «¡¡OFERTA!!» en rojo, mucho texto chico y el texto «Promo!!! consultar x privado». Después: la portada de un carrusel azul oscuro con el título «3 señales de que necesitás ortodoncia», la indicación de deslizar, los puntos del carrusel y un texto que invita a pedir turno por WhatsApp.',
+          notas: [
+            ['Tu marca en cada pieza', 'Los mismos colores y la misma letra: te reconocen antes de leer tu nombre.'],
+            ['Un título que se lee en dos segundos', 'Una idea por pieza, grande y clara.'],
+            ['Carruseles que se guardan', 'Explican algo útil en pocas láminas, y la gente vuelve a mirarlos.'],
+            ['Un texto que pide algo', 'Cada publicación termina invitando a escribirte.'],
+          ] },
+        cta: 'Quiero piezas así' },
       { h: '¿Qué incluye?', lista: [
         ['Carruseles', 'Para explicar, enseñar o comparar algo en pocas láminas.'],
         ['Posteos e historias', 'Producto, novedades, preguntas comunes y detrás de escena, en el formato de cada red.'],
@@ -373,6 +593,16 @@ export const PAGINAS = {
         ['Plantillas de marca', 'Un sistema con tus colores y tipografías para que todo se vea de la misma familia.'],
         ['Entrega ordenada', 'Todo el mes en una carpeta, con la fecha y el texto de cada pieza.'],
       ] },
+      { h: 'Hacerlo a las apuradas o hacerlo bien', p: ['Lo que cambia en cada pieza cuando la diseña un equipo que piensa en vender.'],
+        visual: { tipo: 'compara', cab: ['', 'A las apuradas', 'Con Maná'], filas: [
+          ['Diseño', 'Cada pieza distinta', 'Todas de la misma familia, con tu marca'],
+          ['Texto', 'Mucho, chico y se pierde', 'Un título que se lee en dos segundos'],
+          ['Qué publicar', 'Lo que se te ocurre esa semana', 'Un mes planeado según lo que vendés'],
+          ['Lo que pide', 'Nada', 'Que te escriban por WhatsApp'],
+          ['Tu tiempo', 'Noches con Canva', 'Revisar y aprobar'],
+        ] } },
+      { h: 'Piezas que frenan el scroll', p: ['Así diseñamos: son posteos del Instagram de Maná. Los tuyos salen con tu marca, tus fotos y lo que vendés.'],
+        visual: { tipo: 'piezas', imagenes: PIEZAS_MANA, pie: '<a href="https://www.instagram.com/manaestudio.ar/" target="_blank" rel="noopener">Ver más en @manaestudio.ar</a>' } },
       { h: '¿Cómo trabajamos?', pasos: [
         ['Identidad', 'Partimos de tu marca: colores, tipografías y tono. Si no está definida, la ordenamos.'],
         ['Temas', 'Proponemos los del mes según lo que vendés y lo que te preguntan.'],
@@ -380,10 +610,21 @@ export const PAGINAS = {
         ['Revisión', 'Cambiamos lo que haga falta antes de publicar.'],
         ['Entrega', 'Te pasamos las piezas en el formato de cada red, o las publicamos nosotros.'],
       ] },
+      { h: 'Empezar es sin riesgo',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'Te garantizamos', oscuro: true, items: [
+            'El contenido es tuyo: lo que hacemos para tu marca, te lo quedás.',
+            'Cambios incluidos antes de publicar.',
+            'Todo el mes en una carpeta, con la fecha y el texto de cada pieza.',
+            'Respuesta en menos de 24 h hábiles, de lunes a viernes.',
+          ] },
+          CON_PLAN,
+        ] },
+        cta: 'Quiero empezar' },
       { h: '¿Cómo se conecta con tu web?', p: ['El contenido usa la misma identidad que tu web, así quien pasa de un posteo a tu sitio siente que está en el mismo lugar. Y lo que mejor funciona en redes se reutiliza en la web.'], recorrido: true },
     ],
     faq: [
-      ['¿Cuántas piezas por mes?', 'Depende de cada cuánto conviene publicar en tu rubro. La cantidad queda escrita en la propuesta y se ajusta con los números.'],
+      ['¿Cuántas piezas por mes?', 'Las que convengan para tu rubro: la cantidad queda escrita en la propuesta y se ajusta con los números.'],
       ['¿Y si no tengo fotos?', 'En Argentina podemos ir a sacarlas. A distancia trabajamos con lo que tengas y te decimos qué fotos sacar con el celular y cómo.'],
       ['¿En qué se diferencia de la gestión de redes?', 'Acá te entregamos las piezas y publicás vos. En la <a href="/servicios/redes-sociales/">gestión de redes</a> nos ocupamos también del calendario, la publicación y el informe.'],
       ['¿El contenido es mío?', 'Sí. Lo que hacemos para tu marca es tuyo, y te lo entregamos listo para usar.'],
@@ -396,15 +637,32 @@ export const PAGINAS = {
     titulo: 'Reels y edición de videos para negocios | Maná',
     descripcion: 'Grabamos en tu negocio y editamos reels con subtítulos, animaciones de marca y videos livianos para tu web. También trabajamos con lo que grabes vos.',
     h1: 'Reels y videos para negocios',
-    bajada: 'Vamos a tu negocio, filmamos lo que hacés y lo editamos en videos cortos con subtítulos. También armamos videos livianos para que tu web muestre tu trabajo en movimiento.',
+    bajada: 'Vamos a tu negocio, filmamos lo que hacés y lo editamos en videos cortos con subtítulos, que muestran tu trabajo mejor que cualquier texto. También armamos videos livianos para que tu web se vea en movimiento.',
     wa: 'Hola Maná, quiero hacer videos para mi negocio.',
-    datos: DATOS_ALREDEDOR,
+    datos: ['Grabamos en tu negocio', 'Subtítulos en todo', 'Música con licencia', 'Cada formato listo'],
     bloques: [
-      { h: '¿Para quién es?', p: ['Para negocios que quieren mostrar lo que hacen en video sin tener que aprender a editar.'], checks: [
+      { h: 'Tus clientes están en las apps de video', p: ['Instagram, TikTok y YouTube llegan a la mayoría de la gente en Argentina. Un video de veinte segundos muestra tu lugar, tu gente y tu trabajo mejor que cualquier texto, y es lo que más se comparte.'],
+        visual: { tipo: 'cifras', items: [
+          CIFRAS_REDES[0],
+          { valor: '95,7 %', de100: 96, texto: 'de los adultos en Argentina se puede alcanzar con anuncios en TikTok', aria: 'Unos 96 de cada 100 adultos en Argentina se pueden alcanzar con anuncios en TikTok' },
+          { valor: '73,2 %', de100: 73, texto: 'de la población argentina, con anuncios en YouTube', aria: 'Unas 73 de cada 100 personas en Argentina se pueden alcanzar con anuncios en YouTube' },
+        ], fuentes: [FUENTE_DR_ADS] } },
+      { h: '¿Te pasa esto?', p: ['Para negocios que quieren mostrar lo que hacen en video sin tener que aprender a editar.'], checks: [
         'Grabás con el celular pero nunca llegás a editar.',
         'Tu trabajo se entiende mucho mejor viéndolo que leyéndolo.',
         'Querés mostrar tu producto, tu obra o tu local en movimiento.',
+        'Subís videos largos y la gente los pasa a los dos segundos.',
       ] },
+      { h: 'Así cambia un video', p: ['El mismo material, grabado y subido tal cual o editado para que la gente se quede mirando hasta el final.'],
+        visual: { tipo: 'antes-despues', maqueta: 'reel', aviso: 'Ejemplo ilustrativo.',
+          desc: 'Antes: un video oscuro y torcido de 47 segundos, sin subtítulos. Después: un video luminoso de 18 segundos con el título «3 cosas que nadie te cuenta de la ortodoncia», subtítulos y un texto que invita a guardarlo.',
+          notas: [
+            ['Un gancho en el primer segundo', 'Dice de qué se trata antes de que pasen al siguiente.'],
+            ['Subtítulos en todo', 'Se entiende aunque lo miren sin sonido, en el colectivo o en la sala de espera.'],
+            ['Corto y al punto', 'Lo justo para contar una cosa bien.'],
+            ['Un texto que invita a algo', 'Guardarlo, compartirlo o escribirte.'],
+          ] },
+        cta: 'Quiero mis videos' },
       { h: '¿Qué incluye?', lista: [
         ['Reels', 'Videos verticales cortos, con un comienzo que dice de qué se trata en los primeros segundos.'],
         ['Edición y subtítulos', 'Cortes, ritmo, música con licencia y subtítulos, porque mucha gente mira sin sonido.'],
@@ -412,6 +670,14 @@ export const PAGINAS = {
         ['Videos para tu web', 'Portadas en movimiento y recorridos de proyectos, livianos para que la web no se haga lenta.'],
         ['Cada formato', 'El mismo video en vertical, cuadrado y horizontal, listo para cada red.'],
       ] },
+      { h: 'Grabarlo y subirlo o editarlo bien', p: ['Lo que hace que un video se mire hasta el final.'],
+        visual: { tipo: 'compara', cab: ['', 'Grabado y subido', 'Editado por Maná'], filas: [
+          ['Comienzo', 'Arranca lento', 'Dice de qué se trata en el primer segundo'],
+          ['Sonido', 'Sin volumen, no se entiende', 'Subtítulos en todo'],
+          ['Duración', 'Lo que salió', 'Corto y al punto'],
+          ['Música', 'La que sonaba de fondo', 'Con licencia, sin que te silencien'],
+          ['Formatos', 'Uno', 'Vertical, cuadrado y horizontal'],
+        ] } },
       { h: '¿Cómo trabajamos?', pasos: [
         ['Guion', 'Escribimos la idea y la primera frase.'],
         ['Grabación', 'Vamos a tu negocio, o te decimos qué grabar con el celular y cómo.'],
@@ -419,12 +685,23 @@ export const PAGINAS = {
         ['Revisión', 'Te mandamos una versión para ajustar.'],
         ['Entrega', 'Exportamos en cada formato, listo para publicar.'],
       ] },
+      { h: 'Empezar es sin riesgo',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'Te garantizamos', oscuro: true, items: [
+            'Música con licencia: la red no te silencia ni te baja el video.',
+            'Una versión para ajustar antes de la entrega final.',
+            'Cada video en vertical, cuadrado y horizontal.',
+            'Los videos son tuyos, para usar donde quieras.',
+          ] },
+          CON_PLAN,
+        ] },
+        cta: 'Quiero empezar' },
       { h: '¿Cómo se conecta con tu web?', p: ['Un buen video en redes trae gente a tu web; uno en la web hace que se quede. Los pensamos para los dos lugares, con la misma identidad.'], recorrido: true },
     ],
     faq: [
       ['¿Graban ustedes?', 'Sí, en Argentina: con el plan mensual vamos dos horas a tu negocio y de ahí sale el material del mes. A distancia trabajamos con lo que grabes vos, con una guía simple, o armamos el video animado desde cero.'],
       ['¿Cuánto duran?', 'Para redes, en general entre 15 y 60 segundos. Para la web, loops cortos que no pesan.'],
-      ['¿La música puede traer problemas?', 'Usamos música con licencia para que la red no silencie ni baje tu video.'],
+      ['No quiero aparecer en cámara.', 'No hace falta. Se puede mostrar el trabajo, el lugar, las manos o el antes y el después, con texto en pantalla.'],
       ['¿Me sirven para publicidad?', 'Sí. Te los entregamos en los formatos que piden las redes también para anuncios.'],
     ],
     relacionados: ['redes-sociales', 'contenido-para-redes', 'anuncios-en-google-y-meta'],
@@ -435,15 +712,30 @@ export const PAGINAS = {
     titulo: 'Conseguir más reseñas de Google, en regla | Maná',
     descripcion: 'Un QR para el mostrador, un link y el mensaje listo para pedir reseñas de Google a todos tus clientes, y una respuesta para cada una. Sin premios.',
     h1: 'Conseguí más reseñas de Google, pidiéndolas bien',
-    bajada: 'Tus clientes están contentos y no lo escribieron en ningún lado. Te armamos una forma simple de pedirles la reseña, igual para todos, y contestamos las que llegan.',
+    bajada: 'Tus clientes están contentos y no lo escribieron en ningún lado. Te armamos una forma simple de pedirles la reseña a todos y contestamos cada una, para que quien te compara en el mapa te elija a vos.',
     wa: 'Hola Maná, quiero conseguir más reseñas de Google.',
-    datos: DATOS_ALREDEDOR,
+    datos: ['QR y mensaje listos la primera semana', 'Sin riesgo para tu ficha', 'Informe todos los meses', 'Respuesta en menos de 24 h hábiles'],
     bloques: [
-      { h: '¿Para quién es?', p: ['Para negocios que la gente compara en el mapa antes de elegir: salud, gastronomía, estética, oficios, comercios y servicios.'], checks: [
+      { h: 'Antes de elegirte, leen tus reseñas', p: ['Casi todos leen reseñas antes de elegir un negocio, la gran mayoría espera que el dueño conteste y siete de cada diez solo eligen negocios con cuatro estrellas o más. Son datos de una encuesta en Estados Unidos; en el mapa de Google, las estrellas se ven igual desde cualquier lado.'],
+        visual: { tipo: 'cifras', items: [
+          { valor: '97 %', de100: 97, texto: 'de los consumidores lee reseñas de negocios locales', aria: '97 de cada 100 consumidores leen reseñas de negocios locales' },
+          { valor: '89 %', de100: 89, texto: 'espera que el dueño responda las reseñas', aria: '89 de cada 100 consumidores esperan que el dueño responda las reseñas' },
+          { valor: '68 %', de100: 68, texto: 'solo elige negocios con 4 estrellas o más', aria: '68 de cada 100 consumidores solo eligen negocios con 4 estrellas o más' },
+        ], fuentes: [FUENTE_BL] } },
+      { h: '¿Te pasa esto?', p: ['Para negocios que la gente compara en el mapa antes de elegir: salud, gastronomía, estética, oficios, comercios y servicios.'], checks: [
         'Atendés hace años y tenés menos reseñas que uno que abrió el año pasado.',
         'Te da vergüenza pedirlas, o te acordás cuando el cliente ya se fue.',
         'Hay reseñas sin contestar, y alguna es mala.',
       ] },
+      { h: 'Así cambian tus reseñas', p: ['De pocas, viejas y sin respuesta a muchas, recientes y todas contestadas: lo que hace que te elijan a vos y no al de al lado.'],
+        visual: { tipo: 'antes-despues', maqueta: 'resenas', aviso: 'Ejemplo ilustrativo.',
+          desc: 'Antes: 3,9 estrellas con 7 reseñas, una mala de hace 8 meses sin respuesta y dos reseñas sin responder. Después: 4,8 estrellas con 126 reseñas, las últimas de hace 2 y 5 días, cada una con su respuesta del propietario, y todas respondidas.',
+          notas: [
+            ['Más reseñas, y mejor nota', 'Se la pedís a todos, no solo al que se acuerda de dejarla.'],
+            ['Reseñas de esta semana', 'Las recientes son las que más miran.'],
+            ['Cada una con su respuesta', 'Con tu tono y sin frases copiadas, también las malas.'],
+          ] },
+        cta: 'Quiero más reseñas' },
       { h: '¿Qué incluye?', lista: [
         ['Un QR para el mostrador', 'Impreso y con tu marca. Se escanea y abre directo la pantalla para escribir la reseña.'],
         ['El link y el mensaje', 'Para mandar por WhatsApp después de la visita o de la entrega, con el texto ya escrito.'],
@@ -451,22 +743,46 @@ export const PAGINAS = {
         ['Respuestas', 'En el <a href="/plan-mensual/">plan Crecimiento</a> contestamos todas, las buenas y las malas, con tu tono y sin frases copiadas.'],
         ['Tus reseñas en la web', 'Las mostramos con un link a Google, para que cualquiera las pueda comprobar. En salud, solo si tu colegio lo permite.'],
       ] },
-      { h: 'Lo que no hacemos', p: ['Google puede borrar reseñas y sancionar la ficha si se piden mal. Por eso:'], checks: [
-        'No compramos reseñas ni las escribimos nosotros.',
-        'No ofrecemos descuentos ni regalos a cambio.',
-        'No preguntamos primero si quedó conforme para pedírsela solo a los contentos: el pedido es igual para todos.',
+      { h: 'Reseñas que Google no te borra', p: ['Las pedimos como Google lo permite, así cada reseña nueva suma y tu ficha queda tranquila:'], checks: [
+        'Reseñas reales de tus clientes, escritas por ellos.',
+        'Sin descuentos ni regalos a cambio.',
+        'El mismo pedido para todos, contentos o no.',
       ] },
+      { h: 'Esperar que las dejen o pedirlas bien', p: ['Lo que cambia cuando pedir la reseña deja de depender de la memoria.'],
+        visual: { tipo: 'compara', cab: ['', 'Esperar que las dejen', 'Con Maná'], filas: [
+          ['Cuándo se pide', 'Cuando te acordás', 'Siempre, en el momento justo'],
+          ['Cómo', 'De palabra, con vergüenza', 'Con un QR y un mensaje listo'],
+          ['Quién la deja', 'El muy contento o el enojado', 'Todos tus clientes'],
+          ['Respuestas', 'Algunas, tarde', 'Todas, con tu tono'],
+          ['En tu web', 'No están', 'Cerca del botón para escribirte'],
+        ] } },
       { h: '¿Cómo trabajamos?', pasos: [
         ['Cómo estás hoy', 'Anotamos cuántas tenés, la nota y cuántas están sin contestar.'],
         ['QR, link y mensaje', 'Los dejamos listos la primera semana y te mostramos cómo usarlos.'],
         ['El hábito', 'Quien atiende sabe cuándo y cómo pedirla. Es una frase.'],
         ['Cada mes', 'Ves cuántas entraron, qué dicen y cómo quedó la nota.'],
       ] },
+      { h: 'Cada mes, cuántas reseñas nuevas sumaste', p: ['Cuántos pedidos salieron, cuántos abrieron el link y cuántas reseñas nuevas entraron, mes a mes.'],
+        visual: { tipo: 'informe', titulo: 'Reseñas · marzo', aviso: 'Ejemplo', pasosTitulo: 'Del pedido a la reseña',
+          pasos: [['Pedidos enviados', 140], ['Abrieron el link', 71], ['Reseñas nuevas', 29]],
+          semanas: { titulo: 'Reseñas nuevas por mes', datos: [['Ene', 6], ['Feb', 17], ['Mar', 29]] },
+          nota: { titulo: 'Qué hacemos en abril', texto: 'Los pedidos por WhatsApp al día siguiente rinden más que el QR: en abril salen después de cada turno.' } } },
+      { h: 'Empezar es sin riesgo',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'Te garantizamos', oscuro: true, items: [
+            'Reseñas pedidas como Google lo permite: sin riesgo para tu ficha.',
+            'QR, link y mensaje listos la primera semana.',
+            'Con el plan Crecimiento, una respuesta para cada reseña.',
+            'Un informe por mes con las reseñas nuevas y la nota.',
+          ] },
+          CON_PLAN_BASE,
+        ] },
+        cta: 'Quiero empezar' },
       { h: '¿Cómo se conecta con tu web?', p: ['Las reseñas son lo que termina de decidir a quien ya te encontró. Suman en tu <a href="/servicios/perfil-de-google/">perfil de Google</a>, en el mapa y en la web, donde van cerca del botón para escribirte.'], recorrido: true },
     ],
     faq: [
-      ['¿Pueden borrar una reseña mala?', 'Una reseña real no se puede borrar. Las falsas o con insultos se denuncian, y Google decide. Una respuesta tranquila y concreta a una mala reseña también la lee quien está por elegirte.'],
-      ['¿Cuántas voy a tener?', 'No lo podemos prometer: depende de cuánta gente atendés y de que se la pidan. Lo que sí cambia es que pedirla deja de depender de la memoria.'],
+      ['¿Pueden borrar una reseña mala?', 'Las falsas o con insultos se denuncian, y Google decide. A una mala reseña real le contestamos con calma y con datos: esa respuesta la lee quien está por elegirte, y muchas veces suma más que la reseña.'],
+      ['¿Cuántas reseñas voy a tener?', 'Depende de cuánta gente atendés. Con el QR en el mostrador y el mensaje después de cada visita, se la pedís a todos y pedirla deja de depender de la memoria.'],
       ['¿El pedido puede salir solo?', 'Sí, después de cada visita, cuando tu agenda está en Google Calendar y el WhatsApp del negocio está conectado. Esa conexión la aprueba Meta. Mientras tanto se manda a mano, con el mensaje listo.'],
       ['¿Sirve para otra plataforma?', 'Empezamos por Google, porque es lo que se ve al buscarte. Si tu rubro usa otra, la sumamos al mismo mensaje.'],
     ],
@@ -478,15 +794,26 @@ export const PAGINAS = {
     titulo: 'Agente de IA y bot de WhatsApp para negocios | Maná',
     descripcion: 'Un agente de IA que contesta a cualquier hora con los datos de tu negocio, toma turnos y te pasa la charla cuando hace falta una persona.',
     h1: 'Agente de IA para WhatsApp y para tu web',
-    bajada: 'Alguien te escribe a las diez de la noche y le contesta un asistente que conoce tu negocio: horarios, servicios, cómo pedir un turno. Si no sabe algo, no lo inventa y te pasa la charla.',
+    bajada: 'Alguien te escribe a las diez de la noche y le contesta al instante un asistente que conoce tu negocio: horarios, servicios, cómo pedir un turno. Si no sabe algo, no lo inventa y te pasa la charla.',
     wa: 'Hola Maná, quiero un agente que conteste en mi negocio.',
-    datos: DATOS_ALREDEDOR,
+    datos: ['Contesta a cualquier hora', 'Avisa que es automático', 'Te pasa la charla cuando hace falta', 'Respuesta en menos de 24 h hábiles'],
     bloques: [
-      { h: '¿Para quién es?', p: ['Para negocios que reciben muchas consultas y pierden una parte por contestar tarde.'], checks: [
+      { h: 'Te escriben cuando vos no estás', p: ['En Argentina casi todos usan WhatsApp, y escriben cuando les surge: a la noche, el domingo, en el colectivo. El que contesta primero se queda con el turno.'],
+        visual: { tipo: 'horas', abre: 9, cierra: 18, fuentes: [['DataReportal, «Digital 2027: Argentina»: el 93,5 % de quienes usan internet, desde los 16 años, usó WhatsApp en el último mes (encuesta de GWI, segundo trimestre de 2026)', FUENTE_DR[1]]] } },
+      { h: '¿Te pasa esto?', p: ['Para negocios que reciben muchas consultas y pierden una parte por contestar tarde.'], checks: [
         'Respondés lo mismo veinte veces por día: horarios, dirección, servicios.',
         'Te escriben a la noche o el fin de semana y contestás al otro día.',
         'Los turnos se anotan a mano y algunos se caen sin aviso.',
       ] },
+      { h: 'Así cambia una consulta a la noche', p: ['La misma pregunta a las 23:14. En un caso el cliente consigue turno en otro lado; en el otro, sale con el turno reservado.'],
+        visual: { tipo: 'antes-despues', maqueta: 'chat', aviso: 'Ejemplo ilustrativo.',
+          desc: 'Antes: a las 23:14 un cliente pregunta si hay turno para mañana; la respuesta llega a las 10:32 del otro día y el cliente contesta que ya consiguió en otro lado. Después: a las 23:14 el asistente automático contesta al instante con tres horarios, el cliente elige las 12 y queda reservado con un recordatorio a la mañana.',
+          notas: [
+            ['Siempre en línea', 'A la noche, el domingo y los feriados.'],
+            ['Contesta al instante, y avisa que es automático', 'Con horarios reales de tu agenda.'],
+            ['Reserva y recuerda', 'Toma el turno y manda un recordatorio para que no se caiga.'],
+          ] },
+        cta: 'Quiero mi agente' },
       { h: '¿Qué incluye?', lista: [
         ['Entrenado con tus datos', 'Lo que ofrecés, dónde, cuándo, cómo se paga y lo que te preguntan siempre. Contesta con eso y con nada más.'],
         ['Avisa que es automático', 'Lo dice en el primer mensaje. Nadie cree que está hablando con vos.'],
@@ -496,6 +823,14 @@ export const PAGINAS = {
         ['Todo a la vista', 'Ves cada conversación y podés tomar la que quieras.'],
       ] },
       { h: '¿Dónde contesta?', p: [AGENTE_DONDE.es, 'Los recordatorios y los mensajes automáticos por WhatsApp dependen de esa misma aprobación. El plan incluye 2.000 mensajes por mes, que son unas 250 conversaciones; si tu negocio necesita más, lo ves antes en el informe.'] },
+      { h: 'Contestar vos o tener un agente', p: ['Lo que pasa con cada consulta, según quién la conteste.'],
+        visual: { tipo: 'compara', cab: ['', 'Contestás vos', 'Con el agente'], filas: [
+          ['A las 23 h', 'Al otro día, si te acordás', 'En el momento'],
+          ['Las preguntas de siempre', 'Veinte veces por día', 'Las contesta solo, con tus datos'],
+          ['Turnos', 'Anotados a mano', 'Tomados y agendados en Google Calendar'],
+          ['Recordatorios', 'Ninguno: el turno se cae', 'Un mensaje 24 h antes'],
+          ['Cuando hace falta una persona', 'Ya estás vos', 'Te pasa la charla con todo lo que se habló'],
+        ] } },
       { h: '¿Cómo trabajamos?', pasos: [
         ['Relevamiento', 'Juntamos las preguntas que más te hacen y cómo las respondés hoy.'],
         ['Los límites', 'Definimos qué resuelve solo, qué no puede decir y cuándo pasa a una persona.'],
@@ -504,11 +839,27 @@ export const PAGINAS = {
         ['En WhatsApp', 'Hacemos el trámite con Meta y lo prendemos cuando aprueba el número.'],
         ['Cada mes', 'Leemos las conversaciones y corregimos lo que respondió mal o no supo.'],
       ] },
+      { h: 'Cada mes, cuántas consultas atendió', p: ['Cuántas conversaciones contestó, cuántas fueron fuera de horario, cuántos turnos tomó y cuántas te pasó a vos.'],
+        visual: { tipo: 'informe', titulo: 'Tu agente · marzo', aviso: 'Ejemplo', embudo: false, pasosTitulo: 'Lo que resolvió el agente',
+          pasos: [['Conversaciones atendidas', 248], ['Fuera de horario', 131], ['Turnos tomados', 57], ['Pasadas a una persona', 19]],
+          semanas: { titulo: 'Turnos tomados por semana', datos: [['Sem. 1', 11], ['Sem. 2', 13], ['Sem. 3', 15], ['Sem. 4', 18]] },
+          nota: { titulo: 'Qué ajustamos en abril', texto: 'Muchos preguntaron por obras sociales: sumamos la lista completa y el agente ya la contesta sin pasarla.' } } },
+      { h: 'Empezar es sin riesgo',
+        visual: { tipo: 'garantias', columnas: [
+          { titulo: 'Te garantizamos', oscuro: true, items: [
+            'Avisa que es automático desde el primer mensaje.',
+            'Contesta solo con tus datos: si no sabe algo, te pasa la charla.',
+            'Ves todas las conversaciones y tomás la que quieras.',
+            'Cada mes leemos las conversaciones y corregimos lo que haga falta.',
+          ] },
+          CON_PLAN,
+        ] },
+        cta: 'Quiero empezar' },
       { h: '¿Cómo se conecta con tu web?', p: ['Tu web, tus redes y tu ficha de Google terminan en un mensaje. El agente es lo que pasa después: que esa consulta no espere hasta mañana.'], recorrido: true },
     ],
     faq: [
       ['¿Es un bot con menú de opciones?', 'No. Se le escribe normal y entiende la pregunta, aunque tenga errores. No hace falta marcar 1, 2 o 3.'],
-      ['¿Puede inventar una respuesta?', 'Trabaja solo con la información que cargamos y, si algo no está, lo dice y te pasa la charla. Igual revisamos las conversaciones todos los meses, porque ningún sistema es infalible.'],
+      ['¿Puede inventar una respuesta?', 'Trabaja solo con la información que cargamos y, si algo no está, lo dice y te pasa la charla. Además leemos las conversaciones todos los meses y lo corregimos.'],
       ['¿Funciona con mi número de WhatsApp?', 'En general sí. En la primera charla vemos cómo está configurado el tuyo y qué cambia al conectarlo.'],
       ['¿Se conecta con mi sistema de turnos?', 'Con Google Calendar, sí. Otros sistemas se revisan caso por caso y se cotizan aparte.'],
       ['¿Sirve para un consultorio?', 'Sí, para lo administrativo: no da consejos de salud y avisa a una persona si hay dolor o una urgencia. Lo contamos en <a href="/marketing-odontologico/">marketing odontológico</a>.'],

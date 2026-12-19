@@ -21,6 +21,7 @@ import { PAGINAS_EN } from './servicios.en.mjs';
 import { EXTRA } from './paginas.mjs';
 import { escenario, recorrido, tarjeta as tarjetaServicio, alrededorHome, CON_TARJETA } from './alrededor.mjs';
 import { portadaHome, planHome, planes, condiciones, porRubro } from './home.mjs';
+import { visual } from './visuales.mjs';
 import {
   RAIZ, ORG, FLECHA, FLECHA_DIAG, esc, asset, versionar, nav, instagramCabecera, pieEnlaces, serviciosHome, faqHome, preguntas,
   organizacion, faqLd, migasLd, ld, ldHome, compartir, marcar, instagramHome, contactoHome, servicioUrl, planResumen, FIRMA,
@@ -166,7 +167,7 @@ async function tarjeta(slug, en = false) {
 }
 
 // ---------- Servicios ----------
-function bloque(b, actual, en) {
+function bloque(b, actual, en, ctx = {}) {
   const p = (b.p || []).map((x) => `<p>${x}</p>`).join('\n');
   const checks = b.checks ? `<ul class="sv-checks">${b.checks.map((t) => `<li>${t}</li>`).join('')}</ul>` : '';
   const lista = b.lista ? `<ul class="sv-list">${b.lista.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${d}</span></li>`).join('')}</ul>` : '';
@@ -175,7 +176,11 @@ function bloque(b, actual, en) {
   const franja = b.recorrido ? `\n<div class="sv-jr">${recorrido({ actual, en })}</div>` : '';
   const ancho = `${b.planes ? `\n<div class="sv-ancho">${planes({ en })}</div>` : ''}${b.condiciones ? `\n<div class="sv-ancho">${condiciones({ en })}</div>` : ''}`;
   // En las tablas de situaciones, lo que va arriba es el texto; en la de pagos, después.
-  return `<section class="sv-block" data-m="reveal"><h2 class="d">${esc(b.h)}</h2><div class="sv-body lg-body">${p}${checks}${lista}${pasos}${tabla}</div></section>${ancho}${franja}`;
+  // Con `visual` (visuales.mjs), la pieza va debajo, a todo el ancho.
+  const vz = b.visual ? `<div class="sv-vz">${visual(b.visual)}</div>` : '';
+  // Con `cta`, un pedido de contacto al final del bloque (el mismo formulario y el mismo WhatsApp que arriba).
+  const cta = b.cta && ctx.hablemos ? `<div class="sv-cta-mid">${botonForm(ctx.hablemos, b.cta, true, en)}${botonWa(en ? 'Message us on WhatsApp' : 'Escribinos por WhatsApp', ctx.wa)}</div>` : '';
+  return `<section class="sv-block${vz ? ' sv-block--vz' : ''}" data-m="reveal"><h2 class="d">${esc(b.h)}</h2><div class="sv-body lg-body">${p}${checks}${lista}${pasos}${tabla}</div>${vz}${cta}</section>${ancho}${franja}`;
 }
 
 // Lo que cambia con el idioma en las páginas de servicios, el plan y odontología.
@@ -217,7 +222,7 @@ ${kicker ? `<span>${esc(kicker)}</span>` : ''}
 <ul class="sv-facts mono" data-g="fade">${g.datos.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
 </header>
 <div class="wrap sv-blocks">
-${g.bloques.map((b) => bloque(b, s ? s.slug : '', en)).join('\n')}
+${g.bloques.map((b) => bloque(b, s ? s.slug : '', en, { hablemos, wa: g.wa })).join('\n')}
 </div>
 ${proyectosDe ? `<section class="wrap sv-pj" aria-labelledby="sv-pj-t">
 <div class="sv-h2"><h2 class="d" id="sv-pj-t">${esc(g.proyectosT)}</h2><a class="ulink" href="${ir('/proyectos/', en)}">${x.todos}</a></div>

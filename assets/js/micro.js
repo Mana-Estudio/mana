@@ -119,6 +119,26 @@
     setTimeout(() => layer.remove(), 900);
   }
 
+  // The charts on the service pages (visuales.mjs) draw themselves when they come into view, on touch screens too.
+  // Without JS or with reduced motion they are already drawn: only here do they start empty (is-armed) until they show
+  // up (is-on).
+  const vizzes = all('[data-viz]');
+  if (vizzes.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-on');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.35 });
+    vizzes.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 0) && r.bottom > 0) return;
+      el.classList.add('is-armed');
+      io.observe(el);
+    });
+  }
+
   if (!fine) return;
 
   // Project cards lean toward the pointer, with a glare that follows it.
