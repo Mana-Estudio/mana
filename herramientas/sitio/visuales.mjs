@@ -8,7 +8,9 @@
 // animación (micro.js, [data-viz]) solo arranca desde el estado final ya dibujado.
 // Clases .vz- en styles.css. Todo se mide en em, así cada maqueta escala con su contenedor.
 
-import { esc } from './marco.mjs';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { esc, RAIZ } from './marco.mjs';
 import { ico } from './alrededor.mjs';
 
 const FLECHA_ABAJO = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>';
@@ -221,7 +223,98 @@ ${pie(true, 'Turno tomado a las 23:15')}
 </div>`;
 }
 
-const MAQUETAS = { instagram, ficha, resenas, busqueda, anuncio, posteo, reel, chat };
+// Una web en el celular: antes, una plantilla genérica; después, una que dice qué hace y cómo escribirle.
+function web(despues) {
+  const url = (u) => `<p class="vz-wb-url">${ico('globo', 10)}<span>${u}</span></p>`;
+  if (!despues) {
+    return `<div class="vz-scr vz-wb is-antes">${url('tuconsultorio.com.ar')}
+<p class="vz-wb-nav"><b>TU CONSULTORIO</b><span class="vz-wb-burg"><i></i><i></i><i></i></span></p>
+<div class="vz-wb-hero is-slider"><b>BIENVENIDOS</b><span>A NUESTRA WEB</span><span class="vz-wb-dots"><i class="on"></i><i></i><i></i></span></div>
+<p class="vz-wb-h">Quiénes somos</p>
+<p class="vz-wb-txt">Somos una empresa líder con años de experiencia, comprometida con la excelencia y la calidad en cada servicio.</p>
+<p class="vz-wb-txt">Nuestra misión es brindar soluciones integrales a nuestros clientes.</p>
+${pie(false, 'No dice qué hacés ni cómo escribirte')}
+</div>`;
+  }
+  return `<div class="vz-scr vz-wb is-despues">${url('tuconsultorio.com.ar')}
+<p class="vz-wb-nav"><b>Tu Consultorio</b><span class="vz-wb-mini">Pedir turno</span></p>
+<div class="vz-wb-hero vz-mk">${marca(1)}<p class="vz-wb-t">Odontología en Caballito</p><p>Implantes, ortodoncia y limpieza. Turnos de lunes a sábado.</p></div>
+<p class="vz-wb-btn vz-mk">${marca(2)}${ico('whatsapp', 12)}Pedir turno por WhatsApp</p>
+<p class="vz-wb-rev vz-mk">${marca(3)}<b>4,8</b>${estrellas(0.96)}<span class="vz-mut">126 reseñas en Google</span></p>
+<p class="vz-wb-serv vz-mk">${marca(4)}<span>Implantes</span><span>Ortodoncia</span><span>Limpieza</span><span>Urgencias</span></p>
+${pie(true, 'Se entiende en la primera pantalla')}
+</div>`;
+}
+
+// A dónde llega un anuncio: antes, la portada de la web; después, una landing de esa promo.
+function landing(despues) {
+  if (!despues) {
+    return `<div class="vz-scr vz-wb is-antes"><p class="vz-wb-url">${ico('globo', 10)}<span>tuconsultorio.com.ar</span></p>
+<p class="vz-ld-menu"><span>Inicio</span><span>Nosotros</span><span>Servicios</span><span>Galería</span><span>Blog</span><span>Novedades</span><span>Contacto</span></p>
+<div class="vz-wb-hero is-slider"><b>BIENVENIDOS</b><span class="vz-wb-dots"><i class="on"></i><i></i><i></i></span></div>
+<p class="vz-wb-h">Nuestros servicios</p>
+<p class="vz-ld-grid"><i></i><i></i><i></i><i></i><i></i><i></i></p>
+${pie(false, 'La promo del anuncio no aparece')}
+</div>`;
+  }
+  return `<div class="vz-scr vz-wb vz-ld is-despues"><p class="vz-wb-url">${ico('globo', 10)}<span>tuconsultorio.com.ar/blanqueamiento</span></p>
+<div class="vz-wb-hero vz-mk">${marca(1)}<p class="vz-ld-tag">Promo de diciembre</p><p class="vz-wb-t">Blanqueamiento en una sesión</p><p>Evaluación incluida. Turnos esta semana en Caballito.</p></div>
+<div class="vz-ld-li vz-mk">${marca(2)}<p>${ico('check', 10)}Cuánto dura y cómo cuidarlo</p><p>${ico('check', 10)}Si tenés sensibilidad, te lo decimos antes</p><p>${ico('check', 10)}Pagás con tarjeta o transferencia</p></div>
+<div class="vz-ld-rev vz-mk">${marca(3)}<p>${estrellas(1)}</p><p>«Me explicaron todo y quedé muy contenta.» · Paula</p></div>
+<p class="vz-wb-btn vz-mk">${marca(4)}${ico('whatsapp', 12)}Quiero mi turno</p>
+${pie(true, 'Un solo objetivo: que te escriban')}
+</div>`;
+}
+
+// Vender por mensaje contra una ficha de producto con todo a la vista.
+function tienda(despues) {
+  const msj = (dir, texto, hora) => `<p class="vz-ch-m is-${dir}">${texto}<time>${hora}</time></p>`;
+  if (!despues) {
+    return `<div class="vz-scr vz-ch is-antes"><p class="vz-ch-head"><span class="vz-po-av is-gris"></span><span><b>tutienda</b><em>Mensajes de Instagram</em></span></p>
+<div class="vz-ch-body">
+${msj('in', 'Hola! precio?', '14:02')}
+${msj('in', '¿Hay en talle M?', '14:03')}
+${msj('in', '¿Hacen envíos a Córdoba?', '14:05')}
+<p class="vz-ch-dia">7 horas después</p>
+${msj('out', 'Hola! Sale $28.900. En M no nos queda, hay S y L.', '21:40')}
+${msj('in', 'Ah ok, gracias.', '21:52')}
+</div>
+${pie(false, 'Una venta perdida por mensaje')}
+</div>`;
+  }
+  return `<div class="vz-scr vz-wb vz-td is-despues"><p class="vz-wb-url">${ico('globo', 10)}<span>tutienda.com.ar/remera-de-lino</span></p>
+<div class="vz-td-img"></div>
+<div class="vz-td-info vz-mk">${marca(1)}<p class="vz-wb-t">Remera de lino</p><p class="vz-td-precio">$28.900</p><p class="vz-mut">3 cuotas sin interés</p></div>
+<p class="vz-td-talles vz-mk">${marca(2)}<span>S</span><span class="is-no">M</span><span class="is-on">L</span><span>XL</span></p>
+<p class="vz-td-envio vz-mk">${marca(3)}${ico('ruta', 11)}Envío a Córdoba: $4.200 · llega en 3 días</p>
+<p class="vz-td-pagar vz-mk">${marca(4)}Comprar con Mercado Pago</p>
+${pie(true, 'La venta se hace sola')}
+</div>`;
+}
+
+// Planillas y mensajes contra un panel propio.
+function panel(despues) {
+  if (!despues) {
+    const filas = [
+      ['Juan P.', 'jue 10', '¿pagó?', 'llamar'], ['Ana G.', '???', 'pagó', ''], ['Diego R.', 'vie 11', 'NO', 'VER'],
+      ['Laura M.', 'jue 10', 'seña', 'wsp'], ['', '', '', ''], ['Pablo', 'lun?', '', 'cambió'], ['Sofía T.', 'vie 11', 'pagó', ''],
+    ];
+    return `<div class="vz-scr vz-pn is-antes"><p class="vz-pn-file">turnos_FINAL_v3.xlsx</p>
+<div class="vz-pn-xl"><p class="is-cab"><span>Cliente</span><span>Día</span><span>Pago</span><span>Notas</span></p>${filas.map((f, i) => `<p class="${i % 3 === 2 ? 'is-roja' : i % 3 === 0 ? 'is-amar' : ''}">${f.map((c) => `<span>${c}</span>`).join('')}</p>`).join('')}</div>
+<p class="vz-pn-hojas"><span class="is-on">Turnos</span><span>Pagos</span><span>Hoja3</span><span>COPIA</span></p>
+${pie(false, 'Tres planillas y el WhatsApp')}
+</div>`;
+  }
+  const turno = (h, n, est, cls) => `<p class="vz-pn-t"><b>${h}</b><span>${n}</span><em class="${cls}">${est}</em></p>`;
+  return `<div class="vz-scr vz-pn is-despues"><p class="vz-pn-head"><b>Panel</b><span class="vz-mut">Hoy, jueves</span></p>
+<div class="vz-pn-cards vz-mk">${marca(1)}<p><b>18</b><span>Turnos hoy</span></p><p><b>3</b><span>Por confirmar</span></p><p><b>2</b><span>Pagos pendientes</span></p><p><b>5</b><span>Clientes nuevos</span></p></div>
+<div class="vz-pn-lista vz-mk">${marca(2)}<p class="vz-mut">Próximos</p>${turno('10:30', 'Laura M.', 'Confirmado', 'ok')}${turno('11:15', 'Diego R.', 'Por confirmar', 'es')}${turno('12:00', 'Ana G.', 'Pagado', 'ok')}</div>
+<p class="vz-pn-btn vz-mk">${marca(3)}${ico('campana', 11)}Recordatorios enviados a las 9:00</p>
+${pie(true, 'Todo en un solo lugar')}
+</div>`;
+}
+
+const MAQUETAS = { instagram, ficha, resenas, busqueda, anuncio, posteo, reel, chat, web, landing, tienda, panel };
 
 // maqueta: una de MAQUETAS; notas: lo que cambió, en el orden de los números de la maqueta.
 function antesDespues({ maqueta, notas, aviso, desc }) {
@@ -314,6 +407,46 @@ ${fuentes.length ? `<p class="vz-src">Fuente: ${fuentes.map(([t, u]) => `<a href
 </div>`;
 }
 
+// ---------- Antes y después reales: la web que tenían y la propuesta de Maná ----------
+// slugs: proyectos de proyectos/proyectos.json con `antes.home` y `capturas.home`. Un comparador que se arrastra (main.js,
+// [data-sl]); sin JS queda partido al medio. Ninguno está marcado como contratado: se rotulan como propuesta.
+const PROYECTOS = (() => {
+  const p = JSON.parse(readFileSync(path.join(RAIZ, 'proyectos', 'proyectos.json'), 'utf8'));
+  return new Map((Array.isArray(p) ? p : p.proyectos).map((x) => [x.slug, x]));
+})();
+function antesReal({ slugs, nota }) {
+  const item = (slug) => {
+    const p = PROYECTOS.get(slug);
+    if (!p || !p.antes || !p.antes.home || !p.capturas || !p.capturas.home) throw new Error(`visuales.mjs: "${slug}" no tiene captura de antes y después en proyectos.json.`);
+    return `<figure class="vz-ar">
+<div class="vz-ar-sl" data-sl style="--p:50%">
+<img class="vz-ar-a" src="${esc(p.antes.home)}" alt="La web que tenía ${esc(p.nombre)}" width="1440" height="900" loading="lazy" decoding="async">
+<img class="vz-ar-d" src="${esc(p.capturas.home)}" alt="La propuesta de Maná para ${esc(p.nombre)}" width="1440" height="900" loading="lazy" decoding="async">
+<span class="vz-ar-tag is-a">Antes</span><span class="vz-ar-tag is-d">Propuesta de Maná</span>
+<span class="vz-ar-h" aria-hidden="true"><i></i></span>
+<input type="range" min="0" max="100" value="50" aria-label="Comparar la web anterior de ${esc(p.nombre)} con la propuesta de Maná">
+</div>
+<figcaption><span><b>${esc(p.nombre)}</b><span class="vz-mut">${esc([p.rubro, p.lugar].filter(Boolean).join(' · '))}</span></span><a class="ulink" href="/proyectos/${esc(p.slug)}/">Ver la ficha</a></figcaption>
+</figure>`;
+  };
+  return `<div class="vz-ars">
+<div class="vz-ars-grid">${slugs.map(item).join('\n')}</div>
+${nota ? `<p class="vz-aviso vz-ars-nota">${nota}</p>` : ''}
+</div>`;
+}
+
+// ---------- Motivos: por qué se pierde algo, cuánto pesa cada uno y cómo lo resolvemos ----------
+// filas: [[motivo, porcentaje, cómo lo resolvemos]]; fuentes: [[texto, url]]
+function motivos({ filas, fuentes }) {
+  const max = Math.max(...filas.map(([, x]) => x));
+  return `<div class="vz-mo">
+<ul class="vz-mo-filas">
+${filas.map(([t, x, s]) => `<li><p class="vz-mo-t">${esc(t)}</p><p class="vz-mo-bar"><i style="--f:${(x / max).toFixed(3)}"></i><b>${x} %</b></p><p class="vz-mo-s">${ico('check', 14)}<span>${esc(s)}</span></p></li>`).join('\n')}
+</ul>
+<p class="vz-src">Fuente${fuentes.length > 1 ? 's' : ''}: ${fuentes.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('; ')}.</p>
+</div>`;
+}
+
 // ---------- Piezas reales ----------
 // imagenes: [[src, alt]]; pie (HTML)
 function piezas({ imagenes, pie }) {
@@ -331,7 +464,7 @@ ${columnas.map((c) => `<div class="vz-prom-col ${c.oscuro ? 'is-si' : 'is-no'}">
 </div>`;
 }
 
-const TIPOS = { cifras, 'antes-despues': antesDespues, compara, informe, piezas, garantias, veces, horas };
+const TIPOS = { cifras, 'antes-despues': antesDespues, compara, informe, piezas, garantias, veces, horas, 'antes-real': antesReal, motivos };
 
 export function visual(v) {
   const f = TIPOS[v.tipo];

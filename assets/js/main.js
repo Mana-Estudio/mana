@@ -12,6 +12,16 @@
   const api = { reducedMotion, reveal: () => {}, refresh: () => {} };
   window.Mana = api;
 
+  // Before/after comparisons on the service pages (visuales.mjs): the range input moves the divide. Without JS the
+  // two captures stay split down the middle.
+  all('[data-sl]').forEach((sl) => {
+    const input = sl.querySelector('input[type="range"]');
+    if (!input) return;
+    const set = () => sl.style.setProperty('--p', `${input.value}%`);
+    input.addEventListener('input', set);
+    set();
+  });
+
   // Hover in/out by delegation, so cards added later behave like the ones in the markup.
   const hoverable = (selector, enter, leave) => {
     const handle = (fn) => (e) => {
