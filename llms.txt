@@ -126,6 +126,7 @@ Menos de 24 horas hábiles, de lunes a viernes de 9 a 18 h de Argentina. La web 
 
 ## Blog
 
+- [Palabras clave de arquitectura: cómo busca en Google quien necesita un arquitecto](https://www.manaestudio.ar/blog/palabras-clave-arquitectura/): Palabras clave de arquitectura para la web de un estudio: qué escribe la gente en Google, cómo encontrarlas gratis y en qué página va cada una.
 - [Google Maps para constructoras: qué dirección poner y qué hacer con las obras](https://www.manaestudio.ar/blog/google-maps-para-constructoras/): Google Maps para constructoras: si va la oficina o la zona, por qué una obra no lleva ficha propia, qué fotos subir y cómo pasar la verificación.
 - [Cómo poner respuestas automáticas en WhatsApp Business, con ejemplos](https://www.manaestudio.ar/blog/respuestas-automaticas-en-whatsapp-business/): Cómo poner respuestas automáticas en WhatsApp Business: bienvenida, ausencia y respuestas rápidas, con textos para copiar y qué revisar si no salen.
 - [Cómo responder reseñas de Google: buenas, malas y falsas, con ejemplos](https://www.manaestudio.ar/blog/como-responder-resenas-de-google/): Cómo responder reseñas de Google paso a paso: qué contestar a las buenas, a las malas y a las falsas, con ejemplos y lo que Google no permite.
